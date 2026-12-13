@@ -1,1 +1,87 @@
 @import "tailwindcss";
+
+/*
+  Дизайн-токени. Опис і призначення кожного: розділ «Токени» в CLAUDE.md.
+  static: усі змінні потрапляють у CSS, навіть ще не використані
+  (потрібно для сторінки токенів у Storybook).
+
+  Відступи окремо не оголошуємо. Беремо тільки кроки 2, 3, 4, 6, 8
+  (8, 12, 16, 24, 32 px).
+*/
+@theme static {
+  /* Кольори */
+  --color-*: initial;
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-tint: #f6effc;
+  --color-line: #e4d5f3;
+  --color-accent: #7952b3;
+  --color-accent-hover: #63409a;
+  --color-accent-light: #ac80d9;
+  --color-accent-soft: #efe5fa;
+  --color-text: #151319;
+  --color-muted: #595064;
+  --color-danger: #b3261e;
+
+  /* Розміри тексту */
+  --text-*: initial;
+
+  --text-display: clamp(54px, 6vw, 90px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -4px;
+  --text-display--font-weight: 400;
+
+  --text-stat: 36px;
+  --text-stat--line-height: 1.15;
+  --text-stat--font-weight: 700;
+
+  --text-title: 22px;
+  --text-title--line-height: 1.15;
+  --text-title--font-weight: 700;
+
+  --text-card-title: 16px;
+  --text-card-title--line-height: 1.15;
+  --text-card-title--font-weight: 700;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+
+  --text-label: 16px;
+  --text-label--line-height: 1.15;
+  --text-label--font-weight: 400;
+
+  --text-button: 14px;
+  --text-button--line-height: 1.15;
+  --text-button--font-weight: 400;
+
+  --text-caption: 14px;
+  --text-caption--line-height: 1.15;
+  --text-caption--font-weight: 400;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 8px; /* кнопки й поля */
+  --radius-card: 14px; /* картки й діалог */
+
+  /* Пропорції картинок (стандартні пропорції Tailwind лишаються) */
+  --aspect-cover: 4 / 3; /* обкладинка роботи */
+  --aspect-portrait: 4 / 5; /* портрет */
+  --aspect-illustration: 16 / 9; /* ілюстрація папки */
+
+  /* Лише для сторінок, не для компонентів */
+  --container-page: 1200px; /* максимальна ширина контенту */
+  --spacing-section: 96px; /* відстань між великими секціями */
+}
+
+/* inline: змінна шрифту від next/font береться там, де стоїть клас шрифту. */
+@theme inline {
+  --font-sans: var(--font-arimo), Arial, sans-serif;
+}
+
+/* Менший трекінг головного заголовка на мобільному (як у макеті). */
+@media (max-width: 700px) {
+  :root {
+    --text-display--letter-spacing: -2px;
+  }
+}
