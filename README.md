@@ -4,6 +4,8 @@
 
 План сайта: [docs/site-plan.html](docs/site-plan.html)
 
+Макет первого экрана: [docs/hero-mockup.html](docs/hero-mockup.html)
+
 ## Запуск
 
 ```bash
