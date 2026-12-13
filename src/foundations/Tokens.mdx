@@ -1,0 +1,84 @@
+import { ColorItem, ColorPalette, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Значення живуть у блоці `@theme` у `src/app/globals.css`. Тут вони показані напряму, тому сторінка змінюється разом із ними.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="фон сторінки" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="картки, кнопки без заливки" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="surface-tint" subtitle="кінець градієнта панелі" colors={{ "surface-tint": "var(--color-surface-tint)" }} />
+  <ColorItem title="line" subtitle="розділювачі й рамки карток" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="кнопки, акцентний текст" colors={{ accent: "var(--color-accent)" }} />
+  <ColorItem title="accent-hover" subtitle="наведення на головну кнопку" colors={{ "accent-hover": "var(--color-accent-hover)" }} />
+  <ColorItem title="accent-light" subtitle="декор і фокус, не для тексту" colors={{ "accent-light": "var(--color-accent-light)" }} />
+  <ColorItem title="accent-soft" subtitle="фон при наведенні" colors={{ "accent-soft": "var(--color-accent-soft)" }} />
+  <ColorItem title="text" subtitle="основний текст" colors={{ text: "var(--color-text)" }} />
+  <ColorItem title="muted" subtitle="приглушений текст, межа поля" colors={{ muted: "var(--color-muted)" }} />
+  <ColorItem title="danger" subtitle="помилка" colors={{ danger: "var(--color-danger)" }} />
+</ColorPalette>
+
+## Текст
+
+Кожен зразок має свій клас, тому видно розмір, висоту рядка, трекінг і жирність разом.
+
+<Unstyled>
+  <div className="flex flex-col gap-6 font-sans text-text">
+    <div><div className="text-caption text-muted">text-display</div><div className="text-display">Дизайн Design</div></div>
+    <div><div className="text-caption text-muted">text-stat</div><div className="text-stat">12+ років</div></div>
+    <div><div className="text-caption text-muted">text-title</div><div className="text-title">Заголовок діалогу</div></div>
+    <div><div className="text-caption text-muted">text-card-title</div><div className="text-card-title">Назва в картці</div></div>
+    <div><div className="text-caption text-muted">text-body</div><div className="text-body">Абзац тексту. Поєдную дизайн, технології та людей, щоб складні речі ставали зрозумілими. Connecting creativity, technology and people.</div></div>
+    <div><div className="text-caption text-muted">text-label</div><div className="text-label">Мітка меню</div></div>
+    <div><div className="text-caption text-muted">text-button</div><div className="text-button">Написати мені</div></div>
+    <div><div className="text-caption text-muted">text-caption</div><div className="text-caption">Підпис або підказка</div></div>
+  </div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+  <div className="flex flex-wrap gap-4 font-sans text-caption text-text">
+    <div className="rounded-control border border-line bg-surface p-8">rounded-control</div>
+    <div className="rounded-card border border-line bg-surface p-8">rounded-card</div>
+  </div>
+</Unstyled>
+
+## Пропорції
+
+<Unstyled>
+  <div className="grid grid-cols-3 items-start gap-4 font-sans text-caption text-text">
+    <div className="aspect-cover bg-accent-soft p-3">aspect-cover</div>
+    <div className="aspect-portrait bg-accent-soft p-3">aspect-portrait</div>
+    <div className="aspect-illustration bg-accent-soft p-3">aspect-illustration</div>
+  </div>
+</Unstyled>
+
+## Відступи
+
+Окремих токенів немає: використовуємо тільки ці кроки.
+
+<Unstyled>
+  <div className="flex flex-col gap-3 font-sans text-caption text-text">
+    <div className="flex items-center gap-3"><div className="size-2 bg-accent" />крок 2</div>
+    <div className="flex items-center gap-3"><div className="size-3 bg-accent" />крок 3</div>
+    <div className="flex items-center gap-3"><div className="size-4 bg-accent" />крок 4</div>
+    <div className="flex items-center gap-3"><div className="size-6 bg-accent" />крок 6</div>
+    <div className="flex items-center gap-3"><div className="size-8 bg-accent" />крок 8</div>
+  </div>
+</Unstyled>
+
+## Лише для сторінок
+
+Ці два токени не використовуються в компонентах.
+
+<Unstyled>
+  <div className="flex flex-col gap-3 font-sans text-caption text-text">
+    <div className="w-full max-w-page border border-line bg-surface p-3">max-w-page: ширина контенту</div>
+    <div className="flex items-center gap-3"><div className="h-section w-2 bg-accent" />spacing-section: відстань між секціями</div>
+  </div>
+</Unstyled>

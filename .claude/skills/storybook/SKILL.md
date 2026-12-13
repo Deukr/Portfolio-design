@@ -18,10 +18,10 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
-- Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
+- Кольори: `canvas` (фон сторінки), `surface` (картки, кнопки без заливки), `surface-tint` (кінець градієнта панелі), `line` (декоративні лінії й рамки карток), `accent`, `accent-hover`, `accent-light` (декор і фокус, не для тексту), `accent-soft` (фон при наведенні), `text`, `muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-text`, `text-muted`, `text-danger`, `border-danger`.
+- Межа поля форми й кнопки без заливки: `muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Розміри тексту: `text-display`, `text-stat`, `text-title`, `text-card-title`, `text-body`, `text-label`, `text-button`, `text-caption`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Пропорції картинок: `aspect-cover` (обкладинка картки) та інші `--aspect-*` з `@theme`.
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 
@@ -54,7 +54,7 @@ Storybook показує токени й компоненти дизайн-си�
 4. У `.storybook/preview` імпортуй головний файл стилів з токенами (наприклад, `import '../app/globals.css';`, шлях звір із проєктом).
 5. **Шрифти в Storybook.** `next/font` віддає змінні шрифтів класами на `<html>` у layout, а Storybook layout не бачить. Винеси підключення шрифтів в окремий файл `fonts.ts` поруч із layout (наприклад, `app/fonts.ts`), імпортуй його і в layout, і в `.storybook/preview.tsx`, і в preview обгорни історії декоратором з класами змінних шрифтів. Шрифти підключай з `subsets: ['latin', 'cyrillic']`: за замовчуванням `next/font` бере лише латиницю, і кирилиця непомітно показується запасним шрифтом.
 6. Якщо аддона доступності ще немає: `npx storybook add @storybook/addon-a11y`.
-7. Стартові стилі й тема `create-next-app`: змінні `--background` і `--foreground`, медіазапит темної теми, шрифти Geist. Якщо вони заважають системі токенів (перебивають `canvas` та `ink`, підміняють шрифт), прибери їх і скажи студенту, що саме видалено. Якщо не заважають, не чіпай.
+7. Стартові стилі й тема `create-next-app`: змінні `--background` і `--foreground`, медіазапит темної теми, шрифти Geist. Якщо вони заважають системі токенів (перебивають `canvas` та `text`, підміняють шрифт), прибери їх і скажи студенту, що саме видалено. Якщо не заважають, не чіпай.
 8. Не вмикай і не підключай те, що ініціалізація пропонує додатково: Vitest, Playwright, MCP-аддон (`@storybook/addon-mcp`), Chromatic, команду `storybook skills setup`. Якщо вони з'явилися в проєкті, скажи студенту й запитай, що робити.
 9. У `package.json` мають бути скрипти: `storybook` (запуск, `npm run storybook`) і скрипт збірки для публікації (див. нижче).
 10. Одразу зроби сторінку «Токени» (див. нижче): це перша перевірка, що токени й шрифти в Storybook підхопились.
@@ -123,7 +123,7 @@ Hover і focus. За замовчуванням показуй їх справж
 
 Як зробити: тег `autodocs` у `tags`; JSDoc-коментарі над компонентом і над кожним пропсом; довший опис у `parameters.docs.description.component`. Коли JSDoc не вміщає структуру, зроби MDX-файл: `<Meta of={...} />`, `<Canvas of={...} />`, `<Controls />` (імпорт з `@storybook/addon-docs/blocks`).
 
-Токени називай за іменами: `accent`, `ink-muted`, `rounded-control`. Значень (hex, px) не пиши ні в `.tsx`, ні в `.mdx`: вони живуть тільки в `@theme`. Опис пиши так, щоб агент, який прочитав лише його, міг правильно взяти компонент.
+Токени називай за іменами: `accent`, `muted`, `rounded-control`. Значень (hex, px) не пиши ні в `.tsx`, ні в `.mdx`: вони живуть тільки в `@theme`. Опис пиши так, щоб агент, який прочитав лише його, міг правильно взяти компонент.
 
 ## Після кожної зміни компонента або токенів
 
