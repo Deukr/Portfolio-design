@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /*
-  Дизайн-токени. Опис і призначення кожного: розділ «Токени» в CLAUDE.md.
-  static: усі змінні потрапляють у CSS, навіть ще не використані
-  (потрібно для сторінки токенів у Storybook).
+  Design tokens. What each one is for: the Tokens section of CLAUDE.md.
+  static: every variable is emitted to the CSS, even if not used yet
+  (needed for the tokens page in Storybook).
 
-  Відступи окремо не оголошуємо. Беремо тільки кроки 2, 3, 4, 6, 8
+  Spacing is not declared separately. Use only the steps 2, 3, 4, 6, 8
   (8, 12, 16, 24, 32 px).
 */
 @theme static {
-  /* Кольори */
+  /* Colors */
   --color-*: initial;
   --color-canvas: #fafafa;
   --color-surface: #ffffff;
@@ -23,7 +23,7 @@
   --color-muted: #595064;
   --color-danger: #b3261e;
 
-  /* Розміри тексту */
+  /* Type scale */
   --text-*: initial;
 
   --text-display: clamp(54px, 6vw, 90px);
@@ -59,27 +59,27 @@
   --text-caption--line-height: 1.15;
   --text-caption--font-weight: 400;
 
-  /* Радіуси */
+  /* Radii */
   --radius-*: initial;
-  --radius-control: 8px; /* кнопки й поля */
-  --radius-card: 14px; /* картки й діалог */
+  --radius-control: 8px; /* buttons and fields */
+  --radius-card: 14px; /* cards and dialog */
 
-  /* Пропорції картинок (стандартні пропорції Tailwind лишаються) */
-  --aspect-cover: 4 / 3; /* обкладинка роботи */
-  --aspect-portrait: 4 / 5; /* портрет */
-  --aspect-illustration: 16 / 9; /* ілюстрація папки */
+  /* Image aspect ratios (Tailwind defaults are kept) */
+  --aspect-cover: 4 / 3; /* work cover */
+  --aspect-portrait: 4 / 5; /* portrait */
+  --aspect-illustration: 16 / 9; /* folder illustration */
 
-  /* Лише для сторінок, не для компонентів */
-  --container-page: 1200px; /* максимальна ширина контенту */
-  --spacing-section: 96px; /* відстань між великими секціями */
+  /* For pages only, not for components */
+  --container-page: 1200px; /* maximum content width */
+  --spacing-section: 96px; /* gap between large sections */
 }
 
-/* inline: змінна шрифту від next/font береться там, де стоїть клас шрифту. */
+/* inline: the next/font variable is read where the font class is applied. */
 @theme inline {
   --font-sans: var(--font-arimo), Arial, sans-serif;
 }
 
-/* Менший трекінг головного заголовка на мобільному (як у макеті). */
+/* Tighter tracking for the main heading on mobile (as in the mockup). */
 @media (max-width: 700px) {
   :root {
     --text-display--letter-spacing: -2px;

@@ -4,7 +4,7 @@ import addonDocs from "@storybook/addon-docs";
 import { arimo } from "../src/app/fonts";
 import "../src/app/globals.css";
 
-// Як у layout: клас шрифту на <html>, щоб він діяв і в історіях, і на docs.
+// Same as in the layout: the font class on <html> applies to both stories and docs.
 document.documentElement.classList.add(arimo.variable);
 
 export default definePreview({

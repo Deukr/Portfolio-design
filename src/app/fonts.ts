@@ -1,6 +1,6 @@
 import { Arimo } from "next/font/google";
 
-// Arimo має ті самі метрики, що й Arial із макета, і підтримує кирилицю.
+// Arimo has the same metrics as the mockup's Arial and supports Cyrillic.
 export const arimo = Arimo({
   subsets: ["latin", "cyrillic"],
   variable: "--font-arimo",
