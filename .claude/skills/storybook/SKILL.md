@@ -22,11 +22,11 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки, кнопки без заливки), `surface-tint` (кінець градієнта панелі), `line` (декоративні лінії й рамки карток), `accent`, `accent-hover`, `accent-light` (декор, не для тексту й не для фокуса), `accent-soft` (фон при наведенні), `text`, `muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-text`, `text-muted`, `text-danger`, `border-danger`.
+- Кольори: `canvas` (фон сторінки), `surface` (картки, кнопки без заливки), `line` (декоративні лінії й рамки карток), `accent`, `accent-hover`, `accent-soft` (фон при наведенні, декор, кінець градієнта панелі на 60%), `text`, `muted`. Усього 8. Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `bg-accent-soft`, `text-text`, `text-muted`.
 - Межа поля форми й кнопки без заливки: `muted` (контраст не менше 3:1), не `line`.
 - Контур фокуса: `outline-accent`, `outline-3`, `outline-offset-4`. Це дозволені параметри фокуса, а не відступи.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Розміри тексту: `text-display`, `text-stat`, `text-title`, `text-card-title`, `text-body`, `text-label`, `text-button`, `text-caption`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Розміри тексту: `text-display`, `text-stat`, `text-heading`, `text-lead`, `text-card-title`, `text-body`, `text-button`, `text-caption` (усього 8). Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Пропорції картинок: `aspect-cover` (обкладинка картки) та інші `--aspect-*` з `@theme`.
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 

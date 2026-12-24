@@ -72,9 +72,9 @@ Measured from the token values.
 - primary text (`surface` on `accent`): 5.72:1; on hover (`accent-hover`): 7.69:1.
 - secondary text (`text` on `surface`): 18.44:1; on hover (`accent-soft`): 15.15:1.
 - secondary border (`muted` on `canvas`): 7.30:1; on `surface`: 7.62:1.
-- focus outline (`accent` on `canvas`): 5.48:1; on `surface-tint`: 5.09:1.
+- focus outline (`accent` on `canvas`): 5.48:1; on `surface`: 5.72:1; on the end of the panel gradient (`accent-soft` at 60% over `surface`): 5.08:1; on `accent-soft`: 4.70:1.
 
-The focus outline uses `accent`, not `accent-light`: `accent-light` gives only 2.94:1 on `canvas`, below the 3:1 minimum.
+The focus outline always uses `accent`. A lighter color would fall below the 3:1 minimum on `canvas`.
 
 ## When to use
 

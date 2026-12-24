@@ -13,15 +13,12 @@
   --color-*: initial;
   --color-canvas: #fafafa;
   --color-surface: #ffffff;
-  --color-surface-tint: #f6effc;
   --color-line: #e4d5f3;
   --color-accent: #7952b3;
   --color-accent-hover: #63409a;
-  --color-accent-light: #ac80d9;
   --color-accent-soft: #efe5fa;
   --color-text: #151319;
   --color-muted: #595064;
-  --color-danger: #b3261e;
 
   /* Type scale */
   --text-*: initial;
@@ -35,9 +32,13 @@
   --text-stat--line-height: 1.15;
   --text-stat--font-weight: 700;
 
-  --text-title: 22px;
-  --text-title--line-height: 1.15;
-  --text-title--font-weight: 700;
+  --text-heading: 22px;
+  --text-heading--line-height: 1.15;
+  --text-heading--font-weight: 700;
+
+  --text-lead: 19px;
+  --text-lead--line-height: 1.6;
+  --text-lead--font-weight: 400;
 
   --text-card-title: 16px;
   --text-card-title--line-height: 1.15;
@@ -46,10 +47,6 @@
   --text-body: 16px;
   --text-body--line-height: 1.6;
   --text-body--font-weight: 400;
-
-  --text-label: 16px;
-  --text-label--line-height: 1.15;
-  --text-label--font-weight: 400;
 
   --text-button: 14px;
   --text-button--line-height: 1.15;

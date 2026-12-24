@@ -11,15 +11,12 @@ The values live in the `@theme` block in `src/app/globals.css`. They are shown h
 <ColorPalette>
   <ColorItem title="canvas" subtitle="page background" colors={{ canvas: "var(--color-canvas)" }} />
   <ColorItem title="surface" subtitle="cards, outline buttons" colors={{ surface: "var(--color-surface)" }} />
-  <ColorItem title="surface-tint" subtitle="end of the panel gradient" colors={{ "surface-tint": "var(--color-surface-tint)" }} />
   <ColorItem title="line" subtitle="dividers and card borders" colors={{ line: "var(--color-line)" }} />
   <ColorItem title="accent" subtitle="buttons, accent text" colors={{ accent: "var(--color-accent)" }} />
   <ColorItem title="accent-hover" subtitle="hover on the primary button" colors={{ "accent-hover": "var(--color-accent-hover)" }} />
-  <ColorItem title="accent-light" subtitle="decoration and focus ring, not for text" colors={{ "accent-light": "var(--color-accent-light)" }} />
-  <ColorItem title="accent-soft" subtitle="hover background" colors={{ "accent-soft": "var(--color-accent-soft)" }} />
+  <ColorItem title="accent-soft" subtitle="hover background, panel gradient end (at 60%), decoration" colors={{ "accent-soft": "var(--color-accent-soft)" }} />
   <ColorItem title="text" subtitle="main text" colors={{ text: "var(--color-text)" }} />
   <ColorItem title="muted" subtitle="secondary text, form field border" colors={{ muted: "var(--color-muted)" }} />
-  <ColorItem title="danger" subtitle="error" colors={{ danger: "var(--color-danger)" }} />
 </ColorPalette>
 
 ## Type
@@ -30,10 +27,10 @@ Each sample uses its own class, so size, line height, tracking and weight are sh
   <div className="flex flex-col gap-6 font-sans text-text">
     <div><div className="text-caption text-muted">text-display</div><div className="text-display">Design Portfolio</div></div>
     <div><div className="text-caption text-muted">text-stat</div><div className="text-stat">12+ years</div></div>
-    <div><div className="text-caption text-muted">text-title</div><div className="text-title">Dialog title</div></div>
+    <div><div className="text-caption text-muted">text-heading</div><div className="text-heading">Dialog title</div></div>
+    <div><div className="text-caption text-muted">text-lead</div><div className="text-lead">Connecting creativity, technology and people.</div></div>
     <div><div className="text-caption text-muted">text-card-title</div><div className="text-card-title">Card title</div></div>
     <div><div className="text-caption text-muted">text-body</div><div className="text-body">Body paragraph. Connecting creativity, technology and people, so that complex things become easy to understand.</div></div>
-    <div><div className="text-caption text-muted">text-label</div><div className="text-label">Menu label</div></div>
     <div><div className="text-caption text-muted">text-button</div><div className="text-button">Contact me</div></div>
     <div><div className="text-caption text-muted">text-caption</div><div className="text-caption">Caption or hint</div></div>
   </div>
