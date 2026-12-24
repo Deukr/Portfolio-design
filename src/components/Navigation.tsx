@@ -1,0 +1,178 @@
+"use client";
+
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+
+export type NavigationItemId = "about" | "projects" | "skills" | "contact";
+
+export interface NavigationProps {
+  /** The active item, or `undefined` when none is active. Marked with `aria-current="location"`. */
+  activeItem?: NavigationItemId;
+  /**
+   * Called when an item is activated by mouse, touch or keyboard.
+   * Call `event.preventDefault()` to handle the item yourself, for example to open a dialog
+   * or the folder. The component never moves focus into your dialog or folder: you do that.
+   */
+  onItemSelect?: (id: NavigationItemId, event: MouseEvent<HTMLAnchorElement>) => void;
+  /** Accessible name of the navigation landmark. */
+  "aria-label"?: string;
+  /** Makes the logo a link to this address. Without it, the logo is plain text. */
+  logoHref?: string;
+}
+
+const items: { id: NavigationItemId; label: string }[] = [
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
+
+const focusRing =
+  "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent";
+
+/** Matches the `md` breakpoint: from here the menu is shown inline. */
+const WIDE_QUERY = "(min-width: 768px)";
+
+/**
+ * Site header navigation: the logo and the main links.
+ * On a narrow screen the links collapse into a menu opened by the Menu button.
+ * See the Docs page for props, states, tokens and accessibility.
+ */
+export function Navigation({
+  activeItem,
+  onItemSelect,
+  "aria-label": ariaLabel = "Main",
+  logoHref,
+}: NavigationProps) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  // Opening the menu moves focus to the active item, or to the first one.
+  useEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    const target =
+      panel?.querySelector<HTMLAnchorElement>('a[aria-current="location"]') ??
+      panel?.querySelector<HTMLAnchorElement>("a");
+    target?.focus();
+  }, [open]);
+
+  // Close the menu when the screen becomes wide, and on a click outside the header.
+  useEffect(() => {
+    const wide = window.matchMedia(WIDE_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  // Escape closes the menu and returns focus to the Menu button.
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape" && open) {
+      setOpen(false);
+      toggleRef.current?.focus();
+    }
+  }
+
+  // Tabbing out of the header closes the menu without moving focus.
+  function handleBlur(event: FocusEvent<HTMLElement>) {
+    if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }
+
+  function handleSelect(id: NavigationItemId, event: MouseEvent<HTMLAnchorElement>) {
+    onItemSelect?.(id, event);
+    if (!open) return;
+    const link = event.currentTarget;
+    setOpen(false);
+    // The menu is now hidden. Focus is not forced anywhere: only if it would be lost
+    // (nothing such as a dialog took it), it goes back to the Menu button.
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (active === link || active === document.body) toggleRef.current?.focus();
+    });
+  }
+
+  const logo = (
+    <span className="text-heading text-text">PORTFOLIO</span>
+  );
+
+  return (
+    <header
+      ref={headerRef}
+      onKeyDown={handleKeyDown}
+      onBlur={handleBlur}
+      className="relative flex items-center justify-between gap-4"
+    >
+      {logoHref ? (
+        <a
+          href={logoHref}
+          className={`rounded-control hover:underline ${focusRing}`}
+        >
+          {logo}
+        </a>
+      ) : (
+        logo
+      )}
+
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+        className={`rounded-control border border-muted bg-surface px-4 py-2 text-body text-text hover:bg-accent-soft md:hidden ${focusRing}`}
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+
+      <nav
+        ref={panelRef}
+        id={panelId}
+        // Lets a click on the panel padding keep focus inside the header, so the menu stays open.
+        tabIndex={-1}
+        aria-label={ariaLabel}
+        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 rounded-card border border-line bg-surface p-4 md:static md:mt-0 md:block md:rounded-none md:border-0 md:bg-transparent md:p-0`}
+      >
+        <ul className="flex flex-col gap-4 md:flex-row md:gap-6">
+          {items.map(({ id, label }) => {
+            const active = id === activeItem;
+            return (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active ? "location" : undefined}
+                  onClick={(event) => handleSelect(id, event)}
+                  className={`block rounded-control py-2 text-body hover:underline ${
+                    active ? "text-accent-hover underline" : "text-text"
+                  } ${focusRing}`}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </header>
+  );
+}

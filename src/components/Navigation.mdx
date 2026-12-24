@@ -1,0 +1,99 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as NavigationStories from "./Navigation.stories";
+
+<Meta of={NavigationStories} />
+
+# Navigation
+
+The site header: the logo "PORTFOLIO" and the main links About, Projects, Skills and Contact. On a wide screen the links sit in a row. On a narrow screen they collapse into a menu opened by a Menu button.
+
+Items are real links (`<a href="#about">`), so the navigation works without JavaScript, like in the original mockup. Opening a dialog or the interactive folder is connected later through `onItemSelect`.
+
+<Canvas of={NavigationStories.Playground} />
+
+## Props
+
+<Controls of={NavigationStories.Playground} />
+
+| Prop | Type | Default | Purpose |
+|---|---|---|---|
+| `activeItem` | `"about" \| "projects" \| "skills" \| "contact"` | none | The active item. Gets `aria-current="location"` and the active style. |
+| `onItemSelect` | `(id, event) => void` | none | Called when an item is activated. Call `event.preventDefault()` to handle it yourself. |
+| `aria-label` | `string` | `"Main"` | Accessible name of the navigation landmark. Change it if the page has more than one navigation. |
+| `logoHref` | `string` | none | Turns the logo into a link. Without it the logo is plain text. |
+
+The items and their texts are fixed inside the component. `className` is not accepted: the look comes only from the design tokens.
+
+## States
+
+Each item has four states. Hover the links and press Tab in the story above to see them.
+
+- **Default**: `text` color, `text-body`.
+- **Hover**: underline. The color does not change.
+- **Focus-visible**: an `accent` outline with a gap, shown for keyboard focus only. It is the same rule as in Button (`outline-accent`, `outline-3`, `outline-offset-4`).
+- **Active**: `accent-hover` color and a permanent underline, plus `aria-current="location"`. The state is not shown by color alone.
+
+The Menu button (narrow screens only) has `muted` border, `surface` background, `accent-soft` background on hover and the same focus outline. Its text changes to "Close" while the menu is open.
+
+## Tokens used
+
+- Colors: `text`, `accent-hover`, `accent`, `accent-soft`, `muted`, `line`, `surface`.
+- Text: `text-heading` for the logo, `text-body` for the items and the Menu button.
+- Radius: `rounded-control` for the Menu button and focus shapes, `rounded-card` for the open menu panel.
+- Spacing: `gap-6` between items in a row, `gap-4` between items in the menu, `p-4` inside the panel, `px-4 py-2` in the Menu button, `py-2` in each item, `mt-2` between the header and the panel.
+- Focus outline: `outline-accent`, `outline-3`, `outline-offset-4`.
+
+There are no shadows and no new tokens.
+
+## Responsive behavior
+
+- From the standard `md` breakpoint and wider: the links are in a row on the right of the logo, and the Menu button is hidden.
+- Below `md`: the links are hidden. The Menu button opens a panel under the header with `surface` background, `line` border and `rounded-card`. Items are stacked vertically.
+- Use the **Viewport** button in the Storybook toolbar to switch to a mobile size.
+- The menu closes on Escape, on a click outside the header, when focus leaves the header with Tab, after choosing an item, and when the screen becomes wide.
+- The component adds no page padding. Put it inside a page container.
+
+## Accessibility
+
+- A `<header>` that contains a `<nav>` with the `aria-label` from the props and a list of links. The `menu` role is not used: this is site navigation, not an application menu.
+- Items are links. The Menu button is a native `<button>` with `aria-expanded` and `aria-controls` pointing to the panel. This is a toggle, not a page action, so it does not use `Button`.
+- The active item has `aria-current="location"`.
+- **Keyboard**: Tab and Shift+Tab move through the items in visual order. Enter follows a link. Space and Enter toggle the Menu button.
+- **Focus on open**: moves to the active item, or to the first item.
+- **Focus on Escape**: the menu closes and focus returns to the Menu button.
+- **Focus on choosing an item**: the component does not force focus anywhere. Your dialog or folder takes it. Only if nothing took focus (so it would be lost with the closed menu), focus goes back to the Menu button. When your dialog closes, return focus to the item or button that opened it.
+- A closed menu is hidden from the Tab order and from screen readers.
+
+### Contrast
+
+Measured from the token values.
+
+- Item text (`text` on `canvas`): 17.66:1. Active item (`accent-hover` on `canvas`): 7.37:1, and 6.82:1 on the end of the page panel gradient.
+- Menu button border (`muted` on `canvas`): 7.30:1, above the 3:1 minimum for borders.
+- Focus outline (`accent` on `canvas`): 5.48:1, on `surface`: 5.72:1, on the end of the page panel gradient: 5.08:1.
+
+## When to use
+
+- Use it once per page, as the main navigation in the header.
+- Set `activeItem` to the section or view that is currently shown.
+- Do not use it for actions such as "Contact me": use `Button`.
+- Do not add or rename items in the page code. Changes to the item list are made in the component.
+
+## Code
+
+```tsx
+import { Navigation } from "@/components/Navigation";
+
+<Navigation activeItem="about" />
+
+// Open a dialog or the folder yourself, then move focus there.
+<Navigation
+  activeItem={active}
+  onItemSelect={(id, event) => {
+    event.preventDefault();
+    openView(id);
+  }}
+/>
+
+<Navigation logoHref="/" aria-label="Main" />
+```
