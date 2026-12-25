@@ -1,0 +1,69 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ProjectFolderStories from "./ProjectFolder.stories";
+
+<Meta of={ProjectFolderStories} />
+
+# ProjectFolder
+
+The interactive lilac folder of the hero screen. Opening it shows four text categories: Social Media Design, Print Design, UI/UX & Web Design and AI & Content Creation.
+
+<Canvas of={ProjectFolderStories.Playground} />
+
+## Props
+
+<Controls of={ProjectFolderStories.Playground} />
+
+`onCategorySelect` receives one of these ids: `social-media`, `print`, `ui-ux` or `ai-content`.
+
+The categories and their texts are fixed inside the component. `className` is not accepted.
+
+## Variants and states
+
+There is one variant and one size.
+
+- **Closed**: the folder tilts toward the mouse pointer. After loading it plays the entrance animation once.
+- **Open**: the flap tilts back and the four categories fly out. Opening ends the entrance animation; closing does not restart it.
+- **Hover and focus-visible**: the folder flap gets lighter; categories get an `accent` border and `accent-soft` background. Keyboard focus shows the focus outline.
+- **Reduced motion**: with the system setting on, there is no entrance animation, tilt or transition.
+- **Hint position**: below the `md` breakpoint the hint stays one spacing step `4` under the visible bottom edge of the folder in both states and while it moves.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `accent`, `accent-hover`, `accent-soft`. The lilac shades and the glow are mixed from these with `color-mix()` and transparency.
+- Text: `text-card-title` for categories (`text-caption` on narrow screens), `text-caption` for the hint.
+- Radius: `rounded-card` for the folder, the paper sheets and the categories.
+- Spacing: step `3` inside the categories, step `4` between the folder and the hint on small screens.
+- Focus outline: `outline-accent`, `outline-3`, `outline-offset-4`.
+
+## Motion and geometry
+
+These are technical parameters of the illustration, not design tokens.
+
+- Entrance animation: the folder lifts very slightly and settles back. It takes 3.6 seconds and plays only once, with no rotation, scaling or repeat.
+- Pointer tilt: the folder leans gently toward the pointer, mostly sideways and up or down, with a slight turn in the plane. It returns to rest shortly after the pointer stops. It is off for touch input and for the open folder.
+- Sizes and positions live in `ProjectFolder.module.css`. The hint offsets follow the folder transforms: change them together.
+- The stage, folder, flap and paper sheets are a CSS drawing: their sizes, positions, perspective and tilt angles belong to the drawing only.
+- The sparkle glyphs and the glyph on the folder are decoration and have their own sizes.
+- Shadows and the brightness and saturation filters shape the volume of the drawing. Do not reuse any of these values in other components.
+
+## Accessibility
+
+- The entrance animation is shorter than 5 seconds and does not repeat, so no pause control is needed (WCAG 2.2.2 Pause, Stop, Hide). Keep it that way, or add a pause control.
+- The folder is a `<button>` with `aria-expanded` and the label "Open portfolio" or "Close portfolio". The categories are buttons. They are a specialised control, so they do not use `Button`.
+- Closed categories are hidden from the Tab order and screen readers.
+- The hint is announced through `aria-live="polite"`.
+- The sparkle and folder glyphs are decoration, not text. Automated contrast checks cannot measure them and report them as inconclusive; text contrast requirements do not apply to pure decoration.
+- The automated "content name mismatch" check is inconclusive for the folder button because its only content is a decorative glyph. It has no visible text label inside the button.
+
+## When to use
+
+- Once, on the home page hero.
+- Do not use it for ordinary actions (use `Button`) or for single works (use `WorkCard`).
+
+## Code
+
+```tsx
+import { ProjectFolder } from "@/components/ProjectFolder";
+
+<ProjectFolder open={open} onOpenChange={setOpen} onCategorySelect={openView} />
+```

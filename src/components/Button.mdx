@@ -40,6 +40,15 @@ A button for actions on the page, such as "Contact me" or "View projects". It re
 - **md**: regular, `px-6 py-3`.
 - **lg**: large, `px-8 py-4`. For hero blocks and other prominent places.
 
+### Compact on mobile
+
+`compactOnMobile` (`boolean`, default `false`) changes the size below the `md` breakpoint only. From `md` up the button looks the same as without it.
+
+- `lg` looks like `md` below `md`.
+- `md` becomes compact below `md`: `px-3 py-2`.
+
+The touch area extends above and below the visible button, so it stays comfortable to tap. Leave at least `gap-3` between compact buttons stacked in a column.
+
 ## States
 
 <Unstyled>
@@ -63,7 +72,8 @@ Pass `disabledReason` and the text appears under the button. It is linked with `
 - Colors: `accent`, `accent-hover`, `accent-soft`, `surface`, `text`, `muted`, `line`.
 - Text: `text-button` for the label, `text-caption` for the reason.
 - Radius: `rounded-control`.
-- Spacing: `px-6 py-3` (md), `px-8 py-4` (lg), `gap-2` between the button and its reason.
+- Focus outline: `outline-accent`, `outline-3`, `outline-offset-4`.
+- Spacing: `px-6 py-3` (md), `px-8 py-4` (lg), `px-3 py-2` (compact `md` on mobile), `gap-2` between the button and its reason.
 
 ## Contrast
 

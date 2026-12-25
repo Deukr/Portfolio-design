@@ -7,6 +7,7 @@ const meta = {
   argTypes: {
     variant: { control: "select", options: ["primary", "secondary"] },
     size: { control: "select", options: ["md", "lg"] },
+    compactOnMobile: { control: "boolean" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     children: { control: "text" },
@@ -15,6 +16,7 @@ const meta = {
     children: "Contact me",
     variant: "primary",
     size: "md",
+    compactOnMobile: false,
     disabled: false,
     disabledReason: "Fill in the form to continue.",
   },

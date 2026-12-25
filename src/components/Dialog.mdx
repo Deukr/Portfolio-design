@@ -1,0 +1,50 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as DialogStories from "./Dialog.stories";
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+A modal window with a heading, a short text and a Close button. The site uses it for views that do not have their own section yet.
+
+<Canvas of={DialogStories.Playground} />
+
+## Props
+
+<Controls of={DialogStories.Playground} />
+
+`className` is not accepted: the look comes only from the design tokens.
+
+## Variants and states
+
+There is one variant and one size. Closed (not rendered on screen) and open. The Close button has the states of `Button`.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `text`. The backdrop is `text` with transparency.
+- Text: `text-heading`, `text-body`, `text-button`.
+- Radius: `rounded-card`.
+- Width: `max-w-reading`.
+- Spacing: `p-8`, `mt-4`, `mt-6`.
+- Focus outline of the Close button: `outline-accent`, `outline-3`, `outline-offset-4`.
+
+## Accessibility
+
+- Native `<dialog>` opened with `showModal()`: focus stays inside, the rest of the page is inert.
+- The heading names the dialog through `aria-labelledby`.
+- Escape and the Close button close it. The browser returns focus to the element that had it before. If that element is hidden by then, the page moves focus to a visible control.
+
+## When to use
+
+- A short message or placeholder that does not need its own page.
+- Do not use it for long content or for forms with several steps.
+
+## Code
+
+```tsx
+import { Dialog } from "@/components/Dialog";
+
+<Dialog open={open} title="Contact" onClose={() => setOpen(false)}>
+  <p>Contact details will be added later.</p>
+</Dialog>
+```

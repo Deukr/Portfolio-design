@@ -1,0 +1,315 @@
+/*
+  Folder illustration. Every color is mixed from the @theme tokens.
+  The sizes and positions are illustration geometry taken from the mockup.
+*/
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 400px;
+  isolation: isolate;
+  scroll-margin-top: 16px;
+}
+
+.glow {
+  position: absolute;
+  inset: 10%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in oklab, var(--color-accent) 20%, var(--color-accent-soft)),
+    transparent 70%
+  );
+}
+
+.spark {
+  position: absolute;
+  color: color-mix(in oklab, var(--color-accent) 65%, var(--color-surface));
+}
+
+.sparkRight {
+  top: 10%;
+  right: 12%;
+  font-size: 36px;
+}
+
+.sparkLeft {
+  top: 22%;
+  left: 7%;
+  font-size: 28px;
+}
+
+.hint {
+  position: absolute;
+  bottom: 0;
+  color: var(--color-accent);
+  font-size: var(--text-caption);
+  text-align: center;
+}
+
+.folder {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  z-index: 3;
+  width: min(320px, 75%);
+  height: 180px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  transform: translate(-50%, -20%);
+  transition: transform 0.65s;
+  touch-action: manipulation;
+}
+
+.motion {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+  transition: transform 0.22s ease-out;
+}
+
+.float {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: folderFloat 3.6s ease-in-out 1;
+}
+
+/* saturate() restores the richness lost when the accent is mixed with white. */
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    130deg,
+    color-mix(in oklab, var(--color-accent) 40%, var(--color-surface)),
+    color-mix(in oklab, var(--color-accent) 72%, var(--color-surface))
+  );
+  filter: saturate(1.15);
+}
+
+.back::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 45%;
+  height: 45px;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: color-mix(in oklab, var(--color-accent) 44%, var(--color-surface));
+}
+
+.paper {
+  position: absolute;
+  top: -19px;
+  left: 12%;
+  width: 76%;
+  height: 88%;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  transform: rotate(-7deg);
+}
+
+.paperTwo {
+  top: -12px;
+  transform: rotate(5deg);
+}
+
+.front {
+  position: absolute;
+  inset: 22px 0 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--color-accent) 24%, var(--color-surface));
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-accent) 40%, var(--color-surface)),
+    color-mix(in oklab, var(--color-accent) 75%, var(--color-surface)) 60%,
+    var(--color-accent)
+  );
+  box-shadow:
+    inset 0 2px 6px color-mix(in srgb, var(--color-surface) 47%, transparent),
+    0 16px 30px color-mix(in srgb, var(--color-accent) 27%, transparent);
+  color: var(--color-surface);
+  font-size: 55px;
+  filter: saturate(1.15);
+  transform-origin: bottom;
+  transition: transform 0.6s;
+}
+
+.folder:hover .front {
+  filter: saturate(1.15) brightness(1.05);
+}
+
+.category {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44%;
+  max-width: 210px;
+  min-height: 84px;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-accent) 15%, transparent);
+  color: var(--color-accent-hover);
+  font-size: var(--text-card-title);
+  font-weight: var(--text-card-title--font-weight);
+  line-height: var(--text-card-title--line-height);
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0) scale(0.5);
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1.15),
+    opacity 0.4s,
+    visibility 0.4s,
+    background-color 0.2s,
+    border-color 0.2s;
+  touch-action: manipulation;
+}
+
+.category:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.folder:focus-visible,
+.category:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Open state */
+.stage[data-open] .folder {
+  transform: translate(-50%, 12%) scale(0.75);
+}
+
+.stage[data-open] .front {
+  transform: rotateX(-24deg);
+}
+
+.stage[data-open] .motion {
+  transform: none;
+}
+
+.folder[data-tracking] .float {
+  animation-play-state: paused;
+}
+
+.stage[data-intro-ended] .float {
+  animation: none;
+}
+
+.stage[data-open] .category {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--x), var(--y)) scale(1);
+}
+
+.stage[data-open] .social-media {
+  --x: -105%;
+  --y: -210%;
+}
+
+.stage[data-open] .print {
+  --x: 5%;
+  --y: -210%;
+  transition-delay: 0.07s;
+}
+
+.stage[data-open] .ui-ux {
+  --x: -105%;
+  --y: -100%;
+  transition-delay: 0.14s;
+}
+
+.stage[data-open] .ai-content {
+  --x: 5%;
+  --y: -100%;
+  transition-delay: 0.21s;
+}
+
+/* A single soft lift: no rotation or scaling, and shorter than 5 seconds. */
+@keyframes folderFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 700px) {
+  .stage {
+    height: 360px;
+  }
+
+  .stage[data-open] .folder {
+    transform: translate(-50%, 6%) scale(0.7);
+  }
+
+  .category {
+    font-size: var(--text-caption);
+  }
+}
+
+/*
+  Below the md breakpoint the hint follows the visible bottom edge of the folder, 16px under it.
+  Bottom edge = 48% (folder top) + its transformed height: 144px closed, more when open.
+  Same duration and easing as the folder, so the gap holds while it moves.
+  The margin reserves room for a two-line hint, so the content below never jumps.
+*/
+@media (max-width: 767.98px) {
+  .stage {
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+
+  .hint {
+    top: calc(48% + 144px + var(--spacing) * 4);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    transition: top 0.65s;
+  }
+
+  /* 701–767px: the open folder is translate(-50%, 12%) scale(0.75). */
+  .stage[data-open] .hint {
+    top: calc(48% + 179.1px + var(--spacing) * 4);
+  }
+}
+
+@media (max-width: 700px) {
+  /* The open folder is translate(-50%, 6%) scale(0.7). */
+  .stage[data-open] .hint {
+    top: calc(48% + 163.8px + var(--spacing) * 4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    transition: none !important;
+  }
+
+  .float {
+    animation: none;
+  }
+
+  .motion {
+    transform: none !important;
+  }
+}

@@ -12,6 +12,11 @@ export interface ButtonProps
   /** `md` is the regular size, `lg` is the large one. */
   size?: ButtonSize;
   /**
+   * Below the `md` breakpoint shows the button one step smaller: `lg` looks like `md`,
+   * `md` gets compact padding. The touch area stays taller than the visible button.
+   */
+  compactOnMobile?: boolean;
+  /**
    * Blocks activation but keeps the button focusable.
    * Sets `aria-disabled="true"`, not the native `disabled` attribute.
    */
@@ -44,6 +49,15 @@ const sizes: Record<ButtonSize, string> = {
   lg: "px-8 py-4",
 };
 
+// `compactOnMobile`: the visible size below `md`, the regular size from `md`.
+const compactSizes: Record<ButtonSize, string> = {
+  md: "px-3 py-2 md:px-6 md:py-3",
+  lg: "px-6 py-3 md:px-8 md:py-4",
+};
+
+// An invisible layer that extends the touch area above and below a compact button.
+const touchArea = "relative after:absolute after:inset-x-0 after:-inset-y-2 md:static md:after:hidden";
+
 /**
  * Button for actions such as "Contact me" or "View projects".
  * See the Docs page for variants, states, tokens and usage.
@@ -51,6 +65,7 @@ const sizes: Record<ButtonSize, string> = {
 export function Button({
   variant = "primary",
   size = "md",
+  compactOnMobile = false,
   disabled = false,
   disabledReason,
   type = "button",
@@ -81,7 +96,9 @@ export function Button({
         [describedBy, hasReason ? reasonId : undefined].filter(Boolean).join(" ") || undefined
       }
       onClick={handleClick}
-      className={`${base} ${variants[variant]} ${sizes[size]}`}
+      className={`${base} ${variants[variant]} ${
+        compactOnMobile ? `${compactSizes[size]} ${touchArea}` : sizes[size]
+      }`}
     >
       {children}
     </button>

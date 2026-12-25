@@ -113,7 +113,7 @@ export function Navigation({
   }
 
   const logo = (
-    <span className="text-heading text-text">PORTFOLIO</span>
+    <span className="text-card-title text-text md:text-heading">PORTFOLIO</span>
   );
 
   return (
@@ -140,7 +140,7 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={`rounded-control border border-muted bg-surface px-4 py-2 text-body text-text hover:bg-accent-soft md:hidden ${focusRing}`}
+        className={`relative rounded-control border border-muted bg-surface px-3 py-2 text-button text-text after:absolute after:-inset-2 hover:bg-accent-soft md:hidden ${focusRing}`}
       >
         {open ? "Close" : "Menu"}
       </button>

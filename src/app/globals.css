@@ -66,6 +66,9 @@
   --aspect-portrait: 4 / 5; /* portrait */
   --aspect-illustration: 16 / 9; /* folder illustration */
 
+  /* Width of a readable text block: intro paragraph and dialog */
+  --container-reading: 28rem; /* 448px */
+
   /* For pages only, not for components */
   --container-page: 1200px; /* maximum content width */
   --spacing-section: 96px; /* gap between large sections */
