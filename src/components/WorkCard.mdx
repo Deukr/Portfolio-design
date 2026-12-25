@@ -1,0 +1,81 @@
+import { Canvas, Controls, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import cover from "../assets/work-cover-example.jpg";
+import { WorkCard } from "./WorkCard";
+import * as WorkCardStories from "./WorkCard.stories";
+
+<Meta of={WorkCardStories} />
+
+# WorkCard
+
+A card for one work in the portfolio: cover, title and short description. The whole card is a single link, so it works with the keyboard and with screen readers.
+
+<Canvas of={WorkCardStories.Playground} />
+
+## Props
+
+<Controls of={WorkCardStories.Playground} />
+
+All four props are required. `className` is not accepted: the look comes only from the design tokens. The card fills the width of its container, so the page grid decides how wide it is.
+
+## Variants
+
+There is one variant and one size. Cards in a row look the same, with different content:
+
+<Unstyled>
+  <div className="grid grid-cols-1 gap-6 font-sans text-text md:grid-cols-3">
+    <WorkCard cover={cover} href="#projects" title="Social Media Design" description="Visual content and announcements for company social media." />
+    <WorkCard cover={cover} href="#projects" title="Print Design" description="Multilingual flyers, informational materials and print preparation." />
+    <WorkCard cover={cover} href="#projects" title="UI/UX & Web Design" description="Study projects: landing pages, website redesign and mobile app design." />
+  </div>
+</Unstyled>
+
+## States
+
+- **Default**: `surface` background with a `line` border.
+- **Hover**: the background becomes `accent-soft`, the border `accent`, and the title `accent-hover`. Hover a card above to see it.
+- **Focus**: a visible `accent` outline with a gap, shown for keyboard focus only. Press Tab to see it.
+
+There is no disabled state: if a work has no page to open, do not show it as a card.
+
+## Accessibility
+
+- The link is named by its visible text: the title, then the description.
+- The cover is decorative (empty `alt`), because the title already names the work.
+- The title is a level 3 heading: place the cards under a level 2 section heading.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `accent`, `accent-hover`, `accent-soft`, `text`, `muted`.
+- Text: `text-card-title` for the title, `text-body` for the description.
+- Radius: `rounded-card`.
+- Aspect ratio: `aspect-cover`.
+- Spacing: `p-4` around the text, `gap-2` between the title and the description.
+
+## Contrast
+
+Measured from the token values.
+
+- title (`text` on `surface`): 18.44:1; on hover (`accent-hover` on `accent-soft`): 6.32:1.
+- description (`muted` on `surface`): 7.62:1; on hover (`accent-soft`): 6.26:1.
+- focus outline (`accent` on `canvas`): 5.48:1; on `surface`: 5.72:1.
+
+## When to use
+
+- Use it for a work or a category of works that has its own page or section.
+- Keep the description to one or two sentences.
+- Do not put buttons or other links inside the card: the whole card is already a link.
+- Do not use it for an action such as opening a form: use `Button`.
+
+## Code
+
+```tsx
+import cover from "@/assets/work-cover-example.jpg";
+import { WorkCard } from "@/components/WorkCard";
+
+<WorkCard
+  cover={cover}
+  title="Social Media Design"
+  description="Visual content and announcements for company social media."
+  href="#projects"
+/>
+```
