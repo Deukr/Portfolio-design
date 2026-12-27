@@ -42,6 +42,7 @@ export function Textarea({
       />
       {message && (
         <p id={messageId} className={`text-caption ${error ? "text-danger" : "text-muted"}`}>
+          {error && <span className="sr-only">Error: </span>}
           {message}
         </p>
       )}

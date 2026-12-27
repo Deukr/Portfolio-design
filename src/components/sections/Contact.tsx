@@ -1,105 +1,79 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useActionState, useEffect, useRef, type FormEvent, type MouseEvent } from "react";
 import illustration from "@/assets/contact-phone.png";
 import { Button } from "@/components/Button";
 import { FormAlert } from "@/components/FormAlert";
 import { Input } from "@/components/Input";
 import { Textarea } from "@/components/Textarea";
+import { submitContact } from "./contact.actions";
+import type { ContactState, ContactValues } from "./contact.validation";
 import styles from "./Contact.module.css";
 
-export interface ContactMessage {
-  name: string;
-  email: string;
-  message: string;
-  /** Honeypot: people never see this field, so a filled value means a bot. */
-  website: string;
-}
-
 interface ContactProps {
-  /** Resolves only when the server has confirmed that the message was sent. */
-  send?: (data: ContactMessage) => Promise<void>;
+  /** The server function the form calls. Replaced only in Storybook. */
+  action?: typeof submitContact;
 }
 
-// Sending is not connected yet: never report success without a server.
-async function notConnected(): Promise<void> {
-  throw new Error("Sending is not connected yet.");
-}
-
-const MESSAGE_LIMIT = 1000;
 const fieldNames = ["name", "email", "message"] as const;
-type FieldName = (typeof fieldNames)[number];
-type Errors = Partial<Record<FieldName, string>>;
 
-function validate({ name, email, message }: ContactMessage): Errors {
-  const errors: Errors = {};
-  if (!name.trim()) errors.name = "Please enter your name.";
-  if (!email.trim()) errors.email = "Please enter your email address.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-    errors.email = "Please enter a valid email address.";
-  if (!message.trim()) errors.message = "Please tell me about your project.";
-  else if (message.length > MESSAGE_LIMIT)
-    errors.message = "Your message must be 1000 characters or fewer.";
-  return errors;
-}
-
-const empty: ContactMessage = { name: "", email: "", message: "", website: "" };
+const initialState: ContactState = {
+  status: "idle",
+  errors: {},
+  values: { name: "", email: "", message: "" },
+};
 
 /** The "Contact" section: an invitation with an illustration and the contact form. */
-export function Contact({ send = notConnected }: ContactProps) {
-  const [values, setValues] = useState(empty);
-  const [attempted, setAttempted] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+export function Contact({ action = submitContact }: ContactProps) {
   // A ref, not state: a second click can arrive before the next render.
   const sending = useRef(false);
   const summary = useRef<HTMLDivElement>(null);
 
-  const errors = attempted ? validate(values) : {};
+  const [state, formAction, pending] = useActionState(
+    async (previous: ContactState, formData: FormData): Promise<ContactState> => {
+      try {
+        return await action(previous, formData);
+      } catch {
+        // The server did not answer: keep what was typed.
+        const read = (key: keyof ContactValues) => String(formData.get(key) ?? "");
+        return {
+          status: "failed",
+          errors: {},
+          values: { name: read("name"), email: read("email"), message: read("message") },
+        };
+      } finally {
+        sending.current = false;
+      }
+    },
+    initialState,
+  );
+  const { status, errors, values } = state;
   const failed = fieldNames.filter((name) => errors[name]);
-  const busy = status === "sending";
 
-  function field(name: keyof ContactMessage) {
-    return {
-      id: `contact-${name}`,
-      name,
-      value: values[name],
-      readOnly: busy,
-      onChange: (event: { target: { value: string } }) => {
-        const { value } = event.target;
-        setValues((current) => ({ ...current, [name]: value }));
-        if (!sending.current) setStatus("idle");
-      },
-    };
+  // Every answer with errors moves focus to the summary.
+  useEffect(() => {
+    if (state.status === "invalid") summary.current?.focus();
+  }, [state]);
+
+  function handleSubmit(event: FormEvent) {
+    if (sending.current) event.preventDefault();
+    else sending.current = true;
   }
 
-  function focusField(event: MouseEvent, name: FieldName) {
+  function focusField(event: MouseEvent, name: keyof ContactValues) {
     event.preventDefault();
     document.getElementById(`contact-${name}`)?.focus();
   }
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    if (sending.current) return;
-    setAttempted(true);
-    setStatus("idle");
-    if (Object.keys(validate(values)).length > 0) {
-      // The summary appears with the next render.
-      requestAnimationFrame(() => summary.current?.focus());
-      return;
-    }
-    sending.current = true;
-    setStatus("sending");
-    try {
-      await send(values);
-      setValues(empty);
-      setAttempted(false);
-      setStatus("sent");
-    } catch {
-      setStatus("failed");
-    } finally {
-      sending.current = false;
-    }
+  function field(name: keyof ContactValues) {
+    return {
+      id: `contact-${name}`,
+      name,
+      defaultValue: values[name],
+      readOnly: pending,
+      error: errors[name],
+    };
   }
 
   return (
@@ -129,82 +103,85 @@ export function Contact({ send = notConnected }: ContactProps) {
         </div>
       </div>
 
-      <form
-        noValidate
-        onSubmit={handleSubmit}
-        className="flex min-w-0 flex-col gap-4 rounded-card border border-line bg-surface p-4 md:p-6 lg:gap-6 lg:p-8"
-      >
-        {failed.length > 0 && (
-          <FormAlert
-            ref={summary}
-            tone="error"
-            role="alert"
-            tabIndex={-1}
-            title="Please check the following fields:"
+      <div className="min-w-0">
+        {status !== "sent" && (
+          <form
+            noValidate
+            action={formAction}
+            onSubmit={handleSubmit}
+            className="flex min-w-0 flex-col gap-4 rounded-card border border-line bg-surface p-4 md:p-6 lg:gap-6 lg:p-8"
           >
-            <ul>
-              {failed.map((name) => (
-                <li key={name}>
-                  <a
-                    href={`#contact-${name}`}
-                    onClick={(event) => focusField(event, name)}
-                    className="underline outline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-accent"
-                  >
-                    {errors[name]}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </FormAlert>
+            {failed.length > 0 && (
+              <FormAlert
+                ref={summary}
+                tone="error"
+                role="alert"
+                tabIndex={-1}
+                title="Please check the following fields:"
+              >
+                <ul>
+                  {failed.map((name) => (
+                    <li key={name}>
+                      <a
+                        href={`#contact-${name}`}
+                        onClick={(event) => focusField(event, name)}
+                        className="underline outline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-accent"
+                      >
+                        {errors[name]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </FormAlert>
+            )}
+
+            <Input {...field("name")} label="Name" placeholder="Your name" autoComplete="name" />
+            <Input
+              {...field("email")}
+              type="email"
+              label="Email Address"
+              placeholder="Your email address"
+              autoComplete="email"
+            />
+            <Textarea
+              {...field("message")}
+              label="Tell me about your project"
+              placeholder="Share your ideas and project details..."
+              hint="Up to 1000 characters"
+            />
+
+            {/* Honeypot for bots: off screen, out of the tab order and hidden from screen readers. */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-hp-check">Do not fill in this field</label>
+              <input id="contact-hp-check" name="hp_check" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            {/* A grid stretches the button to the full width of the form. */}
+            <div className="grid">
+              <Button type="submit" size="lg" disabled={pending}>
+                {pending ? "Sending..." : "Send Message"}
+              </Button>
+            </div>
+            <p className="text-center text-caption text-muted">I aim to reply within 1–2 business days.</p>
+
+            {status === "failed" && !pending && (
+              <FormAlert tone="error" role="alert">
+                Something went wrong. Please try again or contact me by email.
+              </FormAlert>
+            )}
+          </form>
         )}
 
-        <Input {...field("name")} label="Name" placeholder="Your name" autoComplete="name" required error={errors.name} />
-        <Input
-          {...field("email")}
-          type="email"
-          label="Email Address"
-          placeholder="Your email address"
-          autoComplete="email"
-          required
-          error={errors.email}
-        />
-        <Textarea
-          {...field("message")}
-          label="Tell me about your project"
-          placeholder="Share your ideas and project details..."
-          hint="Up to 1000 characters"
-          required
-          error={errors.message}
-        />
-
-        <div className="sr-only" aria-hidden="true">
-          <label htmlFor="contact-website">Website</label>
-          <input {...field("website")} type="text" tabIndex={-1} autoComplete="off" />
-        </div>
-
-        {/* A grid stretches the button to the full width of the form. */}
-        <div className="grid">
-          <Button type="submit" size="lg" disabled={busy}>
-            {busy ? "Sending..." : "Send Message"}
-          </Button>
-        </div>
-        <p className="text-center text-caption text-muted">I aim to reply within 1–2 business days.</p>
-
         {/* The live region is always on the page, so its new text is announced. */}
-        <div role="status" className="empty:hidden">
-          {busy && <span className="sr-only">Sending...</span>}
+        <div role="status">
+          {pending && <span className="sr-only">Sending...</span>}
           {status === "sent" && (
             <FormAlert tone="success">
               Thank you! Your message has been sent. I’ll get back to you soon.
             </FormAlert>
           )}
         </div>
-        {status === "failed" && (
-          <FormAlert tone="error" role="alert">
-            Something went wrong. Please try again or contact me by email.
-          </FormAlert>
-        )}
-      </form>
+      </div>
     </section>
   );
 }

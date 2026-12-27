@@ -30,6 +30,7 @@ export function Input({ label, error, id, "aria-describedby": describedBy, ...re
       />
       {error && (
         <p id={errorId} className="text-caption text-danger">
+          <span className="sr-only">Error: </span>
           {error}
         </p>
       )}

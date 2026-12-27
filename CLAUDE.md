@@ -81,7 +81,7 @@
 | `FormAlert` | повідомлення форми: `tone` `error` / `success`, `title`, `children` | error, success |
 | `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`, `size` `reading` / `wide` (ширина `wide` — у `Dialog.module.css`) | відкритий / закритий; Close — це `Button` |
 
-Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `Contact` (`id="contact"`) — форма зв’язку; надсилання листів ще не підключене, тому за замовчуванням показує помилку надсилання.
+Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `Contact` (`id="contact"`) — форма зв’язку; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
 
 - Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.

@@ -1,14 +1,26 @@
 import type { ComponentType } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Contact } from "./Contact";
+import type { submitContact } from "./contact.actions";
+import { checkContact } from "./contact.validation";
 
 type PlaygroundArgs = {
   serverAnswer: "success" | "failure" | "never";
 };
 
-const answers: Record<PlaygroundArgs["serverAnswer"], () => Promise<void>> = {
-  success: () => new Promise((resolve) => setTimeout(resolve, 1000)),
-  failure: () => new Promise((_, reject) => setTimeout(reject, 1000)),
+const wait = () => new Promise((resolve) => setTimeout(resolve, 1000));
+
+const answers: Record<PlaygroundArgs["serverAnswer"], typeof submitContact> = {
+  // The same checks as on the server, but nothing is sent from Storybook.
+  success: async (_previous, formData) => {
+    await wait();
+    const empty = { name: "", email: "", message: "" };
+    return checkContact(formData).answer ?? { status: "sent", errors: {}, values: empty };
+  },
+  failure: async () => {
+    await wait();
+    throw new Error("No answer from the server.");
+  },
   never: () => new Promise(() => {}),
 };
 
@@ -23,7 +35,7 @@ const meta = {
     },
   },
   args: { serverAnswer: "success" },
-  render: ({ serverAnswer }) => <Contact key={serverAnswer} send={answers[serverAnswer]} />,
+  render: ({ serverAnswer }) => <Contact key={serverAnswer} action={answers[serverAnswer]} />,
 } satisfies Meta<PlaygroundArgs>;
 
 export default meta;
