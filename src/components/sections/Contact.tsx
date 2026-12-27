@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useActionState, useEffect, useRef, type FormEvent, type MouseEvent } from "react";
+import { useActionState, useEffect, useRef, type FormEvent } from "react";
 import illustration from "@/assets/contact-phone.png";
 import { Button } from "@/components/Button";
 import { FormAlert } from "@/components/FormAlert";
@@ -28,7 +28,6 @@ const initialState: ContactState = {
 export function Contact({ action = submitContact }: ContactProps) {
   // A ref, not state: a second click can arrive before the next render.
   const sending = useRef(false);
-  const summary = useRef<HTMLDivElement>(null);
 
   const [state, formAction, pending] = useActionState(
     async (previous: ContactState, formData: FormData): Promise<ContactState> => {
@@ -49,21 +48,17 @@ export function Contact({ action = submitContact }: ContactProps) {
     initialState,
   );
   const { status, errors, values } = state;
-  const failed = fieldNames.filter((name) => errors[name]);
 
-  // Every answer with errors moves focus to the summary.
+  // After an answer with errors, focus moves to the first field that needs a fix.
   useEffect(() => {
-    if (state.status === "invalid") summary.current?.focus();
+    if (state.status !== "invalid") return;
+    const first = fieldNames.find((name) => state.errors[name]);
+    document.getElementById(`contact-${first}`)?.focus();
   }, [state]);
 
   function handleSubmit(event: FormEvent) {
     if (sending.current) event.preventDefault();
     else sending.current = true;
-  }
-
-  function focusField(event: MouseEvent, name: keyof ContactValues) {
-    event.preventDefault();
-    document.getElementById(`contact-${name}`)?.focus();
   }
 
   function field(name: keyof ContactValues) {
@@ -111,30 +106,6 @@ export function Contact({ action = submitContact }: ContactProps) {
             onSubmit={handleSubmit}
             className="flex min-w-0 flex-col gap-4 rounded-card border border-line bg-surface p-4 md:p-6 lg:gap-6 lg:p-8"
           >
-            {failed.length > 0 && (
-              <FormAlert
-                ref={summary}
-                tone="error"
-                role="alert"
-                tabIndex={-1}
-                title="Please check the following fields:"
-              >
-                <ul>
-                  {failed.map((name) => (
-                    <li key={name}>
-                      <a
-                        href={`#contact-${name}`}
-                        onClick={(event) => focusField(event, name)}
-                        className="underline outline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-accent"
-                      >
-                        {errors[name]}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </FormAlert>
-            )}
-
             <Input {...field("name")} label="Name" placeholder="Your name" autoComplete="name" />
             <Input
               {...field("email")}
