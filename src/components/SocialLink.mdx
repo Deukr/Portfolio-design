@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as SocialLinkStories from "./SocialLink.stories";
+
+<Meta of={SocialLinkStories} />
+
+# SocialLink
+
+A round icon link to a social network profile. The page footer uses it.
+
+<Canvas of={SocialLinkStories.Playground} />
+
+## Props
+
+<Controls of={SocialLinkStories.Playground} />
+
+Both props are required and have no default. `className` is not accepted: the parent positions the link.
+
+- **network**: `tiktok` or `instagram`. Sets the icon and the accessible name.
+- **href**: address of the profile. Use only real profile addresses.
+
+## States
+
+- **Default**: transparent background, `accent` border and icon.
+- **Hover**: `accent` fill with a `surface` icon.
+- **Focus**: `accent` outline, shown for keyboard users.
+
+It is an ordinary navigation link, so it has no disabled state: without an address, do not render it.
+
+## When to use
+
+Use it for a link to a profile. For a link with text, use `Button` with `href`.
+
+## Accessibility
+
+The link is named by `aria-label`: the network name and "(opens in a new tab)".
+The icon is hidden from screen readers.
+The click area includes the whole circle and is large enough for touch.
+The link always opens in a new tab, with `rel="noopener noreferrer"`.
+
+## Tokens used
+
+- Colors: `accent`, `surface`.
+- Shape: `rounded-full`.
+- Spacing: `p-3`. Icon size: `size-6`.
+
+## Code
+
+```tsx
+import { SocialLink } from "@/components/SocialLink";
+
+<SocialLink network="instagram" href="https://www.instagram.com/art.aigallery/" />
+```

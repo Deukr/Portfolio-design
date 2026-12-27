@@ -27,7 +27,8 @@ export interface NavigationProps {
   logoHref?: string;
 }
 
-const items: { id: NavigationItemId; label: string }[] = [
+/** The main links of the site. The footer shows the same ones. */
+export const navigationItems: { id: NavigationItemId; label: string }[] = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
@@ -154,7 +155,7 @@ export function Navigation({
         className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 rounded-card border border-line bg-surface p-4 md:static md:mt-0 md:block md:rounded-none md:border-0 md:bg-transparent md:p-0`}
       >
         <ul className="flex flex-col gap-4 md:flex-row md:gap-6">
-          {items.map(({ id, label }) => {
+          {navigationItems.map(({ id, label }) => {
             const active = id === activeItem;
             return (
               <li key={id}>

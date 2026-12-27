@@ -7,7 +7,7 @@
 - Сайт-портфоліо «Digital Specialist».
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
-- Сайт: `src/app/` (сторінка `page.tsx`: `HeroScreen.tsx` + секція `SelectedWork`); компоненти: `src/components/`; картинки: `src/assets/`.
+- Сайт: `src/app/` (сторінка `page.tsx`: `HeroScreen.tsx` + секції `SelectedWork`, `Contact`, `Footer`); компоненти: `src/components/`; картинки: `src/assets/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
 - Мова інтерфейсу, Storybook (зокрема `title`) і коментарів у коді — тільки англійська. Цей файл і спілкування зі мною — українською або російською.
 - `lang="en"` у `layout` не змінюй. Шрифти лишаються з `subsets: ['latin', 'cyrillic']`.
@@ -59,7 +59,7 @@
 - Радіуси: `rounded-control` 8px (кнопки, поля), `rounded-card` 14px (картки, діалог, панель).
 - Пропорції: `aspect-cover` 4:3 (обкладинка), `aspect-portrait` 4:5 (портрет), `aspect-illustration` 16:9.
 - Ширина тексту: `max-w-reading` 448px (абзац першого екрана, діалог).
-- `rounded-full` — для круглих індикаторів і стрілок (`ArrowBadge`).
+- `rounded-full` — для круглих індикаторів, стрілок (`ArrowBadge`) та іконок соцмереж (`SocialLink`).
 - Тільки для сторінок: `max-w-page` 1200px, `py-section` / `gap-section` 96px.
 - Фокус: `outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent`. Ці 3px і 4px — не відступи компонентів.
 
@@ -73,6 +73,7 @@
 | `Navigation` | шапка: PORTFOLIO, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `md` — меню | default, hover, focus, active; меню відкрите / закрите |
 | `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
+| `SocialLink` | кругле посилання-іконка на профіль: `network` `tiktok` / `instagram`, `href` | default, hover, focus (без disabled) |
 | `ArrowBadge` | декоративна кругла стрілка: `size` `sm` / `lg`, `tone` `accent` / `accent-hover`, `active` | default, filled (hover / focus батька або `active`) |
 | `FolderCard` | папка категорії в Selected work: `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
 | `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |
@@ -81,7 +82,7 @@
 | `FormAlert` | повідомлення форми: `tone` `error` / `success`, `title`, `children` | error, success |
 | `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`, `size` `reading` / `wide` (ширина `wide` — у `Dialog.module.css`) | відкритий / закритий; Close — це `Button` |
 
-Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `Contact` (`id="contact"`) — форма зв’язку; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
+Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `Contact` (`id="contact"`) — форма зв’язку; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. `Footer` (`id="footer"`) — логотип, ті самі пункти, що в `Navigation` (`navigationItems`), `SocialLink` і копірайт. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
 
 - Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
@@ -107,5 +108,6 @@
 ## Посилання
 
 - План сайту: [docs/site-plan.html](docs/site-plan.html)
+- Опис головної сторінки (секції, id, адаптивність): [docs/homepage.md](docs/homepage.md)
 - Макет першого екрана (джерело токенів, не Figma): [docs/hero-mockup.html](docs/hero-mockup.html)
 - Storybook: http://localhost:6006 після `npm run storybook` (опублікованої адреси в репозиторії немає).
