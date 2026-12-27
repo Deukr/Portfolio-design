@@ -1,0 +1,38 @@
+import { Canvas, Controls, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { Textarea } from "./Textarea";
+import * as Stories from "./Textarea.stories";
+
+<Meta of={Stories} />
+
+# Textarea
+
+A multi-line form field with a visible label, a hint and its own error message.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## States
+
+<Unstyled>
+  <div className="grid gap-6 font-sans text-text md:grid-cols-2">
+    <Textarea label="Tell me about your project" placeholder="Share your ideas and project details..." />
+    <Textarea label="Tell me about your project" defaultValue="A poster series for a local festival." />
+    <Textarea label="Tell me about your project" placeholder="Share your ideas and project details..." error="Please tell me about your project." />
+    <Textarea label="Tell me about your project" placeholder="Share your ideas and project details..." disabled />
+  </div>
+</Unstyled>
+
+- **Default**: `muted` border on `surface`.
+- **Hover**: `accent` border.
+- **Focus**: `accent` outline with a gap.
+- **Error**: pass `error`. The border and the text use `danger`; the field gets `aria-invalid` and the text is linked with `aria-describedby`. The `hint` is replaced by the error.
+- **Disabled**: `accent-soft` background, `line` border.
+
+## Props
+
+`label` (required), `hint`, `rows` (default 5), `error` and the native `<textarea>` attributes. `className` is not accepted.
+
+## Tokens used
+
+Colors `surface`, `text`, `muted`, `line`, `accent`, `accent-soft`, `danger`; `text-card-title` (label), `text-body` (value), `text-caption` (messages); `rounded-control`; `px-4 py-3`, `gap-2`.

@@ -1,0 +1,38 @@
+import { Canvas, Controls, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { Input } from "./Input";
+import * as Stories from "./Input.stories";
+
+<Meta of={Stories} />
+
+# Input
+
+A single-line form field with a visible label and its own error message.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## States
+
+<Unstyled>
+  <div className="grid gap-6 font-sans text-text md:grid-cols-2">
+    <Input label="Name" placeholder="Your name" />
+    <Input label="Name" defaultValue="Anna" />
+    <Input label="Name" placeholder="Your name" error="Please enter your name." />
+    <Input label="Name" placeholder="Your name" disabled />
+  </div>
+</Unstyled>
+
+- **Default**: `muted` border on `surface`.
+- **Hover**: `accent` border.
+- **Focus**: `accent` outline with a gap.
+- **Error**: pass `error`. The border and the text use `danger`; the field gets `aria-invalid` and the text is linked with `aria-describedby`.
+- **Disabled**: `accent-soft` background, `line` border.
+
+## Props
+
+`label` (required), `error` and the native `<input>` attributes. `className` is not accepted.
+
+## Tokens used
+
+Colors `surface`, `text`, `muted`, `line`, `accent`, `accent-soft`, `danger`; `text-card-title` (label), `text-body` (value), `text-caption` (messages); `rounded-control`; `px-4 py-3`, `gap-2`.

@@ -104,6 +104,7 @@ The focus outline always uses `accent`. A lighter color would fall below the 3:1
 - Use **primary** for the one main action in a view, and **secondary** for the others.
 - Use `lg` for prominent places only; keep `md` elsewhere.
 - Keep labels short and start with a verb.
+- No arrows in the label: rectangular buttons hold text only. Round arrows are `ArrowBadge`.
 - To navigate to another page, pass `href`: never navigate from `onClick`.
 - Do not hide a button that is unavailable. Disable it and explain why with `disabledReason`.
 
@@ -117,7 +118,7 @@ import { Button } from "@/components/Button";
 <Button variant="secondary" size="lg">View projects</Button>
 
 <Button href="https://example.com" target="_blank">
-  Website ↗<span className="sr-only"> (opens in a new tab)</span>
+  Website<span className="sr-only"> (opens in a new tab)</span>
 </Button>
 
 <Button disabled disabledReason="Fill in the form to continue.">

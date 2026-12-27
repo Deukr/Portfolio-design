@@ -19,6 +19,7 @@
   --color-accent-soft: #efe5fa;
   --color-text: #151319;
   --color-muted: #595064;
+  --color-danger: #a62643; /* form errors */
 
   /* Type scale */
   --text-*: initial;

@@ -32,6 +32,7 @@
 | `accent-soft` | `#EFE5FA` | фон при наведенні, disabled головної кнопки, кінець градієнта панелі |
 | `text` | `#151319` | основний текст, затемнення під діалогом (`bg-text/40`) |
 | `muted` | `#595064` | приглушений текст, межа secondary-кнопки, кнопки Menu й поля форми |
+| `danger` | `#A62643` | тексти помилок форми, межі полів і повідомлень з помилкою |
 
 Контраст: текст не менше 4,5:1, межа поля форми й контур фокуса не менше 3:1.
 
@@ -75,10 +76,14 @@
 | `ArrowBadge` | декоративна кругла стрілка: `size` `sm` / `lg`, `tone` `accent` / `accent-hover`, `active` | default, filled (hover / focus батька або `active`) |
 | `FolderCard` | папка категорії в Selected work: `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
 | `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |
+| `Input` | однорядкове поле з міткою: `label`, `error` та атрибути `<input>` | default, hover, focus, disabled, error |
+| `Textarea` | багаторядкове поле з міткою: `label`, `hint`, `error` та атрибути `<textarea>`; `hint` ховається, коли є помилка | default, hover, focus, disabled, error |
+| `FormAlert` | повідомлення форми: `tone` `error` / `success`, `title`, `children` | error, success |
 | `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`, `size` `reading` / `wide` (ширина `wide` — у `Dialog.module.css`) | відкритий / закритий; Close — це `Button` |
 
-Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`.
+Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `Contact` (`id="contact"`) — форма зв’язку; надсилання листів ще не підключене, тому за замовчуванням показує помилку надсилання.
 
+- Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
 - Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
@@ -91,7 +96,7 @@
 - Класів, яких немає в `@theme` (`text-white`, `bg-black`, `text-lg`, `rounded-xl` тощо), не використовуй.
 - Відступи в компонентах — тільки 2, 3, 4, 6, 8. `max-w-page` і `section` — тільки на сторінках.
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
-- Нових кольорів не додавай. Відтінки для ілюстрації — `color-mix()` з токенів. Коли знадобиться колір помилки (`danger`), спершу обговори зі мною.
+- Нових кольорів не додавай. Відтінки для ілюстрації — `color-mix()` з токенів. `danger` — тільки для помилок.
 - Значення з макета, що трапляється раз, зводь до найближчого токена; новий токен — лише для повторюваної ролі й після погодження.
 - Готові компоненти використовуй замість нових.
 - Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`, `FolderCard`, `GalleryCard`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).

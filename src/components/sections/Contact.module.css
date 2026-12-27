@@ -1,0 +1,11 @@
+/* Same tracking as the eyebrow on the first screen. */
+.eyebrow {
+  letter-spacing: 3px;
+}
+
+/* Below the md breakpoint: tighter tracking keeps the eyebrow on one line. */
+@media (max-width: 767.98px) {
+  .eyebrow {
+    letter-spacing: 1px;
+  }
+}

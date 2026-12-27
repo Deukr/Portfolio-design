@@ -92,7 +92,7 @@ export function SelectedWork() {
         <div id="gallery" className="mt-8">
           <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
             <Button variant="secondary" onClick={backToCategories}>
-              ← Back to categories
+              Back to categories
             </Button>
             <h3
               ref={galleryTitle}
@@ -157,7 +157,7 @@ export function SelectedWork() {
             {project.links.map(({ label, href }) => (
               <li key={href}>
                 <Button href={href} target="_blank">
-                  {label} ↗<span className="sr-only"> (opens in a new tab)</span>
+                  {label}<span className="sr-only"> (opens in a new tab)</span>
                 </Button>
               </li>
             ))}

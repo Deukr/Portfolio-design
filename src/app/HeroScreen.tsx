@@ -17,7 +17,6 @@ const views = {
     title: "Skills",
     text: "Canva, Figma, ChatGPT, Claude, Leonardo AI, Grok. Currently learning WordPress, Elementor and Motion Design.",
   },
-  contact: { title: "Contact", text: "Contact details will be added later." },
   cv: { title: "View CV", text: "The CV will be linked here when the PDF is added." },
 };
 

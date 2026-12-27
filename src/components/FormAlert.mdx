@@ -1,0 +1,29 @@
+import { Canvas, Controls, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { FormAlert } from "./FormAlert";
+import * as Stories from "./FormAlert.stories";
+
+<Meta of={Stories} />
+
+# FormAlert
+
+A message about the whole form: the list of errors or the result of sending. It is not interactive, so it has no hover or disabled state. The focus outline appears when a script moves focus to it.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Tones
+
+<Unstyled>
+  <div className="flex flex-col gap-3 font-sans">
+    <FormAlert tone="error">Something went wrong. Please try again or contact me by email.</FormAlert>
+    <FormAlert tone="success">Thank you! Your message has been sent. I’ll get back to you soon.</FormAlert>
+  </div>
+</Unstyled>
+
+- **error**: `danger` text and border on `surface`. Add `role="alert"`.
+- **success**: `accent-hover` text on `accent-soft`. Put it inside an element with `role="status"` that is already on the page. Show it only after the server confirms.
+
+## Tokens used
+
+Colors `danger`, `surface`, `accent-hover`, `accent-soft`, `line`, `accent` (focus); `text-body`; `rounded-control`; `px-4 py-3`.
