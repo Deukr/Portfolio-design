@@ -1,15 +1,28 @@
+import type { ComponentType } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Button } from "./Button";
+import { Button, type ButtonSize, type ButtonVariant } from "./Button";
+
+// One flat set of Controls for both forms of the component: button and link.
+type PlaygroundArgs = {
+  children: string;
+  variant: ButtonVariant;
+  size: ButtonSize;
+  compactOnMobile: boolean;
+  disabled: boolean;
+  disabledReason: string;
+  href: string;
+};
 
 const meta = {
   title: "Components/Button",
-  component: Button,
+  component: Button as unknown as ComponentType<PlaygroundArgs>,
   argTypes: {
     variant: { control: "select", options: ["primary", "secondary"] },
     size: { control: "select", options: ["md", "lg"] },
     compactOnMobile: { control: "boolean" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    href: { control: "text", description: "Fill it in to render a link. A link has no disabled state." },
     children: { control: "text" },
   },
   args: {
@@ -19,8 +32,15 @@ const meta = {
     compactOnMobile: false,
     disabled: false,
     disabledReason: "Fill in the form to continue.",
+    href: "",
   },
-} satisfies Meta<typeof Button>;
+  render: ({ href, disabled, disabledReason, ...args }) =>
+    href ? (
+      <Button {...args} href={href} />
+    ) : (
+      <Button {...args} disabled={disabled} disabledReason={disabledReason} />
+    ),
+} satisfies Meta<PlaygroundArgs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

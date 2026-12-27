@@ -1,0 +1,4 @@
+/* The light lilac fill is mixed from the @theme tokens. */
+.tint {
+  background: color-mix(in srgb, var(--color-accent-soft) 64%, var(--color-surface));
+}

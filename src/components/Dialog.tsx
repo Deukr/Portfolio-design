@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from "react";
 import { Button } from "./Button";
+import styles from "./Dialog.module.css";
 
 export interface DialogProps {
   /** Shows the dialog as a modal window. */
@@ -12,22 +13,49 @@ export interface DialogProps {
   children: ReactNode;
   /** Called after the dialog closes: Close button or Escape. Set `open` to `false` here. */
   onClose: () => void;
+  /**
+   * `reading` is a short message. `wide` is for long content with images: Close is at the top
+   * and a click on the backdrop closes the dialog too.
+   */
+  size?: "reading" | "wide";
 }
 
 /**
  * Modal window built on the native `<dialog>` element.
  * See the Docs page for props, tokens and accessibility.
  */
-export function Dialog({ open, title, children, onClose }: DialogProps) {
+export function Dialog({ open, title, children, onClose, size = "reading" }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const wide = size === "wide";
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  // A click on the backdrop targets the dialog itself, but lands outside its box.
+  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target !== event.currentTarget) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const inside =
+      event.clientX >= box.left &&
+      event.clientX <= box.right &&
+      event.clientY >= box.top &&
+      event.clientY <= box.bottom;
+    if (!inside) event.currentTarget.close();
+  }
+
+  const heading = (
+    <h2 id={titleId} className="text-heading">
+      {title}
+    </h2>
+  );
 
   return (
     <dialog
@@ -37,15 +65,30 @@ export function Dialog({ open, title, children, onClose }: DialogProps) {
       onClose={() => {
         if (!ref.current?.open) onClose();
       }}
-      className="m-auto w-full max-w-reading overscroll-contain rounded-card border border-line bg-surface p-8 text-text backdrop:bg-text/40"
+      onClick={wide ? handleBackdropClick : undefined}
+      className={`m-auto w-full overscroll-contain rounded-card border border-line bg-surface text-text backdrop:bg-text/40 ${
+        wide ? `${styles.wide} p-4 md:p-8` : "max-w-reading p-8"
+      }`}
     >
-      <h2 id={titleId} className="text-heading">
-        {title}
-      </h2>
-      <div className="mt-4 text-body">{children}</div>
-      <form method="dialog" className="mt-6">
-        <Button type="submit">Close</Button>
-      </form>
+      {wide ? (
+        <>
+          <form method="dialog" className="flex items-start justify-between gap-4">
+            {heading}
+            <Button type="submit" variant="secondary">
+              Close
+            </Button>
+          </form>
+          <div className="mt-4 text-body">{children}</div>
+        </>
+      ) : (
+        <>
+          {heading}
+          <div className="mt-4 text-body">{children}</div>
+          <form method="dialog" className="mt-6">
+            <Button type="submit">Close</Button>
+          </form>
+        </>
+      )}
     </dialog>
   );
 }

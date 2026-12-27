@@ -5,7 +5,7 @@ import * as DialogStories from "./Dialog.stories";
 
 # Dialog
 
-A modal window with a heading, a short text and a Close button. The site uses it for views that do not have their own section yet.
+A modal window with a heading, content and a Close button. The site uses it for short messages and for project details.
 
 <Canvas of={DialogStories.Playground} />
 
@@ -17,15 +17,15 @@ A modal window with a heading, a short text and a Close button. The site uses it
 
 ## Variants and states
 
-There is one variant and one size. Closed (not rendered on screen) and open. The Close button has the states of `Button`.
+Two sizes: `reading` (default, a short message, Close below) and `wide` (long content with images: Close at the top, a click on the backdrop also closes). Each is closed (not rendered on screen) or open. The Close button has the states of `Button`.
 
 ## Tokens used
 
 - Colors: `surface`, `line`, `text`. The backdrop is `text` with transparency.
 - Text: `text-heading`, `text-body`, `text-button`.
 - Radius: `rounded-card`.
-- Width: `max-w-reading`.
-- Spacing: `p-8`, `mt-4`, `mt-6`.
+- Width: `max-w-reading`. The `wide` size has its own width in `Dialog.module.css` and does not use page layout tokens.
+- Spacing: `p-8` (`p-4` for `wide` below `md`), `mt-4`, `mt-6`, `gap-4`.
 - Focus outline of the Close button: `outline-accent`, `outline-3`, `outline-offset-4`.
 
 ## Accessibility
@@ -37,7 +37,8 @@ There is one variant and one size. Closed (not rendered on screen) and open. The
 ## When to use
 
 - A short message or placeholder that does not need its own page.
-- Do not use it for long content or for forms with several steps.
+- Use `wide` for project details with images and links.
+- Do not use it for forms with several steps.
 
 ## Code
 

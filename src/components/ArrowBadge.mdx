@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ArrowBadgeStories from "./ArrowBadge.stories";
+
+<Meta of={ArrowBadgeStories} />
+
+# ArrowBadge
+
+A round arrow that shows that a card can be opened. `FolderCard` and `GalleryCard` use it.
+
+<Canvas of={ArrowBadgeStories.Playground} />
+
+## Props
+
+<Controls of={ArrowBadgeStories.Playground} />
+
+All props are optional. `className` is not accepted: the parent positions the badge.
+
+## Variants and states
+
+- **size**: `sm` (default) or `lg` (larger from `md`).
+- **tone**: arrow color at rest, `accent` (default) or `accent-hover`.
+- **Filled**: `accent` fill with a `surface` arrow. It appears when the parent with the `group` class is hovered or keyboard focused, or with `active`.
+
+The badge is not interactive, so it has no focus or disabled state of its own.
+
+## Accessibility
+
+It is decorative (`aria-hidden`). The card around it must have its own accessible name.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `accent`, `accent-hover`.
+- Text: `text-heading` for the arrow.
+- Shape: `rounded-full`.
+- Size: `size-8`; `size-10` for `lg` from `md`.
+
+## Code
+
+```tsx
+import { ArrowBadge } from "@/components/ArrowBadge";
+
+<button type="button" className="group ...">
+  <ArrowBadge />
+</button>
+```

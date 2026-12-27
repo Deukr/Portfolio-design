@@ -1,0 +1,4 @@
+/* Width of the wide dialog: component geometry, not a page layout token. */
+.wide {
+  max-width: 75rem;
+}

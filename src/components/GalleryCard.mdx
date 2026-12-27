@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as GalleryCardStories from "./GalleryCard.stories";
+
+<Meta of={GalleryCardStories} />
+
+# GalleryCard
+
+A card of the work gallery: cover, category, description and a round arrow. The name of the work is not shown; it is part of the accessible name and of the details dialog.
+
+<Canvas of={GalleryCardStories.Playground} />
+
+## Props
+
+<Controls of={GalleryCardStories.Playground} />
+
+`className` is not accepted. The cover is any decorative content; it sits in a 4:3 area.
+
+## GalleryCard or WorkCard
+
+`GalleryCard` is a button that opens details on the same page. `WorkCard` is a link to a page and shows a title.
+
+## States
+
+- **Default**: cover on `accent-soft`, text on `surface`, `line` border.
+- **Hover** and **focus**: the two fills swap, the border becomes `accent`, the arrow is filled. The size does not change. Keyboard focus also shows the `accent` outline.
+
+There is no disabled state: a work without details is not shown.
+
+## Accessibility
+
+- A native button named by `label`; category and description are its description.
+- The cover is hidden from screen readers.
+- Put cards in a list with `auto-rows-fr`, so all of them have the same height.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `accent`, `accent-hover`, `accent-soft`, `muted`.
+- Text: `text-caption`, `text-body`.
+- Radius: `rounded-card`.
+- Arrow: `ArrowBadge`.
+- Aspect ratio: `aspect-cover`.
+- Spacing: `p-4`, `inset-4`, `gap-2`, `gap-3`.

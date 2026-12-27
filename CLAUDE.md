@@ -7,7 +7,7 @@
 - Сайт-портфоліо «Digital Specialist».
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
-- Сайт: `src/app/` (сторінка — `HeroScreen.tsx`); компоненти: `src/components/`; картинки: `src/assets/`.
+- Сайт: `src/app/` (сторінка `page.tsx`: `HeroScreen.tsx` + секція `SelectedWork`); компоненти: `src/components/`; картинки: `src/assets/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
 - Мова інтерфейсу, Storybook (зокрема `title`) і коментарів у коді — тільки англійська. Цей файл і спілкування зі мною — українською або російською.
 - `lang="en"` у `layout` не змінюй. Шрифти лишаються з `subsets: ['latin', 'cyrillic']`.
@@ -41,8 +41,8 @@
 
 | Клас | Розмір / висота рядка / жирність | Для чого |
 |---|---|---|
-| `text-display` | 54–90px / 1.02 / 400, трекінг −4px (до 700px −2px) | головний заголовок |
-| `text-stat` | 36px / 1.15 / 700 | цифри досягнень |
+| `text-display` | 54–90px / 1.02 / 400, трекінг −4px (до 700px −2px) | головний заголовок; заголовок секції Selected Work (від `md`) |
+| `text-stat` | 36px / 1.15 / 700 | цифри досягнень; заголовок секції Selected Work (нижче `md`), назва галереї (від `md`), декоративна обкладинка |
 | `text-heading` | 22px / 1.15 / 700 | логотип, заголовок діалогу |
 | `text-lead` | 19px / 1.6 / 400 | підзаголовок під головним заголовком |
 | `text-card-title` | 16px / 1.15 / 700 | назви в картках і категоріях |
@@ -58,6 +58,7 @@
 - Радіуси: `rounded-control` 8px (кнопки, поля), `rounded-card` 14px (картки, діалог, панель).
 - Пропорції: `aspect-cover` 4:3 (обкладинка), `aspect-portrait` 4:5 (портрет), `aspect-illustration` 16:9.
 - Ширина тексту: `max-w-reading` 448px (абзац першого екрана, діалог).
+- `rounded-full` — для круглих індикаторів і стрілок (`ArrowBadge`).
 - Тільки для сторінок: `max-w-page` 1200px, `py-section` / `gap-section` 96px.
 - Фокус: `outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent`. Ці 3px і 4px — не відступи компонентів.
 
@@ -67,14 +68,19 @@
 
 | Компонент | Призначення й варіанти | Стани |
 |---|---|---|
-| `Button` | дія: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`) | default, hover, focus, disabled з `disabledReason` |
+| `Button` | дія або (з `href`) посилання у вигляді кнопки: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`) | default, hover, focus, disabled з `disabledReason` (посилання — без disabled) |
 | `Navigation` | шапка: PORTFOLIO, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `md` — меню | default, hover, focus, active; меню відкрите / закрите |
 | `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
-| `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`; один варіант | відкритий / закритий; Close — це `Button` |
+| `ArrowBadge` | декоративна кругла стрілка: `size` `sm` / `lg`, `tone` `accent` / `accent-hover`, `active` | default, filled (hover / focus батька або `active`) |
+| `FolderCard` | папка категорії в Selected work: `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
+| `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |
+| `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`, `size` `reading` / `wide` (ширина `wide` — у `Dialog.module.css`) | відкритий / закритий; Close — це `Button` |
 
-- `Button`: для переходу на іншу сторінку — посилання. Новий варіант чи розмір — спершу запитай мене.
-- Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії); опиши це в `.mdx`.
+Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`.
+
+- `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
+- Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
 - `WorkCard`: під заголовком `h2`, без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.
 - `ProjectFolder`: один раз на головній. Анімація одноразова, коротша за 5 с; повторювану без паузи не роби. Геометрія в `.module.css` — не токени.
@@ -88,7 +94,7 @@
 - Нових кольорів не додавай. Відтінки для ілюстрації — `color-mix()` з токенів. Коли знадобиться колір помилки (`danger`), спершу обговори зі мною.
 - Значення з макета, що трапляється раз, зводь до найближчого токена; новий токен — лише для повторюваної ролі й після погодження.
 - Готові компоненти використовуй замість нових.
-- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`.
+- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`, `FolderCard`, `GalleryCard`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
 - Відключена кнопка — через `aria-disabled` (не `disabled`) з поясненням: `<Button disabled disabledReason="…">`.
 - Картинки лежать у `src/assets/` та імпортуються в код (не з `public/`); формат відповідає розширенню.
 - Після зміни компонента онови його `.stories.tsx` (Controls) і `.mdx`; після зміни токенів — `src/foundations/Tokens.mdx` і цей файл.

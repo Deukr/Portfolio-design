@@ -11,11 +11,13 @@ const meta = {
     children: { control: "text" },
     open: { control: false },
     onClose: { control: false },
+    size: { control: "inline-radio", options: ["reading", "wide"] },
   },
   args: {
     title: "Contact",
     children: "Contact details will be added later.",
     open: false,
+    size: "reading",
     onClose: () => {},
   },
 } satisfies Meta<typeof Dialog>;

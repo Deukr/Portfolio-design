@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as FolderCardStories from "./FolderCard.stories";
+
+<Meta of={FolderCardStories} />
+
+# FolderCard
+
+A large folder that opens one project category in the Selected work section. It is a button, not a link: the gallery opens on the same page.
+
+<Canvas of={FolderCardStories.Playground} />
+
+## Props
+
+<Controls of={FolderCardStories.Playground} />
+
+`id`, `onClick` and `aria-controls` are passed to the button. `className` is not accepted.
+
+## Variants
+
+Four tones: `accent`, `tint`, `deep`, `soft`. Size and shape never change, so all folders in a row are equal.
+
+## States
+
+- **Default**: the tone fill and a round arrow in the cut-out corner.
+- **Hover**: the folder moves up slightly (not with reduced motion) and the arrow fills with `accent`.
+- **Focus**: `accent` outline with a gap; the arrow fills as on hover.
+
+There is no disabled state: a category without work is not shown.
+
+## Accessibility
+
+- The accessible name is the visible title and description.
+- The arrow and the corner are decorative.
+
+## Tokens used
+
+- Colors: `accent`, `accent-hover`, `accent-soft`, `surface`, `line`, `canvas`. The `tint` fill is `color-mix()` of `accent-soft` and `surface`.
+- Text: `text-card-title` (below `md`), `text-heading`, `text-caption`.
+- Radius: `rounded-card`; `rounded-bl-card` on the cut-out corner.
+- Spacing: `px-3 pt-8 pb-4` (from `md`: `p-6 pt-8`), `gap-6`, `pr-6` next to the corner.
+- Height: `min-h-48`, from `lg` `min-h-64`.
+- Arrow: `ArrowBadge`, size `lg`.
+
+The cut-out corner uses `canvas`: place the folder on the page background.

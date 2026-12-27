@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "md" | "lg";
 
-export interface ButtonProps
-  extends Omit<ComponentProps<"button">, "disabled" | "className"> {
+interface CommonProps {
   /** Visual style. `primary` is filled with the accent color; `secondary` is outlined. */
   variant?: ButtonVariant;
   /** `md` is the regular size, `lg` is the large one. */
@@ -16,17 +16,32 @@ export interface ButtonProps
    * `md` gets compact padding. The touch area stays taller than the visible button.
    */
   compactOnMobile?: boolean;
-  /**
-   * Blocks activation but keeps the button focusable.
-   * Sets `aria-disabled="true"`, not the native `disabled` attribute.
-   */
-  disabled?: boolean;
-  /**
-   * Text shown under a disabled button that explains why it is unavailable.
-   * Linked to the button with `aria-describedby`. Shown only while `disabled` is true.
-   */
-  disabledReason?: string;
 }
+
+export type ActionButtonProps = CommonProps &
+  Omit<ComponentProps<"button">, "disabled" | "className"> & {
+    href?: undefined;
+    /**
+     * Blocks activation but keeps the button focusable.
+     * Sets `aria-disabled="true"`, not the native `disabled` attribute.
+     */
+    disabled?: boolean;
+    /**
+     * Text shown under a disabled button that explains why it is unavailable.
+     * Linked to the button with `aria-describedby`. Shown only while `disabled` is true.
+     */
+    disabledReason?: string;
+  };
+
+export type LinkButtonProps = CommonProps &
+  Omit<ComponentProps<"a">, "className" | "href"> & {
+    /** Renders a link with the look of a button. Use it to go to another page. */
+    href: string;
+    disabled?: never;
+    disabledReason?: never;
+  };
+
+export type ButtonProps = ActionButtonProps | LinkButtonProps;
 
 const base =
   "inline-flex items-center justify-center rounded-control border text-button " +
@@ -58,14 +73,36 @@ const compactSizes: Record<ButtonSize, string> = {
 // An invisible layer that extends the touch area above and below a compact button.
 const touchArea = "relative after:absolute after:inset-x-0 after:-inset-y-2 md:static md:after:hidden";
 
+function classes({ variant = "primary", size = "md", compactOnMobile = false }: CommonProps) {
+  return `${base} ${variants[variant]} ${
+    compactOnMobile ? `${compactSizes[size]} ${touchArea}` : sizes[size]
+  }`;
+}
+
 /**
  * Button for actions such as "Contact me" or "View projects".
+ * With `href` it is a link that looks like a button.
  * See the Docs page for variants, states, tokens and usage.
  */
-export function Button({
-  variant = "primary",
-  size = "md",
-  compactOnMobile = false,
+export function Button(props: ButtonProps) {
+  return props.href === undefined ? <ActionButton {...props} /> : <LinkButton {...props} />;
+}
+
+function LinkButton({ variant, size, compactOnMobile, target, rel, ...rest }: LinkButtonProps) {
+  return (
+    <Link
+      {...rest}
+      target={target}
+      rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
+      className={classes({ variant, size, compactOnMobile })}
+    />
+  );
+}
+
+function ActionButton({
+  variant,
+  size,
+  compactOnMobile,
   disabled = false,
   disabledReason,
   type = "button",
@@ -73,7 +110,7 @@ export function Button({
   children,
   "aria-describedby": describedBy,
   ...rest
-}: ButtonProps) {
+}: ActionButtonProps) {
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
 
@@ -96,9 +133,7 @@ export function Button({
         [describedBy, hasReason ? reasonId : undefined].filter(Boolean).join(" ") || undefined
       }
       onClick={handleClick}
-      className={`${base} ${variants[variant]} ${
-        compactOnMobile ? `${compactSizes[size]} ${touchArea}` : sizes[size]
-      }`}
+      className={classes({ variant, size, compactOnMobile })}
     >
       {children}
     </button>

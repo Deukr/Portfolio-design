@@ -6,7 +6,7 @@ import * as ButtonStories from "./Button.stories";
 
 # Button
 
-A button for actions on the page, such as "Contact me" or "View projects". It renders a native `<button>`, so it works with the keyboard and with screen readers out of the box.
+A button for actions on the page, such as "Contact me" or "View projects". It renders a native `<button>`; with `href` it renders a link with the same look.
 
 <Canvas of={ButtonStories.Playground} />
 
@@ -14,7 +14,20 @@ A button for actions on the page, such as "Contact me" or "View projects". It re
 
 <Controls of={ButtonStories.Playground} />
 
-`children`, `type`, `onClick` and the other native button props are passed through. `className` is not accepted: the look comes only from the design tokens.
+`children`, `type`, `onClick` and the other native button props are passed through. With `href`, the native link props (`target`, `rel`, `onClick` and so on) are passed instead. `className` is not accepted: the look comes only from the design tokens.
+
+## Link
+
+Pass `href` to go to another page. The result is a real link: it is announced as a link, opens with Enter, and can be opened in a new tab. Variants, sizes, hover and focus are the same as for the button. With `target="_blank"` the component adds `rel="noopener noreferrer"`; say in the text that a new tab opens.
+
+<Unstyled>
+  <div className="flex flex-wrap items-center gap-4 font-sans text-text">
+    <Button href="#link-example">View projects</Button>
+    <Button href="#link-example" variant="secondary">View projects</Button>
+  </div>
+</Unstyled>
+
+A link has no disabled state: `disabled` and `disabledReason` are not accepted with `href`. If there is nowhere to go, do not show the link.
 
 ## Variants
 
@@ -91,7 +104,7 @@ The focus outline always uses `accent`. A lighter color would fall below the 3:1
 - Use **primary** for the one main action in a view, and **secondary** for the others.
 - Use `lg` for prominent places only; keep `md` elsewhere.
 - Keep labels short and start with a verb.
-- Do not use a button to navigate to another page: use a link instead.
+- To navigate to another page, pass `href`: never navigate from `onClick`.
 - Do not hide a button that is unavailable. Disable it and explain why with `disabledReason`.
 
 ## Code
@@ -102,6 +115,10 @@ import { Button } from "@/components/Button";
 <Button>Contact me</Button>
 
 <Button variant="secondary" size="lg">View projects</Button>
+
+<Button href="https://example.com" target="_blank">
+  Website ↗<span className="sr-only"> (opens in a new tab)</span>
+</Button>
 
 <Button disabled disabledReason="Fill in the form to continue.">
   Contact me

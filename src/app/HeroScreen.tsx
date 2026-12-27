@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { Navigation } from "@/components/Navigation";
-import { ProjectFolder } from "@/components/ProjectFolder";
+import { ProjectFolder, type ProjectCategoryId } from "@/components/ProjectFolder";
 import styles from "./page.module.css";
 
 // Placeholder texts from the mockup until the real sections are built (see docs/site-plan.html).
@@ -19,27 +19,9 @@ const views = {
   },
   contact: { title: "Contact", text: "Contact details will be added later." },
   cv: { title: "View CV", text: "The CV will be linked here when the PDF is added." },
-  "social-media": {
-    title: "Social Media Design",
-    text: "Professional projects: visual content and announcements for company social media.",
-  },
-  print: {
-    title: "Print Design",
-    text: "Professional projects: multilingual flyers, informational materials and print preparation.",
-  },
-  "ui-ux": {
-    title: "UI/UX & Web Design",
-    text: "Study projects: landing pages, website redesign and mobile app design.",
-  },
-  "ai-content": {
-    title: "AI & Content Creation",
-    text: "Self-initiated educational content projects on TikTok and Instagram using AI tools.",
-  },
 };
 
 type ViewId = keyof typeof views;
-
-const folderViews: ViewId[] = ["social-media", "print", "ui-ux", "ai-content"];
 
 const isView = (key: string): key is ViewId => Object.hasOwn(views, key);
 
@@ -61,7 +43,6 @@ export function HeroScreen() {
   useEffect(() => {
     function applyHash() {
       const key = readHash();
-      if (key === "projects" || (isView(key) && folderViews.includes(key))) setFolderOpen(true);
       if (!isView(key)) {
         setView(null);
         return;
@@ -79,13 +60,14 @@ export function HeroScreen() {
     };
   }, []);
 
-  function toggleFolder(open: boolean) {
-    setFolderOpen(open);
-    replaceHash(open ? "#projects" : "");
+  // Categories belong to the Selected work section, which follows the URL hash.
+  function openCategory(id: ProjectCategoryId) {
+    if (readHash() === id) window.dispatchEvent(new HashChangeEvent("hashchange"));
+    else window.location.hash = id;
   }
 
   function exploreWork() {
-    toggleFolder(true);
+    setFolderOpen(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     folderArea.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   }
@@ -96,7 +78,7 @@ export function HeroScreen() {
 
   function handleDialogClose() {
     setView(null);
-    if (isView(readHash())) replaceHash(folderOpen ? "#projects" : "");
+    if (isView(readHash())) replaceHash("");
     // The browser restores focus itself. If the opener is hidden (mobile menu), use the Menu button.
     requestAnimationFrame(() => {
       // A hidden link can still be reported as focused at this moment.
@@ -118,7 +100,7 @@ export function HeroScreen() {
         Skip to content
       </a>
 
-      <main className={`${styles.panel} rounded-card border border-line p-4 md:p-8`}>
+      <div className={`${styles.panel} rounded-card border border-line p-4 md:p-8`}>
         <div className="mx-auto flex w-full max-w-page flex-1 flex-col">
           <Navigation />
 
@@ -149,8 +131,12 @@ export function HeroScreen() {
               </div>
             </div>
 
-            <div id="projects" ref={folderArea}>
-              <ProjectFolder open={folderOpen} onOpenChange={toggleFolder} onCategorySelect={openView} />
+            <div ref={folderArea}>
+              <ProjectFolder
+                open={folderOpen}
+                onOpenChange={setFolderOpen}
+                onCategorySelect={openCategory}
+              />
             </div>
           </section>
 
@@ -175,7 +161,7 @@ export function HeroScreen() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
 
       <Dialog open={view !== null} title={views[shownView].title} onClose={handleDialogClose}>
         <p>{views[shownView].text}</p>
