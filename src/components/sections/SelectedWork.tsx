@@ -150,7 +150,7 @@ export function SelectedWork() {
         onClose={() => setDetailOpen(false)}
       >
         <p className="text-caption font-bold text-accent-hover">{project.label}</p>
-        <p className="mt-3 max-w-reading text-muted">{project.detail}</p>
+        <p className="mt-3 text-muted">{project.detail}</p>
 
         {project.links && (
           <ul className="mt-4 flex flex-wrap gap-3">

@@ -1,4 +1,6 @@
 import type { StaticImageData } from "next/image";
+import aibsCourse from "@/assets/selected-work/aibs-german-course.jpg";
+import aibsLibrary from "@/assets/selected-work/aibs-library-visit.jpg";
 import deutschInstagram from "@/assets/selected-work/deutsch-musik-instagram.webp";
 import deutschReel1 from "@/assets/selected-work/deutsch-musik-reel-1.webp";
 import deutschReel2 from "@/assets/selected-work/deutsch-musik-reel-2.webp";
@@ -118,6 +120,20 @@ export const projects: Project[] = [
     links: [
       { label: "TikTok", href: "https://www.tiktok.com/@yuliyacherepanova_music" },
       { label: "Instagram", href: "https://www.instagram.com/art.aigallery/" },
+    ],
+  },
+  {
+    id: "aibs-social",
+    name: "Courses & Events",
+    categories: ["social-media"],
+    label: "Social Media Design",
+    description: "Social media announcements for a German course and a library visit.",
+    detail:
+      "Creation of promotional social media content for educational programs and community events. The designs focus on visual storytelling, clear information hierarchy, brand consistency, and audience engagement, combining creative visuals with effective calls to action.",
+    cover: { type: "flyer", images: [aibsLibrary, aibsCourse] },
+    images: [
+      { src: aibsLibrary, alt: "Announcement of a joint library visit in Erfurt, in German" },
+      { src: aibsCourse, alt: "Announcement of a free German course for women, in German" },
     ],
   },
   {
