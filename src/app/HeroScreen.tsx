@@ -1,60 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Button } from "@/components/Button";
-import { Dialog } from "@/components/Dialog";
 import { Navigation } from "@/components/Navigation";
 import { ProjectFolder, type ProjectCategoryId } from "@/components/ProjectFolder";
 import styles from "./page.module.css";
 
-// Placeholder texts from the mockup until the real sections are built (see docs/site-plan.html).
-const views = {
-  skills: {
-    title: "Skills",
-    text: "Canva, Figma, ChatGPT, Claude, Leonardo AI, Grok. Currently learning WordPress, Elementor and Motion Design.",
-  },
-  cv: { title: "View CV", text: "The CV will be linked here when the PDF is added." },
-};
-
-type ViewId = keyof typeof views;
-
-const isView = (key: string): key is ViewId => Object.hasOwn(views, key);
-
 const readHash = () => window.location.hash.slice(1);
-
-function replaceHash(hash: string) {
-  window.history.replaceState(null, "", window.location.pathname + window.location.search + hash);
-}
 
 export function HeroScreen() {
   const [folderOpen, setFolderOpen] = useState(false);
-  const [view, setView] = useState<ViewId | null>(null);
-  // Kept after closing, so the dialog does not lose its text while it closes.
-  const [shownView, setShownView] = useState<ViewId>("skills");
   const folderArea = useRef<HTMLDivElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
-
-  // The URL hash mirrors the UI state, so every view can be linked and reopened.
-  useEffect(() => {
-    function applyHash() {
-      const key = readHash();
-      if (!isView(key)) {
-        setView(null);
-        return;
-      }
-      opener.current = document.activeElement as HTMLElement | null;
-      setShownView(key);
-      setView(key);
-    }
-
-    const frame = requestAnimationFrame(applyHash);
-    window.addEventListener("hashchange", applyHash);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", applyHash);
-    };
-  }, []);
 
   // Categories belong to the Selected work section, which follows the URL hash.
   function openCategory(id: ProjectCategoryId) {
@@ -68,23 +25,11 @@ export function HeroScreen() {
     folderArea.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   }
 
-  function openView(id: ViewId) {
-    window.location.hash = id;
-  }
-
-  function handleDialogClose() {
-    setView(null);
-    if (isView(readHash())) replaceHash("");
-    // The browser restores focus itself. If the opener is hidden (mobile menu), use the Menu button.
-    requestAnimationFrame(() => {
-      // A hidden link can still be reported as focused at this moment.
-      const active = document.activeElement;
-      if (active && active !== document.body && active.checkVisibility()) return;
-      const target = opener.current?.checkVisibility()
-        ? opener.current
-        : document.querySelector<HTMLElement>("header button[aria-controls]");
-      target?.focus();
-    });
+  // The link does not scroll when the address already ends with #about, so scroll here.
+  function showAbout(event: MouseEvent<HTMLAnchorElement>) {
+    if (window.location.hash !== "#about") return;
+    event.preventDefault();
+    document.getElementById("about")?.scrollIntoView();
   }
 
   return (
@@ -121,8 +66,8 @@ export function HeroScreen() {
                 <Button size="lg" compactOnMobile onClick={exploreWork}>
                   Explore My Work
                 </Button>
-                <Button size="lg" compactOnMobile variant="secondary" onClick={() => openView("cv")}>
-                  View CV
+                <Button size="lg" compactOnMobile variant="secondary" href="#about" onClick={showAbout}>
+                  Learn More
                 </Button>
               </div>
             </div>
@@ -164,9 +109,6 @@ export function HeroScreen() {
         </div>
       </div>
 
-      <Dialog open={view !== null} title={views[shownView].title} onClose={handleDialogClose}>
-        <p>{views[shownView].text}</p>
-      </Dialog>
     </>
   );
 }

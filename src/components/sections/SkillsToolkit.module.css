@@ -1,0 +1,10 @@
+/* Same letter spacing as the eyebrows of the other sections. */
+.eyebrow {
+  letter-spacing: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .eyebrow {
+    letter-spacing: 1px;
+  }
+}

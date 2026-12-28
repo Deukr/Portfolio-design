@@ -1,0 +1,72 @@
+/*
+  Geometry of the composition, not design tokens. --tool is the width of one tool
+  with its label; --band is its height plus a gap, kept free around the center.
+*/
+.orbit {
+  --tool: 72px;
+  --band: 84px;
+  --side: 76px;
+  position: relative;
+  width: 100%;
+  height: 620px;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.center {
+  position: absolute;
+  inset: var(--band) var(--side);
+}
+
+.tools {
+  visibility: hidden;
+}
+
+.tools[data-ready] {
+  visibility: visible;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tool);
+}
+
+/* Only the tools take the pointer, not the empty list area. */
+.item button {
+  position: relative;
+}
+
+/* Narrow screens: the open skills stand in one column and need more room. */
+@media (max-width: 767.98px) {
+  .orbit[data-expanded] {
+    height: 780px;
+  }
+}
+
+@media (min-width: 768px) {
+  .orbit {
+    --tool: 80px;
+    --side: 96px;
+    height: 720px;
+  }
+}
+
+/* Desktop: the 2:1 horizontal composition. */
+@media (min-width: 1024px) {
+  .orbit {
+    height: auto;
+    min-height: 600px;
+    aspect-ratio: 2 / 1;
+  }
+}

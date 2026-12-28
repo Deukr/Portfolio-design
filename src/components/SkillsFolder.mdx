@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as SkillsFolderStories from "./SkillsFolder.stories";
+
+<Meta of={SkillsFolderStories} />
+
+# SkillsFolder
+
+A frosted-glass folder with a white sparkle and the label "My Creative Skills". Opening it throws twelve professional skills out as capsules that can be dragged and thrown. It is the variant of the `ProjectFolder` drawing used in the Skills & Toolkit section.
+
+<Canvas of={SkillsFolderStories.Playground} />
+
+## Props
+
+<Controls of={SkillsFolderStories.Playground} />
+
+The component fills its parent, which must have a height. The skills and their tones are fixed inside the component. `className` is not accepted.
+
+## States
+
+- **Closed**: five capsules peek out of the folder behind the glass. It never opens by itself.
+- **Open**: the flap tilts, the folder moves down and the capsules fly out one by one, fall, collide and settle. Clicking the folder again brings them back.
+- **Hover on the folder**: only the cursor changes. No lift, glow, color or shadow change.
+- **Capsule**: `grab` cursor, `grabbing` while dragged.
+- **Focus-visible**: `accent` outline on the folder and on the capsules.
+- **Reduced motion** (system setting or `reducedMotion`): no physics and no transitions. The capsules stand in rows.
+- There is no disabled state.
+
+## Motion
+
+Physics is `matter-js`, driven by `skills-physics.ts`. It runs only while the folder is open and on screen, and is destroyed with the component. Gravity, bounce, speed limit and the tilt limit are motion geometry, not tokens.
+
+## Accessibility
+
+- The folder is a `<button>` with `aria-expanded`; Enter and Space open and close it.
+- Closed capsules are out of the Tab order and hidden from screen readers. Open capsules are a list of buttons.
+- Alternatives to dragging: click, tap, Enter or Space toss a capsule; the arrow keys move it.
+- A finger on a capsule drags it; a finger anywhere else scrolls the page.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `text`, `accent`, `accent-hover`, `accent-soft`; lilac shades are mixed with `color-mix()`.
+- Text: `text-card-title` / `text-heading` with `font-display` for the folder, `text-caption` / `text-button` for capsules.
+- Radius: `rounded-card` for the folder, `rounded-full` for capsules.
+- Spacing: steps `2`, `3`, `4`.
+
+## Code
+
+```tsx
+<div className="h-screen">
+  <SkillsFolder open={open} onOpenChange={setOpen} onDraggingChange={setDragging} />
+</div>
+```

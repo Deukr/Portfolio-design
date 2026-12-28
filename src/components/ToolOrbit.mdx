@@ -1,0 +1,40 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ToolOrbitStories from "./ToolOrbit.stories";
+
+<Meta of={ToolOrbitStories} />
+
+# ToolOrbit
+
+The tools of the Skills & Toolkit section: official logos on white plates that travel clockwise along a rounded rectangle. The content passed as `children` stands inside the track and is never crossed by the tools.
+
+<Canvas of={ToolOrbitStories.Playground} />
+
+## Props
+
+<Controls of={ToolOrbitStories.Playground} />
+
+The tools are fixed inside the component. `className` is not accepted.
+
+## Variants and states
+
+- **Moving**: one lap takes 60 seconds, at a constant speed and equal distances.
+- **Paused**: while the mouse is over a tool, while a tool has keyboard focus, after a tool is pressed (press again to resume), while `paused` is set, and while the section is off screen.
+- **Hover**: the plate border turns `accent`. **Focus-visible**: `accent` outline.
+- **Reduced motion** (system setting or `reducedMotion`): the tools stand still.
+- **Narrow screens**: the track gets taller (portrait) with tighter corners, and taller still with `expanded`. From `lg` the composition is 2:1.
+- There is no disabled state.
+
+## Logos
+
+Local files in `src/assets/tools/`, taken from the official sites of Figma, Canva, CapCut, WordPress.org, ChatGPT, Claude and Suno. Original colors and proportions; do not redraw them. "& more" uses three dots in `accent`. The logos are trademarks of their owners.
+
+## Accessibility
+
+- Every tool is a button, so the movement can be paused by keyboard and touch (WCAG 2.2.2 Pause, Stop, Hide).
+- The logos are decorative (`alt=""`): the visible name is the text.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `accent`, `muted`.
+- Text: `text-caption`. Radius: `rounded-card` for plates, `rounded-control` for the focus outline.
+- Spacing: step `2`. Track sizes in `ToolOrbit.module.css` are composition geometry, not tokens.

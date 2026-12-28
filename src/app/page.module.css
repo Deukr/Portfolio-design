@@ -12,6 +12,11 @@
   );
 }
 
+/* The contact panel is only as tall as its content, not the whole screen. */
+.compact {
+  min-height: 0;
+}
+
 /* Same width and side border as the panel, so the next sections line up with it. */
 .frame {
   width: 97%;

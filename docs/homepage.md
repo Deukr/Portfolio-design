@@ -12,14 +12,13 @@
 | № | Секція | id | Компоненти | Стан |
 |---|---|---|---|---|
 | 1 | Navigation | немає | `Navigation` | готова |
-| 2 | Hero | `content` | `Button`, `ProjectFolder`, `Dialog` | готова |
+| 2 | Hero | `content` | `Button`, `ProjectFolder` | готова |
 | 3 | Key achievements | немає | `AnimatedCounter`, розмітка в `HeroScreen.tsx` | готова |
 | 4 | About | `about` | `About.tsx`, `Button` | готова |
 | 5 | My work includes (Selected work) | `projects` | `FolderCard`, `GalleryCard`, `Button`, `Dialog`, `ArrowBadge` | готова |
-| 6 | Contact | `contact` | `Input`, `Textarea`, `Button`, `FormAlert` | готова |
-| 7 | Footer | `footer` | `Footer.tsx`, `SocialLink` | готова |
-
-Skills поки не має власної секції (див. «Відкриті питання»).
+| 6 | Skills & Toolkit | `skills` | `SkillsFolder`, `ToolOrbit` | готова |
+| 7 | Contact | `contact` | `Input`, `Textarea`, `Button`, `FormAlert` | готова |
+| 8 | Footer | `footer` | `Footer.tsx`, `SocialLink` | готова |
 
 Секції 1–3 лежать в одній панелі першого екрана (`src/app/HeroScreen.tsx`).
 
@@ -27,7 +26,7 @@ Skills поки не має власної секції (див. «Відкри�
 
 | Хеш | Що відбувається |
 |---|---|
-| `#skills`, `#cv` | відкривається `Dialog` з тимчасовим текстом |
+| `#skills` | прокрутка до секції Skills & Toolkit |
 | `#about` | прокрутка до секції About |
 | `#projects` | прокрутка до секції, видно папки категорій |
 | `#print`, `#ui-ux`, `#social-media`, `#ai-content` | відкривається галерея категорії |
@@ -62,7 +61,7 @@ Skills поки не має власної секції (див. «Відкри�
 - заголовок `h1`: Digital Specialist;
 - підзаголовок: Connecting creativity, technology and people.;
 - абзац: I design visual and digital content, create multilingual materials and bring ideas to life with modern tools.;
-- кнопки Explore My Work (відкриває папку) і View CV (відкриває діалог);
+- кнопки Explore My Work (відкриває папку) і Learn More (веде на `#about`);
 - `ProjectFolder` з чотирма категоріями, кожна веде в галерею секції 5.
 
 Перед панеллю є приховане посилання Skip to content (видиме з клавіатури).
@@ -125,7 +124,24 @@ Back to categories. Клік по картці відкриває діалог: 
 | 1024 | в один ряд | 4 в ряд | 3 колонки |
 | 1440 | в один ряд | 4 в ряд | 3 колонки; 5, якщо в категорії п’ять робіт |
 
-## 6. Contact
+## 6. Skills & Toolkit
+
+**Зміст:** заголовок Skills & Toolkit; у центрі What I Do і папка My Creative Skills з 12 навичками;
+внизу What I Use; навколо по траєкторії Figma, Canva, CapCut, WordPress, ChatGPT, Claude, Suno AI, & more.
+Підказка: Click to open my skills / Drag, drop & explore.
+
+**Поведінка:** папка відкривається лише кліком; капсули вилітають, падають, їх можна перетягувати й кидати.
+Інструменти рухаються за годинниковою стрілкою (коло за 60 с) і зупиняються при наведенні, фокусі,
+натисканні на інструмент, перетягуванні капсули та поза екраном. З reduced motion усе статичне,
+підказка відкритої папки — Explore my skills.
+
+| Ширина | Вигляд |
+|---|---|
+| 375 | вертикальна траєкторія; з відкритою папкою вища, капсули одна під одною |
+| 768 | майже квадратна композиція |
+| 1024, 1440 | горизонтальна композиція 2:1 |
+
+## 7. Contact
 
 **Зміст:** надзаголовок OPEN FOR NEW OPPORTUNITIES; заголовок Let’s work together!;
 опис «I’m open to career opportunities with companies and creative agencies, as well as freelance
@@ -159,7 +175,7 @@ Resend. Помилки видно під полями, фокус переход
 | 1024 | дві колонки, більші проміжки й поля форми |
 | 1440 | як на 1024, вміст обмежений `max-w-page` |
 
-## 7. Footer
+## 8. Footer
 
 **Зміст:** елемент `footer` з `id="footer"` після Contact, поза `main`.
 
@@ -186,9 +202,8 @@ SVG приховані від скринрідера. Компонент `Naviga
 ## Відкриті питання
 
 1. **About:** за планом сайту там ще посилання на програми компанії; у секції їх поки немає.
-2. **Skills:** чи буде окрема секція і який у неї вигляд? Зараз тимчасовий текст у діалозі.
-   У плані сайту є перелік інструментів і позначка Currently learning.
-3. **CV:** коли буде PDF і якими мовами?
+2. **Skills:** у плані сайту є позначка Currently learning; у секції Skills & Toolkit її немає.
+3. **CV:** кнопку View CV замінено на Learn More; чи потрібне CV на сайті пізніше?
 4. **1M+ monthly video views:** яка платформа й період? (позначено в плані сайту)
 5. **Зведення помилок форми:** воно було у вимогах ДЗ4, але прибране. Чи лишаємо так?
 6. **Німецька версія** з плану сайту: чи входить у поточний етап?
