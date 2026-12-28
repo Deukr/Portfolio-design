@@ -108,12 +108,12 @@ export function HeroScreen() {
             tabIndex={-1}
             className="grid flex-1 items-center gap-4 pt-8 pb-6 md:grid-cols-2 md:gap-6"
           >
-            <div>
+            <div className="@container min-w-0">
               <p className={`${styles.eyebrow} text-caption font-bold text-accent`}>
                 DESIGN · CONTENT · AI · WEB
               </p>
-              <h1 className="my-6 text-display text-balance lg:whitespace-nowrap">
-                Digital <span className="block text-accent lg:inline">Specialist</span>
+              <h1 className="my-6 font-display text-hero">
+                Digital <span className="block text-accent">Specialist</span>
               </h1>
               <p className="mb-2 text-lead">Connecting creativity, technology and people.</p>
               <p className="max-w-reading text-body text-muted">
@@ -144,18 +144,18 @@ export function HeroScreen() {
             className="grid grid-cols-3 gap-2 border-t border-line pt-8 pb-2 text-center md:gap-3"
           >
             <div>
-              <p className="mb-3 text-heading text-accent md:text-stat">45K+</p>
+              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">45K+</p>
               <p className="text-caption text-muted">
                 Followers across <span translate="no">TikTok</span> &amp;{" "}
                 <span translate="no">Instagram</span>
               </p>
             </div>
             <div>
-              <p className="mb-3 text-heading text-accent md:text-stat">1M+</p>
+              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">1M+</p>
               <p className="text-caption text-muted">Monthly video views</p>
             </div>
             <div>
-              <p className="mb-3 text-heading text-accent md:text-stat">10</p>
+              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">10</p>
               <p className="text-caption text-muted">Languages for visual material adaptation</p>
             </div>
           </section>

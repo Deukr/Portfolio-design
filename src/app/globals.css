@@ -27,7 +27,13 @@
   --text-display: clamp(54px, 6vw, 90px);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -4px;
-  --text-display--font-weight: 400;
+  --text-display--font-weight: 900;
+
+  /* Hero heading only. cqi: follows the width of its column (an @container). */
+  --text-hero: clamp(72px, 23cqi, 144px);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.045em;
+  --text-hero--font-weight: 900;
 
   --text-stat: 36px;
   --text-stat--line-height: 1.15;
@@ -78,9 +84,16 @@
 /* inline: the next/font variable is read where the font class is applied. */
 @theme inline {
   --font-sans: var(--font-arimo), Arial, sans-serif;
+  --font-display: "Satoshi", var(--font-arimo), Arial, sans-serif; /* headings and figures */
 }
 
-/* Tighter tracking for the main heading on mobile (as in the mockup). */
+@media (max-width: 767.98px) {
+  :root {
+    --text-hero: clamp(48px, 17vw, 64px);
+  }
+}
+
+/* Tighter tracking for the large headings on mobile (as in the mockup). */
 @media (max-width: 700px) {
   :root {
     --text-display--letter-spacing: -2px;

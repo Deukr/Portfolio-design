@@ -52,7 +52,7 @@ export function Dialog({ open, title, children, onClose, size = "reading" }: Dia
   }
 
   const heading = (
-    <h2 id={titleId} className="text-heading">
+    <h2 id={titleId} className="font-display text-heading">
       {title}
     </h2>
   );

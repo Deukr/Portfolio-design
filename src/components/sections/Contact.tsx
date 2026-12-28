@@ -81,7 +81,7 @@ export function Contact({ action = submitContact }: ContactProps) {
         <p className={`${styles.eyebrow} text-caption font-bold text-accent`}>
           OPEN FOR NEW OPPORTUNITIES
         </p>
-        <h2 id="contact-title" className="my-6 text-display">
+        <h2 id="contact-title" className="my-6 font-display text-display">
           Let’s work <span className="block text-accent">together!</span>
         </h2>
         <p className="max-w-reading text-body text-muted">

@@ -39,7 +39,7 @@ export function FolderCard({ title, description, tone = "soft", ...rest }: Folde
       <span
         className={`flex w-full flex-col justify-between gap-6 overflow-hidden rounded-card px-3 pt-8 pb-4 md:p-6 md:pt-8 ${tones[tone]}`}
       >
-        <span className="pr-6 text-card-title md:text-heading">{title}</span>
+        <span className="pr-6 font-display text-card-title md:text-heading">{title}</span>
         <span className="text-caption">{description}</span>
       </span>
       {/* The cut-out corner takes the page background, so the edge looks shaped. */}

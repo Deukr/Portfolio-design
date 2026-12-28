@@ -34,7 +34,7 @@ export function WorkCard({ cover, title, description, href }: WorkCardProps) {
         className="aspect-cover w-full object-cover"
       />
       <div className="flex flex-col gap-2 p-4">
-        <h3 className="text-card-title text-text group-hover:text-accent-hover">
+        <h3 className="font-display text-card-title text-text group-hover:text-accent-hover">
           {title}
         </h3>
         <p className="text-body text-muted">

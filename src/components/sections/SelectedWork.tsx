@@ -80,7 +80,7 @@ export function SelectedWork() {
   return (
     <section ref={section} id="projects" aria-labelledby="projects-title" className="scroll-mt-4">
       <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-6">
-        <h2 id="projects-title" className="text-stat md:text-display">
+        <h2 id="projects-title" className="font-display text-stat font-black md:text-display">
           My <span className="text-accent">work</span> includes
         </h2>
         <p className="max-w-reading text-body text-muted md:w-1/3">
@@ -98,7 +98,7 @@ export function SelectedWork() {
               ref={galleryTitle}
               tabIndex={-1}
               // Focused by script only, so screen readers announce the new view: no outline.
-              className="text-heading text-accent-hover outline-none md:text-stat"
+              className="font-display text-heading text-accent-hover outline-none md:text-stat"
             >
               {current.title}
             </h3>

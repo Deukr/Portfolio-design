@@ -22,18 +22,35 @@ The values live in the `@theme` block in `src/app/globals.css`. They are shown h
 
 ## Type
 
-Each sample uses its own class, so size, line height, tracking and weight are shown together.
+Two families. Each sample uses its own classes, so family, size, line height, tracking and weight are shown together.
+
+### Accent font: Satoshi
+
+Class `font-display`, weights 700 and 900, loaded from Fontshare (Latin only). Used for headings and figures.
+
+<Unstyled>
+  <div className="@container flex flex-col gap-6 font-sans text-text">
+    <div><div className="text-caption text-muted">text-hero · 48–64px below 768px, 72–144px from 768px (follows the column width) · 900 · line height 0.95 · hero heading only</div><div className="font-display text-hero">Digital <span className="block text-accent">Specialist</span></div></div>
+    <div><div className="text-caption text-muted">text-display · 54–90px · 900 · section headings</div><div className="font-display text-display">Let’s work together!</div></div>
+    <div><div className="text-caption text-muted">text-stat · 36px · 900 · achievement figures</div><div className="font-display text-stat font-black">45K+</div></div>
+    <div><div className="text-caption text-muted">text-stat · 36px · 700 · gallery title from 768px</div><div className="font-display text-stat">Print Design</div></div>
+    <div><div className="text-caption text-muted">text-heading · 22px · 700 · dialog title, folder card title from 768px</div><div className="font-display text-heading">Dialog title</div></div>
+    <div><div className="text-caption text-muted">text-card-title · 16px · 700 · card and category names</div><div className="font-display text-card-title">Social Media Design</div></div>
+  </div>
+</Unstyled>
+
+### Main font: Arimo
+
+Class `font-sans`. Used for all other text.
 
 <Unstyled>
   <div className="flex flex-col gap-6 font-sans text-text">
-    <div><div className="text-caption text-muted">text-display</div><div className="text-display">Design Portfolio</div></div>
-    <div><div className="text-caption text-muted">text-stat</div><div className="text-stat">12+ years</div></div>
-    <div><div className="text-caption text-muted">text-heading</div><div className="text-heading">Dialog title</div></div>
-    <div><div className="text-caption text-muted">text-lead</div><div className="text-lead">Connecting creativity, technology and people.</div></div>
-    <div><div className="text-caption text-muted">text-card-title</div><div className="text-card-title">Card title</div></div>
-    <div><div className="text-caption text-muted">text-body</div><div className="text-body">Body paragraph. Connecting creativity, technology and people, so that complex things become easy to understand.</div></div>
-    <div><div className="text-caption text-muted">text-button</div><div className="text-button">Contact me</div></div>
-    <div><div className="text-caption text-muted">text-caption</div><div className="text-caption">Caption or hint</div></div>
+    <div><div className="text-caption text-muted">text-heading · 22px · 700 · logo from 768px</div><div className="text-heading">PORTFOLIO</div></div>
+    <div><div className="text-caption text-muted">text-lead · 19px · 400 · line height 1.6</div><div className="text-lead">Connecting creativity, technology and people.</div></div>
+    <div><div className="text-caption text-muted">text-card-title · 16px · 700 · form field labels, logo below 768px</div><div className="text-card-title">Email Address</div></div>
+    <div><div className="text-caption text-muted">text-body · 16px · 400 · line height 1.6</div><div className="text-body">Body paragraph. Connecting creativity, technology and people, so that complex things become easy to understand.</div></div>
+    <div><div className="text-caption text-muted">text-button · 14px · 400</div><div className="text-button">Send Message</div></div>
+    <div><div className="text-caption text-muted">text-caption · 14px · 400</div><div className="text-caption">Caption or hint</div></div>
   </div>
 </Unstyled>
 
