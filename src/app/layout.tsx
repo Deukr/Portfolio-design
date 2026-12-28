@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { arimo, satoshiStylesheet } from "./fonts";
+import { inter, satoshiStylesheet } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={arimo.variable}>
+    <html lang="en" className={inter.variable}>
       <head>
         <link rel="stylesheet" href={satoshiStylesheet} />
       </head>

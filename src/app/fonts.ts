@@ -1,9 +1,9 @@
-import { Arimo } from "next/font/google";
+import { Inter } from "next/font/google";
 
-// Arimo has the same metrics as the mockup's Arial and supports Cyrillic.
-export const arimo = Arimo({
+// Main font: body text, navigation, buttons and forms.
+export const inter = Inter({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-arimo",
+  variable: "--font-inter",
 });
 
 // Accent font for headings and figures. Satoshi is not on Google Fonts, so it is

@@ -83,8 +83,8 @@
 
 /* inline: the next/font variable is read where the font class is applied. */
 @theme inline {
-  --font-sans: var(--font-arimo), Arial, sans-serif;
-  --font-display: "Satoshi", var(--font-arimo), Arial, sans-serif; /* headings and figures */
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-display: "Satoshi", var(--font-inter), Arial, sans-serif; /* headings and figures */
 }
 
 @media (max-width: 767.98px) {
