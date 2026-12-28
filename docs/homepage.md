@@ -107,9 +107,10 @@ Back to categories. Клік по картці відкриває діалог: 
 
 ## 5. Contact
 
-**Зміст:** надзаголовок AVAILABLE FOR FREELANCE PROJECTS; заголовок Let’s work together!;
-опис «Have a project in mind? I’d love to hear about it. Fill out the form below, and I’ll get back
-to you to discuss the details.»; декоративна ілюстрація; форма.
+**Зміст:** надзаголовок OPEN FOR NEW OPPORTUNITIES; заголовок Let’s work together!;
+опис «I’m open to career opportunities with companies and creative agencies, as well as freelance
+projects. Whether you’re a recruiter, a potential client, or someone with a creative idea —
+I’d love to hear from you.»; декоративна ілюстрація; форма.
 
 | Елемент | Текст |
 |---|---|

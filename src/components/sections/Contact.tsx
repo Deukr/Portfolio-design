@@ -79,14 +79,15 @@ export function Contact({ action = submitContact }: ContactProps) {
     >
       <div className="min-w-0">
         <p className={`${styles.eyebrow} text-caption font-bold text-accent`}>
-          AVAILABLE FOR FREELANCE PROJECTS
+          OPEN FOR NEW OPPORTUNITIES
         </p>
         <h2 id="contact-title" className="my-6 text-display">
           Let’s work <span className="block text-accent">together!</span>
         </h2>
         <p className="max-w-reading text-body text-muted">
-          Have a project in mind? I’d love to hear about it. Fill out the form below, and I’ll get
-          back to you to discuss the details.
+          I’m open to career opportunities with companies and creative agencies, as well as freelance
+          projects. Whether you’re a recruiter, a potential client, or someone with a creative idea —
+          I’d love to hear from you.
         </p>
         <div className="mx-auto mt-6 w-2/3 max-w-reading md:mx-0 md:w-5/6 lg:w-2/3">
           <Image
