@@ -13,12 +13,13 @@
 |---|---|---|---|---|
 | 1 | Navigation | немає | `Navigation` | готова |
 | 2 | Hero | `content` | `Button`, `ProjectFolder`, `Dialog` | готова |
-| 3 | Key achievements | немає | розмітка в `HeroScreen.tsx` | готова |
-| 4 | My work includes (Selected work) | `projects` | `FolderCard`, `GalleryCard`, `Button`, `Dialog`, `ArrowBadge` | готова |
-| 5 | Contact | `contact` | `Input`, `Textarea`, `Button`, `FormAlert` | готова |
-| 6 | Footer | `footer` | `Footer.tsx`, `SocialLink` | готова |
+| 3 | Key achievements | немає | `AnimatedCounter`, розмітка в `HeroScreen.tsx` | готова |
+| 4 | About | `about` | `About.tsx`, `Button` | готова |
+| 5 | My work includes (Selected work) | `projects` | `FolderCard`, `GalleryCard`, `Button`, `Dialog`, `ArrowBadge` | готова |
+| 6 | Contact | `contact` | `Input`, `Textarea`, `Button`, `FormAlert` | готова |
+| 7 | Footer | `footer` | `Footer.tsx`, `SocialLink` | готова |
 
-About і Skills поки не мають власних секцій (див. «Відкриті питання»).
+Skills поки не має власної секції (див. «Відкриті питання»).
 
 Секції 1–3 лежать в одній панелі першого екрана (`src/app/HeroScreen.tsx`).
 
@@ -26,7 +27,8 @@ About і Skills поки не мають власних секцій (див. «
 
 | Хеш | Що відбувається |
 |---|---|
-| `#about`, `#skills`, `#cv` | відкривається `Dialog` з тимчасовим текстом |
+| `#skills`, `#cv` | відкривається `Dialog` з тимчасовим текстом |
+| `#about` | прокрутка до секції About |
 | `#projects` | прокрутка до секції, видно папки категорій |
 | `#print`, `#ui-ux`, `#social-media`, `#ai-content` | відкривається галерея категорії |
 | `#contact` | прокрутка до форми |
@@ -61,7 +63,7 @@ About і Skills поки не мають власних секцій (див. «
 - підзаголовок: Connecting creativity, technology and people.;
 - абзац: I design visual and digital content, create multilingual materials and bring ideas to life with modern tools.;
 - кнопки Explore My Work (відкриває папку) і View CV (відкриває діалог);
-- `ProjectFolder` з чотирма категоріями, кожна веде в галерею секції 4.
+- `ProjectFolder` з чотирма категоріями, кожна веде в галерею секції 5.
 
 Перед панеллю є приховане посилання Skip to content (видиме з клавіатури).
 
@@ -74,15 +76,33 @@ About і Skills поки не мають власних секцій (див. «
 
 ## 3. Key achievements
 
-**Зміст:** 45K+ (Followers across TikTok & Instagram), 1M+ (Monthly video views),
-10 (Languages for visual material adaptation).
+**Зміст:** 45K+ (TikTok & Instagram followers), 1M+ (Monthly video views),
+10 (Languages for content adaptation).
+
+**Поведінка:** коли блок з’являється на екрані, цифри один раз за 1800 мс рахуються від 0
+(ease-out). З reduced motion одразу видно кінцеві значення.
 
 | Ширина | Вигляд |
 |---|---|
 | 375 | три колонки, цифри `text-heading` |
 | 768, 1024, 1440 | три колонки, цифри `text-stat` |
 
-## 4. My work includes
+## 4. About
+
+**Зміст:** надзаголовок A LITTLE ABOUT ME; заголовок Hi, I’m Yuliya!; підзаголовок
+«Creative by nature. Digital by choice.»; три абзаци про досвід; кнопка Explore My Projects
+(веде на `#projects`); портрет з декоративними рамками.
+
+| Ширина | Вигляд |
+|---|---|
+| 375 | одна колонка: портрет, під ним текст |
+| 768 | дві рівні колонки: портрет і текст |
+| 1024, 1440 | дві колонки: портрет (2/5) і текст (3/5) |
+
+**Поведінка:** при наведенні на портрет рамка, кольорова підкладка та зірочка повертаються,
+фото стоїть на місці. З reduced motion руху немає.
+
+## 5. My work includes
 
 **Зміст:** заголовок My work includes; підзаголовок «From print to digital — exploring design,
 technology and creative storytelling.»; чотири папки категорій.
@@ -105,7 +125,7 @@ Back to categories. Клік по картці відкриває діалог: 
 | 1024 | в один ряд | 4 в ряд | 3 колонки |
 | 1440 | в один ряд | 4 в ряд | 3 колонки; 5, якщо в категорії п’ять робіт |
 
-## 5. Contact
+## 6. Contact
 
 **Зміст:** надзаголовок OPEN FOR NEW OPPORTUNITIES; заголовок Let’s work together!;
 опис «I’m open to career opportunities with companies and creative agencies, as well as freelance
@@ -119,7 +139,7 @@ I’d love to hear from you.»; декоративна ілюстрація; ф�
 | Поле повідомлення | Tell me about your project / Share your ideas and project details... |
 | Підказка | Up to 1000 characters |
 | Кнопка | Send Message; під час надсилання Sending... |
-| Під кнопкою | I aim to reply within 1–2 business days. |
+| Під кнопкою | I usually reply within 1–2 business days. |
 | Порожнє ім’я | Please enter your name. |
 | Порожня пошта | Please enter your email address. |
 | Неправильна пошта | Please enter a valid email address. |
@@ -139,7 +159,7 @@ Resend. Помилки видно під полями, фокус переход
 | 1024 | дві колонки, більші проміжки й поля форми |
 | 1440 | як на 1024, вміст обмежений `max-w-page` |
 
-## 6. Footer
+## 7. Footer
 
 **Зміст:** елемент `footer` з `id="footer"` після Contact, поза `main`.
 
@@ -165,8 +185,7 @@ SVG приховані від скринрідера. Компонент `Naviga
 
 ## Відкриті питання
 
-1. **About:** чи буде окрема секція і який у неї зміст? Зараз тимчасовий текст у діалозі.
-   За планом сайту там досвід роботи та посилання на програми компанії.
+1. **About:** за планом сайту там ще посилання на програми компанії; у секції їх поки немає.
 2. **Skills:** чи буде окрема секція і який у неї вигляд? Зараз тимчасовий текст у діалозі.
    У плані сайту є перелік інструментів і позначка Currently learning.
 3. **CV:** коли буде PDF і якими мовами?

@@ -134,7 +134,7 @@ export function Contact({ action = submitContact }: ContactProps) {
                 {pending ? "Sending..." : "Send Message"}
               </Button>
             </div>
-            <p className="text-center text-caption text-muted">I aim to reply within 1–2 business days.</p>
+            <p className="text-center text-caption text-muted">I usually reply within 1–2 business days.</p>
 
             {status === "failed" && !pending && (
               <FormAlert tone="error" role="alert">

@@ -61,7 +61,7 @@
 - Пропорції: `aspect-cover` 4:3 (обкладинка), `aspect-portrait` 4:5 (портрет), `aspect-illustration` 16:9.
 - Ширина тексту: `max-w-reading` 448px (абзац першого екрана, діалог).
 - `rounded-full` — для круглих індикаторів, стрілок (`ArrowBadge`) та іконок соцмереж (`SocialLink`).
-- Тільки для сторінок: `max-w-page` 1200px, `py-section` / `gap-section` 96px.
+- Тільки для сторінок: `max-w-page` 1200px, `py-section` / `gap-section` 128px (нижче `md` — 48px).
 - Фокус: `outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent`. Ці 3px і 4px — не відступи компонентів.
 
 ## Компоненти
@@ -75,6 +75,7 @@
 | `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
 | `SocialLink` | кругле посилання-іконка на профіль: `network` `tiktok` / `instagram`, `href` | default, hover, focus (без disabled) |
+| `AnimatedCounter` | число, що один раз рахується від 0, коли з’являється на екрані: `value`, `suffix` | лічить / кінцеве значення, reduced motion (неінтерактивний) |
 | `ArrowBadge` | декоративна кругла стрілка: `size` `sm` / `lg`, `tone` `accent` / `accent-hover`, `active` | default, filled (hover / focus батька або `active`) |
 | `FolderCard` | папка категорії в Selected work: `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
 | `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |

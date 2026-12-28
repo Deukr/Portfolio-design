@@ -1,3 +1,4 @@
+import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { SelectedWork } from "@/components/sections/SelectedWork";
@@ -9,8 +10,9 @@ export default function Home() {
     <>
       <main>
         <HeroScreen />
-        <div className={`${styles.frame} px-4 py-8 md:px-8 md:py-section`}>
-          <div className="mx-auto max-w-page">
+        <div className={`${styles.frame} px-4 py-section md:px-8`}>
+          <div className="mx-auto flex max-w-page flex-col gap-section">
+            <About />
             <SelectedWork />
           </div>
         </div>
@@ -21,7 +23,7 @@ export default function Home() {
           </div>
         </div>
       </main>
-      <div className={`${styles.frame} px-4 pt-8 md:px-8 md:pt-section`}>
+      <div className={`${styles.frame} px-4 pt-section md:px-8`}>
         <div className="mx-auto max-w-page">
           <Footer />
         </div>

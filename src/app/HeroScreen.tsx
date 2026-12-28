@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { Navigation } from "@/components/Navigation";
@@ -9,10 +10,6 @@ import styles from "./page.module.css";
 
 // Placeholder texts from the mockup until the real sections are built (see docs/site-plan.html).
 const views = {
-  about: {
-    title: "About",
-    text: "Digital Specialist — design, digital content, AI and organizational skills. Erfurt, Germany.",
-  },
   skills: {
     title: "Skills",
     text: "Canva, Figma, ChatGPT, Claude, Leonardo AI, Grok. Currently learning WordPress, Elementor and Motion Design.",
@@ -34,7 +31,7 @@ export function HeroScreen() {
   const [folderOpen, setFolderOpen] = useState(false);
   const [view, setView] = useState<ViewId | null>(null);
   // Kept after closing, so the dialog does not lose its text while it closes.
-  const [shownView, setShownView] = useState<ViewId>("about");
+  const [shownView, setShownView] = useState<ViewId>("skills");
   const folderArea = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -144,19 +141,24 @@ export function HeroScreen() {
             className="grid grid-cols-3 gap-2 border-t border-line pt-8 pb-2 text-center md:gap-3"
           >
             <div>
-              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">45K+</p>
+              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">
+                <AnimatedCounter value={45000} suffix="+" />
+              </p>
               <p className="text-caption text-muted">
-                Followers across <span translate="no">TikTok</span> &amp;{" "}
-                <span translate="no">Instagram</span>
+                <span translate="no">TikTok</span> &amp; <span translate="no">Instagram</span> followers
               </p>
             </div>
             <div>
-              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">1M+</p>
+              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">
+                <AnimatedCounter value={1000000} suffix="+" />
+              </p>
               <p className="text-caption text-muted">Monthly video views</p>
             </div>
             <div>
-              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">10</p>
-              <p className="text-caption text-muted">Languages for visual material adaptation</p>
+              <p className="mb-3 font-display text-heading font-black text-accent md:text-stat">
+                <AnimatedCounter value={10} />
+              </p>
+              <p className="text-caption text-muted">Languages for content adaptation</p>
             </div>
           </section>
         </div>

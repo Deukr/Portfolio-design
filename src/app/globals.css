@@ -78,7 +78,7 @@
 
   /* For pages only, not for components */
   --container-page: 1200px; /* maximum content width */
-  --spacing-section: 96px; /* gap between large sections */
+  --spacing-section: 128px; /* gap between large sections; 48px below md */
 }
 
 /* inline: the next/font variable is read where the font class is applied. */
@@ -90,6 +90,7 @@
 @media (max-width: 767.98px) {
   :root {
     --text-hero: clamp(48px, 17vw, 64px);
+    --spacing-section: 48px;
   }
 }
 

@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as AnimatedCounterStories from "./AnimatedCounter.stories";
+
+<Meta of={AnimatedCounterStories} />
+
+# AnimatedCounter
+
+A number that counts up from 0. The key achievements on the home page use it.
+
+<Canvas of={AnimatedCounterStories.Playground} />
+
+## Props
+
+<Controls of={AnimatedCounterStories.Playground} />
+
+`value` is required. `className` is not accepted: the text style comes from the parent.
+
+## Behavior
+
+- Starts when at least half of the number is on the screen (`IntersectionObserver`).
+- Runs for 1800 ms with ease-out (`requestAnimationFrame`), once while the component stays on the page.
+- Compact form: `45K`, `1M`, `1.5M`.
+- The hidden final number keeps the space, so nothing shifts while counting.
+- With `prefers-reduced-motion`, or without JavaScript, the final number is shown at once.
+
+The counter is not interactive, so it has no hover, focus or disabled states.
+
+## Accessibility
+
+Screen readers get only the final number. The changing digits are hidden from them.
+
+## Tokens used
+
+None of its own: font, size and color are inherited.
+
+## Code
+
+```tsx
+import { AnimatedCounter } from "@/components/AnimatedCounter";
+
+<p className="font-display text-stat font-black text-accent">
+  <AnimatedCounter value={45000} suffix="+" />
+</p>
+```
