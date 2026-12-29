@@ -7,7 +7,7 @@ import * as NavigationStories from "./Navigation.stories";
 
 The site header: the logo "PORTFOLIO" and the main links About, Projects, Skills and Contact. On a wide screen the links sit in a row. On a narrow screen they collapse into a menu opened by a Menu button.
 
-Items are real links (`<a href="#about">`), so the navigation works without JavaScript, like in the original mockup. Opening a dialog or the interactive folder is connected later through `onItemSelect`.
+Items are real links (`<a href="/#about">`, so they work from any page), so the navigation works without JavaScript, like in the original mockup. Opening a dialog or the interactive folder is connected later through `onItemSelect`.
 
 <Canvas of={NavigationStories.Playground} />
 
@@ -19,6 +19,7 @@ Items are real links (`<a href="#about">`), so the navigation works without Java
 - Call `event.preventDefault()` in `onItemSelect` to handle an item yourself.
 - `aria-label` names the navigation landmark and defaults to "Main". Change it if the page has more than one navigation.
 - Without `logoHref` the logo is plain text.
+- The header has `id="nav"`. It is fixed, because the component is used once per page.
 
 The items and their texts are fixed inside the component. They are exported as `navigationItems`, so the page footer shows the same links. `className` is not accepted: the look comes only from the design tokens.
 
@@ -62,7 +63,8 @@ There are no shadows and no new tokens.
 - **Keyboard**: Tab and Shift+Tab move through the items in visual order. Enter follows a link. Space and Enter toggle the Menu button.
 - **Focus on open**: moves to the active item, or to the first item.
 - **Focus on Escape**: the menu closes and focus returns to the Menu button.
-- **Focus on choosing an item**: the component does not force focus anywhere. Your dialog or folder takes it. Only if nothing took focus (so it would be lost with the closed menu), focus goes back to the Menu button. When your dialog closes, return focus to the item or button that opened it.
+- **Focus on following a link**: the menu closes and the component does not move focus. The browser scrolls to the section, and the next Tab continues from there. Focusing the Menu button here would scroll the page back to the header.
+- **Focus when you handle an item yourself** (`event.preventDefault()`): your dialog or folder takes focus. Only if nothing took it (so it would be lost with the closed menu), focus goes back to the Menu button without scrolling. When your dialog closes, return focus to the item or button that opened it.
 - A closed menu is hidden from the Tab order and from screen readers.
 
 ### Contrast
@@ -73,9 +75,11 @@ Measured from the token values.
 - Menu button border (`muted` on `canvas`): 7.30:1, above the 3:1 minimum for borders.
 - Focus outline (`accent` on `canvas`): 5.48:1, on `surface`: 5.72:1, on the end of the page panel gradient: 5.08:1.
 
+In the story above the links are handled with `event.preventDefault()`, so the preview does not leave Storybook.
+
 ## When to use
 
-- Use it once per page, as the main navigation in the header.
+- Use it once per page, as the main navigation in the header. The site renders it in `src/app/layout.tsx`; pages do not add it.
 - Set `activeItem` to the section or view that is currently shown.
 - Do not use it for actions such as "Contact me": use `Button`.
 - Do not add or rename items in the page code. Changes to the item list are made in the component.

@@ -105,11 +105,16 @@ export function Navigation({
     if (!open) return;
     const link = event.currentTarget;
     setOpen(false);
-    // The menu is now hidden. Focus is not forced anywhere: only if it would be lost
+    // A followed link: the browser scrolls to the section, and the next Tab continues from there.
+    // Focusing the Menu button would scroll the page back to the header.
+    if (!event.defaultPrevented) return;
+    // The item was handled by the page. Focus is not forced anywhere: only if it would be lost
     // (nothing such as a dialog took it), it goes back to the Menu button.
     requestAnimationFrame(() => {
       const active = document.activeElement;
-      if (active === link || active === document.body) toggleRef.current?.focus();
+      if (active === link || active === document.body) {
+        toggleRef.current?.focus({ preventScroll: true });
+      }
     });
   }
 
@@ -119,6 +124,7 @@ export function Navigation({
 
   return (
     <header
+      id="nav"
       ref={headerRef}
       onKeyDown={handleKeyDown}
       onBlur={handleBlur}
@@ -160,7 +166,7 @@ export function Navigation({
             return (
               <li key={id}>
                 <a
-                  href={`#${id}`}
+                  href={`/#${id}`}
                   aria-current={active ? "location" : undefined}
                   onClick={(event) => handleSelect(id, event)}
                   className={`block rounded-control py-2 text-body hover:underline ${

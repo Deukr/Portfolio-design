@@ -13,7 +13,10 @@ const meta = {
     },
     "aria-label": { control: "text" },
     logoHref: { control: "text", description: "Makes the logo a link. Leave empty for plain text." },
-    onItemSelect: { control: false },
+    onItemSelect: {
+      control: false,
+      description: "In this story it calls `event.preventDefault()`, so the preview stays in Storybook.",
+    },
   },
   args: {
     activeItem: "about",
@@ -27,6 +30,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: ({ logoHref, ...args }) => (
-    <Navigation {...args} logoHref={logoHref || undefined} />
+    <Navigation
+      {...args}
+      logoHref={logoHref || undefined}
+      // The links point to the site's home page, which is not part of Storybook.
+      onItemSelect={(_, event) => event.preventDefault()}
+    />
   ),
 };

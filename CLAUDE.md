@@ -7,7 +7,7 @@
 - Сайт-портфоліо «Digital Specialist».
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
-- Сайт: `src/app/` (сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`, `Footer`); компоненти: `src/components/`; картинки: `src/assets/`.
+- Сайт: `src/app/` (`layout.tsx`: шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`); компоненти: `src/components/`; картинки: `src/assets/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
 - Мова інтерфейсу, Storybook (зокрема `title`) і коментарів у коді — тільки англійська. Цей файл і спілкування зі мною — українською або російською.
 - `lang="en"` у `layout` не змінюй. Шрифти лишаються з `subsets: ['latin', 'cyrillic']`.
@@ -97,6 +97,7 @@
 
 ## Правила
 
+- Шапка і футер — тільки в `src/app/layout.tsx`, сторінки їх не дублюють.
 - Кольори, розміри тексту, радіуси й пропорції — тільки з токенів.
 - Класів, яких немає в `@theme` (`text-white`, `bg-black`, `text-lg`, `rounded-xl` тощо), не використовуй.
 - Відступи в компонентах — тільки 2, 3, 4, 6, 8. `max-w-page` і `section` — тільки на сторінках.
@@ -113,5 +114,6 @@
 
 - План сайту: [docs/site-plan.html](docs/site-plan.html)
 - Опис головної сторінки (секції, id, адаптивність): [docs/homepage.md](docs/homepage.md)
+- Спільне для всіх сторінок (шапка, футер, обгортка): [docs/layout.md](docs/layout.md)
 - Макет першого екрана (джерело токенів, не Figma): [docs/hero-mockup.html](docs/hero-mockup.html)
 - Storybook: http://localhost:6006 після `npm run storybook` (опублікованої адреси в репозиторії немає).

@@ -12,16 +12,25 @@
   );
 }
 
+/* The first panel slides up under the header from the layout, so its background is behind it.
+   The header is as tall as the Menu button below md and as a link from md. */
+.underHeader {
+  --header-height: calc(var(--text-button) * var(--text-button--line-height) + 18px);
+  --panel-space: 16px;
+  margin-top: calc(-1px - var(--panel-space) - var(--header-height));
+  padding-top: calc(var(--panel-space) + var(--header-height));
+}
+
+@media (min-width: 768px) {
+  .underHeader {
+    --header-height: calc(var(--text-body) * var(--text-body--line-height) + 16px);
+    --panel-space: 32px;
+  }
+}
+
 /* The contact panel is only as tall as its content, not the whole screen. */
 .compact {
   min-height: 0;
-}
-
-/* Same width and side border as the panel, so the next sections line up with it. */
-.frame {
-  width: 97%;
-  margin-inline: auto;
-  border-inline: 1px solid transparent;
 }
 
 .eyebrow {

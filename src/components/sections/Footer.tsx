@@ -16,9 +16,11 @@ export function Footer() {
   return (
     <footer id="footer" className="border-t border-line bg-canvas py-6 md:py-8">
       <div className="grid grid-cols-1 items-center justify-items-center gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {/* "#top" scrolls to the start of the page and leaves the open views alone. */}
+        {/* "/#top" scrolls to the start of the page and leaves the open views alone. */}
+        {/* A plain link like the others: the browser handles the hash itself and fires "hashchange". */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
-          href="#top"
+          href="/#top"
           aria-label="PORTFOLIO, back to top"
           className={`rounded-control hover:underline md:justify-self-start ${focusRing}`}
         >
@@ -30,7 +32,7 @@ export function Footer() {
             {navigationItems.map(({ id, label }) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
+                  href={`/#${id}`}
                   className={`block rounded-control py-2 text-body text-text hover:underline ${focusRing}`}
                 >
                   {label}

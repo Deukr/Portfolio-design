@@ -1,0 +1,12 @@
+/* Common page wrapper: the same width and side border as the home page panels. */
+.frame {
+  width: 97%;
+  margin-inline: auto;
+  border-inline: 1px solid transparent;
+}
+
+/* The header sits where the top of the first panel is, on every page. */
+.header {
+  margin-top: 12px;
+  border-top: 1px solid transparent;
+}
