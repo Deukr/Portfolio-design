@@ -29,10 +29,10 @@ export function Footer() {
 
         <nav aria-label="Footer" className="md:justify-self-end lg:justify-self-center">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {navigationItems.map(({ id, label }) => (
+            {navigationItems.map(({ id, label, href }) => (
               <li key={id}>
                 <a
-                  href={`/#${id}`}
+                  href={href}
                   className={`block rounded-control py-2 text-body text-text hover:underline ${focusRing}`}
                 >
                   {label}

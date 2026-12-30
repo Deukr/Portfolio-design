@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 2 | Hero | `content` | `Button`, `ProjectFolder` | готова |
 | 3 | Key achievements | `achievements` | `AnimatedCounter`, розмітка в `HeroScreen.tsx` | готова |
-| 4 | About | `about` | `About.tsx`, `Button` | готова |
+| 4 | About | `about` | `About.tsx` | готова |
 | 5 | My work includes (Selected work) | `projects` | `FolderCard`, `GalleryCard`, `Button`, `Dialog`, `ArrowBadge` | готова |
 | 6 | Skills & Toolkit | `skills` | `SkillsFolder`, `ToolOrbit` | готова |
 | 7 | Contact | `contact` | `ContactForm` (`Input`, `Textarea`, `Button`, `FormAlert`) | готова |
@@ -53,7 +53,7 @@
 Посилання Skip to content з [layout.md](layout.md) веде на цю секцію.
 
 CTA до секції `contact` на першому екрані в початковому дизайні не було, і її не додають (рішення власниці
-сайту). Перехід до форми — через пункт Contact у навігації.
+сайту). Пункт Contact у навігації веде на сторінку `/contact` з формою.
 
 | Ширина | Вигляд |
 |---|---|
@@ -77,9 +77,14 @@ CTA до секції `contact` на першому екрані в початк
 
 ## 4. About
 
-**Зміст:** надзаголовок A LITTLE ABOUT ME; заголовок Hi, I’m Yuliya!; підзаголовок
-«Creative by nature. Digital by choice.»; три абзаци про досвід; кнопка Explore My Projects
-(веде на `#projects`); портрет з декоративними рамками.
+**Зміст:** заголовок `h2` Hi, I’m Yuliya!; абзац «I’m a Digital Specialist based in Erfurt, Germany, with over
+15 years of professional experience in business, client relations, international education and social projects.
+Today, I bring this experience into visual design, social media, web content and AI technologies.»; посилання
+More about me на `/about`; портрет з декоративними рамками. Решта про досвід — на сторінці [About](about.md).
+
+**Посилання:** звичайне `<a>` з повним завантаженням `/about` (не `Link`: при `cacheComponents` після клієнтського
+переходу наступний Tab потрапляє у футер). `text-accent` з постійним підкресленням, на hover `accent-hover`,
+контур фокуса `accent`.
 
 | Ширина | Вигляд |
 |---|---|
@@ -135,7 +140,8 @@ Back to categories. Клік по картці відкриває діалог: 
 **Зміст:** надзаголовок OPEN FOR NEW OPPORTUNITIES; заголовок Let’s work together!;
 опис «I’m open to career opportunities with companies and creative agencies, as well as freelance
 projects. Whether you’re a recruiter, a potential client, or someone with a creative idea —
-I’d love to hear from you.»; декоративна ілюстрація; форма.
+I’d love to hear from you.»; декоративна ілюстрація; форма; під формою рядок «Prefer another way to get in
+touch? Visit my contact page.», де contact page — посилання на `/contact`.
 
 | Елемент | Текст |
 |---|---|
@@ -156,6 +162,9 @@ I’d love to hear from you.»; декоративна ілюстрація; ф�
 **Поведінка:** поля перевіряє сервер (`contact.validation.ts`); лист надсилає Server Action через
 Resend. Помилки видно під полями, фокус переходить на перше помилкове поле, введене не стирається.
 Є приховане поле-пастка для ботів. Зведення помилок над формою прибране на прохання власниці сайту.
+
+Рядок із посиланням на `/contact` є лише в секції головної (`Contact.tsx`), не в `ContactForm`: на `/contact` його немає.
+Посилання — звичайне `<a>` з повним завантаженням, оформлене так само, як у секції About; рядок `text-caption text-muted` по центру.
 
 | Ширина | Вигляд |
 |---|---|

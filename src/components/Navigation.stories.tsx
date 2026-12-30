@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     activeItem: {
       control: "select",
-      options: [undefined, "about", "projects", "skills", "contact"],
+      options: [undefined, "home", "about", "projects", "skills", "contact"],
       description: "The active item. Leave empty for none.",
     },
     "aria-label": { control: "text" },
@@ -19,7 +19,7 @@ const meta = {
     },
   },
   args: {
-    activeItem: "about",
+    activeItem: "home",
     "aria-label": "Main",
     logoHref: "",
   },

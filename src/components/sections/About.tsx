@@ -1,20 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import portrait from "@/assets/about-portrait.jpg";
-import { Button } from "@/components/Button";
-import styles from "./About.module.css";
 
-// The hash is what the Selected work section follows, so an open gallery closes too.
-function exploreProjects() {
-  if (window.location.hash === "#projects") {
-    document.getElementById("projects")?.scrollIntoView();
-  } else {
-    window.location.hash = "projects";
-  }
-}
+const textLink =
+  "rounded-control text-accent underline hover:text-accent-hover " +
+  "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent";
 
-/** The "About" section: a portrait with decorative frames and a short introduction. */
+/** The "About" section of the home page: a portrait with decorative frames, a short introduction and a link to the About page. */
 export function About() {
   return (
     <section
@@ -55,33 +46,22 @@ export function About() {
       </div>
 
       <div className="min-w-0 lg:col-span-3">
-        <p className={`${styles.eyebrow} text-caption font-bold text-accent`}>A LITTLE ABOUT ME</p>
-        <h2 id="about-title" className="my-6 font-display text-display">
+        <h2 id="about-title" className="mb-6 font-display text-display">
           Hi, I’m <span className="text-accent">Yuliya!</span>
         </h2>
-        <p className="mb-4 text-heading">Creative by nature. Digital by choice.</p>
-        <div className="flex flex-col gap-4 text-body text-muted">
-          <p>
-            I’m a digital specialist with{" "}
-            <strong className="text-text">15+ years of professional experience</strong> in business,
-            client relations, international education and social projects.
-          </p>
-          <p>
-            Today, I combine my experience with{" "}
-            <strong className="text-text">
-              visual design, social media, web content and AI technologies.
-            </strong>
-          </p>
-          <p>
-            I enjoy bringing ideas to life, exploring new possibilities and creating digital
-            experiences that connect with people.
-          </p>
-        </div>
-        <div className="mt-8">
-          <Button size="lg" onClick={exploreProjects}>
-            Explore My Projects
-          </Button>
-        </div>
+        <p className="max-w-reading text-body text-muted">
+          I’m a Digital Specialist based in Erfurt, Germany, with over 15 years of professional
+          experience in business, client relations, international education and social projects.
+          Today, I bring this experience into visual design, social media, web content and AI
+          technologies.
+        </p>
+        <p className="mt-6 text-body">
+          {/* A full load, not a client-side Link: with cacheComponents the home page stays hidden in
+              the DOM after a transition, and the next Tab skips to the footer. */}
+          <a href="/about" className={textLink}>
+            More about me
+          </a>
+        </p>
       </div>
     </section>
   );

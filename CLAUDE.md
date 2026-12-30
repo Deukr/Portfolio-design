@@ -71,7 +71,7 @@
 | Компонент | Призначення й варіанти | Стани |
 |---|---|---|
 | `Button` | дія або (з `href`) посилання у вигляді кнопки: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`), `reloadDocument` (посилання з повним завантаженням сторінки) | default, hover, focus, disabled з `disabledReason` (посилання — без disabled) |
-| `Navigation` | шапка: PORTFOLIO, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `md` — меню | default, hover, focus, active; меню відкрите / закрите |
+| `Navigation` | шапка: PORTFOLIO, Home, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `md` — меню | default, hover, focus, active; меню відкрите / закрите |
 | `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
 | `SkillsFolder` | скляна папка з капсулами навичок, які можна перетягувати (matter-js): `open`, `onOpenChange`, `onDraggingChange`, `reducedMotion`; заповнює висоту батька | відкрита / закрита, focus, перетягування, reduced motion (hover на папці — лише курсор) |
@@ -93,6 +93,10 @@
 
 - Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
+- Переходи між сторінками: там, де клієнтська навігація з `cacheComponents` спричиняє підтверджену проблему
+  клавіатурного фокуса (наступний Tab після переходу потрапляє у футер), використовуй звичайне посилання з повним
+  завантаженням: `<a href>` або `<Button href reloadDocument>`. Зараз це More about me і contact page на головній
+  та Let’s connect на `/about`. Інші посилання без такої перевірки не переводь.
 - Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
 - `WorkCard`: під заголовком `h2`, без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.

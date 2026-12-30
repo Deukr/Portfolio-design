@@ -33,7 +33,20 @@ export function Contact({ action }: ContactFormProps) {
         </div>
       </div>
 
-      <ContactForm action={action} />
+      <div className="min-w-0">
+        <ContactForm action={action} />
+        <p className="mt-4 text-center text-caption text-muted">
+          Prefer another way to get in touch? Visit my{" "}
+          {/* A full load, as for "More about me": keyboard focus starts from the top. */}
+          <a
+            href="/contact"
+            className="rounded-control text-accent underline outline-offset-4 hover:text-accent-hover focus-visible:outline-3 focus-visible:outline-accent"
+          >
+            contact page
+          </a>
+          .
+        </p>
+      </div>
     </section>
   );
 }

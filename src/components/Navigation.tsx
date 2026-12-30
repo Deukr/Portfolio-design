@@ -10,10 +10,10 @@ import {
   type MouseEvent,
 } from "react";
 
-export type NavigationItemId = "about" | "projects" | "skills" | "contact";
+export type NavigationItemId = "home" | "about" | "projects" | "skills" | "contact";
 
 export interface NavigationProps {
-  /** The active item, or `undefined` when none is active. Marked with `aria-current="location"`. */
+  /** The active item, or `undefined` when none is active. Marked with `aria-current="page"`. */
   activeItem?: NavigationItemId;
   /**
    * Called when an item is activated by mouse, touch or keyboard.
@@ -28,11 +28,12 @@ export interface NavigationProps {
 }
 
 /** The main links of the site. The footer shows the same ones. */
-export const navigationItems: { id: NavigationItemId; label: string }[] = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
+export const navigationItems: { id: NavigationItemId; label: string; href: string }[] = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "projects", label: "Projects", href: "/#projects" },
+  { id: "skills", label: "Skills", href: "/#skills" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];
 
 const focusRing =
@@ -63,7 +64,7 @@ export function Navigation({
     if (!open) return;
     const panel = panelRef.current;
     const target =
-      panel?.querySelector<HTMLAnchorElement>('a[aria-current="location"]') ??
+      panel?.querySelector<HTMLAnchorElement>('a[aria-current="page"]') ??
       panel?.querySelector<HTMLAnchorElement>("a");
     target?.focus();
   }, [open]);
@@ -161,13 +162,13 @@ export function Navigation({
         className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 rounded-card border border-line bg-surface p-4 md:static md:mt-0 md:block md:rounded-none md:border-0 md:bg-transparent md:p-0`}
       >
         <ul className="flex flex-col gap-4 md:flex-row md:gap-6">
-          {navigationItems.map(({ id, label }) => {
+          {navigationItems.map(({ id, label, href }) => {
             const active = id === activeItem;
             return (
               <li key={id}>
                 <a
-                  href={`/#${id}`}
-                  aria-current={active ? "location" : undefined}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
                   onClick={(event) => handleSelect(id, event)}
                   className={`block rounded-control py-2 text-body hover:underline ${
                     active ? "text-accent-hover underline" : "text-text"

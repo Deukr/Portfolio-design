@@ -18,10 +18,10 @@
 
 ## Navigation
 
-**Зміст:** логотип PORTFOLIO (у шапці це текст, не посилання) і пункти About, Projects, Skills, Contact
-з адресами `/#about`, `/#projects`, `/#skills`, `/#contact`.
+**Зміст:** логотип PORTFOLIO (у шапці це текст, не посилання) і пункти Home, About, Projects, Skills, Contact
+з адресами `/`, `/about`, `/#projects`, `/#skills`, `/contact`.
 
-**Поведінка:** пункти мають стани default, hover, focus. Компонент має й стан active (`activeItem`), але `layout.tsx` його не передає, тому на сайті жоден пункт не позначений активним. Один компонент на сторінку.
+**Поведінка:** пункти мають стани default, hover, focus. Пункт поточної сторінки підсвічений (`accent-hover`, підкреслення, `aria-current="page"`): `/` — Home, `/about` — About, `/contact` — Contact. Його визначає `src/app/SiteNavigation.tsx` за адресою. Прокрутка до секцій головної підсвітку не змінює. Один компонент на сторінку.
 
 **Меню (нижче `md`)** відкривається й закривається кнопкою Menu / Close. Також закривається:
 
@@ -45,7 +45,7 @@
 **Зміст:** елемент `footer` з `id="footer"` після вмісту сторінки, поза `main`.
 
 - Тонка лінія `line` над футером, фон `canvas`.
-- Верхній ряд: логотип PORTFOLIO (посилання `/#top` на початок головної); About, Projects, Skills, Contact
+- Верхній ряд: логотип PORTFOLIO (посилання `/#top` на початок головної); Home, About, Projects, Skills, Contact
   з тими самими адресами, що в `Navigation`; TikTok та Instagram (профілі проєкту
   Deutsch & Musik). LinkedIn і Facebook не додаються за рішенням власниці сайту.
 - Нижній ряд: лінія-розділювач і по центру «© 2026 Yuliya Cherepanova. All rights reserved.»
