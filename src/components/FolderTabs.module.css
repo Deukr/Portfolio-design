@@ -1,0 +1,23 @@
+/* Folder geometry, not tokens: the open tab flows into the panel with two inward curves. */
+.open {
+  position: relative;
+}
+
+.open::before,
+.open::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+}
+
+.open::before {
+  right: calc(100% + 1px);
+  background: radial-gradient(circle at 0 0, transparent 8px, var(--color-accent-hover) 8px);
+}
+
+.open::after {
+  left: calc(100% + 1px);
+  background: radial-gradient(circle at 100% 0, transparent 8px, var(--color-accent-hover) 8px);
+}

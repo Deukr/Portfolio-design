@@ -1,0 +1,59 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as FolderTabsStories from "./FolderTabs.stories";
+
+<Meta of={FolderTabsStories} />
+
+# FolderTabs
+
+A folder with numbered tabs. One panel is open at a time. The About page uses it under "Professional experience".
+
+<Canvas of={FolderTabsStories.Playground} />
+
+## Props
+
+<Controls of={FolderTabsStories.Playground} />
+
+Both props are required. `className` is not accepted: the parent sets the width.
+
+- **items**: list of `{ label, title, text, image? }`. Tabs are numbered automatically.
+  Every panel has a 16:9 picture frame: beside the text from `md`, above it below `md`. Without `image` the frame is empty.
+  The picture is decorative (`alt=""`), so it must not carry information. A taller picture is cropped from the top.
+- **aria-label**: name of the tab list.
+
+The first tab is open at the start. From `md` the tabs show only labels. Below `md` they show only numbers; the labels stay available to screen readers.
+
+## States
+
+- **Default**: the open tab and the panel are `accent-hover`, other tabs are `accent-soft` with a `line` border.
+- **Hover**: a closed tab gets a `line` fill.
+- **Focus**: `accent` outline on a tab, shown for keyboard users.
+
+There is no disabled state: a tab without content must not be added.
+
+## Keyboard
+
+Tab moves to the open tab. Left and Right arrows switch tabs, Home and End open the first and the last one.
+
+## Accessibility
+
+The component follows the tabs pattern (`tablist`, `tab`, `tabpanel`). Hidden panels are not read by screen readers.
+It uses its own `button` elements, because `Button` has no tab variant.
+
+## When to use
+
+Use it for a few short texts of equal rank. Do not hide content that every visitor must see.
+The panel heading is `h3`, so place the folder under an `h2`.
+
+## Tokens used
+
+- Colors: `accent-hover`, `accent-soft`, `line`, `surface`, `accent` (focus).
+- Type: `text-card-title` (tabs, and the panel heading below `md`), `text-heading` (panel heading from `md`), `text-body`, `text-caption`.
+- Shape: `rounded-card`, `aspect-illustration` (picture frame). The curves of the open tab are geometry in `FolderTabs.module.css`.
+
+## Code
+
+```tsx
+import { FolderTabs } from "@/components/FolderTabs";
+
+<FolderTabs aria-label="Professional experience" items={experience} />
+```
