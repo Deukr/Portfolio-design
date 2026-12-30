@@ -15,7 +15,7 @@ const focusRing = "outline-offset-4 focus-visible:outline-3 focus-visible:outlin
 export function Footer() {
   return (
     <footer id="footer" className="border-t border-line bg-canvas py-6 md:py-8">
-      <div className="grid grid-cols-1 items-center justify-items-center gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-center justify-items-center gap-6 md:grid-cols-3 lg:grid-cols-4">
         {/* "/#top" scrolls to the start of the page and leaves the open views alone. */}
         {/* A plain link like the others: the browser handles the hash itself and fires "hashchange". */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -27,7 +27,8 @@ export function Footer() {
           <span className="text-card-title text-text md:text-heading">PORTFOLIO</span>
         </a>
 
-        <nav aria-label="Footer" className="md:justify-self-end lg:justify-self-center">
+        {/* The links take two grid columns, so they stay on one line from md. */}
+        <nav aria-label="Footer" className="md:col-span-2 md:justify-self-end lg:justify-self-center">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {navigationItems.map(({ id, label, href }) => (
               <li key={id}>
@@ -44,7 +45,7 @@ export function Footer() {
 
         <ul
           aria-label="Social media"
-          className="flex gap-3 md:col-span-2 lg:col-span-1 lg:justify-self-end"
+          className="flex gap-3 md:col-span-3 lg:col-span-1 lg:justify-self-end"
         >
           {socialLinks.map(({ network, href }) => (
             <li key={network}>

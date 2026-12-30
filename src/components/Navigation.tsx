@@ -39,8 +39,8 @@ export const navigationItems: { id: NavigationItemId; label: string; href: strin
 const focusRing =
   "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent";
 
-/** Matches the `md` breakpoint: from here the menu is shown inline. */
-const WIDE_QUERY = "(min-width: 768px)";
+/** Matches the `lg` breakpoint: from here the links are shown in a row. */
+const WIDE_QUERY = "(min-width: 1024px)";
 
 /**
  * Site header navigation: the logo and the main links.
@@ -148,7 +148,7 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={`relative rounded-control border border-muted bg-surface px-3 py-2 text-button text-text after:absolute after:-inset-2 hover:bg-accent-soft md:hidden ${focusRing}`}
+        className={`relative rounded-control border border-muted bg-surface px-3 py-2 text-button text-text after:absolute after:-inset-2 hover:bg-accent-soft lg:hidden ${focusRing}`}
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -159,9 +159,9 @@ export function Navigation({
         // Lets a click on the panel padding keep focus inside the header, so the menu stays open.
         tabIndex={-1}
         aria-label={ariaLabel}
-        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 rounded-card border border-line bg-surface p-4 md:static md:mt-0 md:block md:rounded-none md:border-0 md:bg-transparent md:p-0`}
+        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 rounded-card border border-line bg-surface p-4 lg:static lg:mt-0 lg:block lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0`}
       >
-        <ul className="flex flex-col gap-4 md:flex-row md:gap-6">
+        <ul className="flex flex-col gap-2 lg:flex-row lg:gap-6">
           {navigationItems.map(({ id, label, href }) => {
             const active = id === activeItem;
             return (
@@ -170,7 +170,7 @@ export function Navigation({
                   href={href}
                   aria-current={active ? "page" : undefined}
                   onClick={(event) => handleSelect(id, event)}
-                  className={`block rounded-control py-2 text-body hover:underline ${
+                  className={`block rounded-control py-3 text-body hover:underline lg:py-2 ${
                     active ? "text-accent-hover underline" : "text-text"
                   } ${focusRing}`}
                 >

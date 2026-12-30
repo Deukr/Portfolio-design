@@ -58,7 +58,8 @@ export function About() {
         <p className="mt-6 text-body">
           {/* A full load, not a client-side Link: with cacheComponents the home page stays hidden in
               the DOM after a transition, and the next Tab skips to the footer. */}
-          <a href="/about" className={textLink}>
+          {/* inline-block: the click area takes the full line height, at least 24px. */}
+          <a href="/about" className={`inline-block ${textLink}`}>
             More about me
           </a>
         </p>

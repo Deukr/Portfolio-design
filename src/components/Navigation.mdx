@@ -25,7 +25,7 @@ The items and their texts are fixed inside the component. They are exported as `
 
 ## Variants and states
 
-There is one variant and one size. The layout changes at the `md` breakpoint, see Responsive behavior.
+There is one variant and one size. The layout changes at the `lg` breakpoint, see Responsive behavior.
 
 Each item has four states. Hover the links and press Tab in the story above to see them.
 
@@ -41,17 +41,18 @@ The Menu button (narrow screens only) has `muted` border, `surface` background, 
 - Colors: `text`, `accent-hover`, `accent`, `accent-soft`, `muted`, `line`, `surface`.
 - Text: `text-heading` for the logo (`text-card-title` below `md`), `text-body` for the items, `text-button` for the Menu button.
 - Radius: `rounded-control` for the Menu button and focus shapes, `rounded-card` for the open menu panel.
-- Spacing: `gap-6` between items in a row, `gap-4` between items in the menu, `p-4` inside the panel, `px-3 py-2` in the Menu button, `py-2` in each item, `mt-2` between the header and the panel.
+- Spacing: `gap-6` between items in a row, `gap-2` between items in the menu, `p-4` inside the panel, `px-3 py-2` in the Menu button, `py-3` in each menu item (`py-2` in the row), `mt-2` between the header and the panel.
 - Focus outline: `outline-accent`, `outline-3`, `outline-offset-4`.
 
 There are no shadows and no new tokens.
 
 ## Responsive behavior
 
-- From the standard `md` breakpoint and wider: the links are in a row on the right of the logo, and the Menu button is hidden.
-- Below `md` the logo and the Menu button are smaller. The touch area of Menu extends beyond its visible border.
-- Below `md`: the links are hidden. The Menu button opens a panel under the header with `surface` background, `line` border and `rounded-card`. Items are stacked vertically.
-- Use the **Viewport** button in the Storybook toolbar to switch to a mobile size.
+- From the standard `lg` breakpoint (1024px) and wider: the links are in a row on the right of the logo, and the Menu button is hidden.
+- Below `lg` (phones and tablets, including 768px): the links are hidden. The Menu button opens a panel under the header with `surface` background, `line` border and `rounded-card`. Items are stacked vertically.
+- Below `md` the logo is smaller (`text-card-title`).
+- Touch areas below `lg`: each menu item is at least 44px tall. The Menu button looks smaller, but its touch area extends beyond the visible border to at least 44×44px.
+- The layout follows the width of the story preview: if the preview is narrower than 1024px, the story shows the Menu button. Use the **Viewport** button in the Storybook toolbar to switch sizes.
 - The menu closes on Escape, on a click outside the header, when focus leaves the header with Tab, after choosing an item, and when the screen becomes wide.
 - The component adds no page padding. Put it inside a page container.
 

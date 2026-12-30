@@ -71,7 +71,7 @@
 | Компонент | Призначення й варіанти | Стани |
 |---|---|---|
 | `Button` | дія або (з `href`) посилання у вигляді кнопки: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`), `reloadDocument` (посилання з повним завантаженням сторінки) | default, hover, focus, disabled з `disabledReason` (посилання — без disabled) |
-| `Navigation` | шапка: PORTFOLIO, Home, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `md` — меню | default, hover, focus, active; меню відкрите / закрите |
+| `Navigation` | шапка: PORTFOLIO, Home, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `lg` (1024px) — меню | default, hover, focus, active; меню відкрите / закрите |
 | `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
 | `SkillsFolder` | скляна папка з капсулами навичок, які можна перетягувати (matter-js): `open`, `onOpenChange`, `onDraggingChange`, `reducedMotion`; заповнює висоту батька | відкрита / закрита, focus, перетягування, reduced motion (hover на папці — лише курсор) |

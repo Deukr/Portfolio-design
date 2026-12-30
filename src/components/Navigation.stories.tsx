@@ -4,7 +4,14 @@ import { Navigation } from "./Navigation";
 const meta = {
   title: "Components/Navigation",
   component: Navigation,
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    docs: {
+      description: {
+        component: "Below 1024px (`lg`) the links are in a menu opened by the Menu button.",
+      },
+    },
+  },
   argTypes: {
     activeItem: {
       control: "select",

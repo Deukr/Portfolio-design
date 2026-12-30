@@ -13,7 +13,7 @@
 }
 
 /* The first panel slides up under the header from the layout, so its background is behind it.
-   The header is as tall as the Menu button below md and as a link from md. */
+   The header is as tall as the Menu button below lg and as a link from lg. */
 .underHeader {
   --header-height: calc(var(--text-button) * var(--text-button--line-height) + 18px);
   --panel-space: 16px;
@@ -23,8 +23,13 @@
 
 @media (min-width: 768px) {
   .underHeader {
-    --header-height: calc(var(--text-body) * var(--text-body--line-height) + 16px);
     --panel-space: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .underHeader {
+    --header-height: calc(var(--text-body) * var(--text-body--line-height) + 16px);
   }
 }
 
