@@ -16,7 +16,7 @@
 | 4 | About | `about` | `About.tsx`, `Button` | готова |
 | 5 | My work includes (Selected work) | `projects` | `FolderCard`, `GalleryCard`, `Button`, `Dialog`, `ArrowBadge` | готова |
 | 6 | Skills & Toolkit | `skills` | `SkillsFolder`, `ToolOrbit` | готова |
-| 7 | Contact | `contact` | `Input`, `Textarea`, `Button`, `FormAlert` | готова |
+| 7 | Contact | `contact` | `ContactForm` (`Input`, `Textarea`, `Button`, `FormAlert`) | готова |
 
 Навігація та футер описані в [layout.md](layout.md): вони спільні для всіх сторінок.
 Секції 2–3 лежать в одній панелі першого екрана (`src/app/HeroScreen.tsx`).
@@ -51,6 +51,9 @@
 - `ProjectFolder` з чотирма категоріями, кожна веде в галерею секції 5.
 
 Посилання Skip to content з [layout.md](layout.md) веде на цю секцію.
+
+CTA до секції `contact` на першому екрані в початковому дизайні не було, і її не додають (рішення власниці
+сайту). Перехід до форми — через пункт Contact у навігації.
 
 | Ширина | Вигляд |
 |---|---|

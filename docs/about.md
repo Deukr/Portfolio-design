@@ -153,8 +153,11 @@
 **Композиція:** заголовок, абзац і кнопка по центру. Абзац `text-body text-muted`, `max-w-reading`, `mt-6`;
 кнопка нижче, `mt-6`.
 
-**Кнопка:** `<Button href="/#contact" size="lg">Let’s connect</Button>` (`primary`) — справжнє посилання на форму
-на головній. Стани default, hover і focus дає компонент; disabled у посилання немає.
+**Кнопка:** `<Button href="/contact" size="lg" reloadDocument>Let’s connect</Button>` (`primary`) — справжнє посилання на сторінку
+`/contact`. Стани default, hover і focus дає компонент; disabled у посилання немає.
+
+`reloadDocument` — звичайне посилання `<a>` з повним завантаженням `/contact`. Без нього `cacheComponents` лишає
+сторінку About прихованою в DOM, і наступний Tab після переходу потрапляє у футер. `cacheComponents` не вимикаємо.
 
 | Ширина | Вигляд |
 |---|---|
@@ -170,5 +173,5 @@
 ## Перевіряти після змін
 
 - Чотири контрольні ширини без горизонтальної прокрутки.
-- Let’s connect відкриває головну й прокручує саме до форми.
+- Let’s connect відкриває сторінку `/contact` повним завантаженням; перший Tab — Skip to content, не футер.
 - Skip to content переходить до вмісту; меню шапки працює нижче `md`.

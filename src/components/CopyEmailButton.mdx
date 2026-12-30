@@ -1,0 +1,46 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as CopyEmailButtonStories from "./CopyEmailButton.stories";
+
+<Meta of={CopyEmailButtonStories} />
+
+# CopyEmailButton
+
+A button that copies an email address. It is a `secondary` `Button` with its own feedback. The Contact page uses it.
+
+<Canvas of={CopyEmailButtonStories.Playground} />
+
+## Props
+
+<Controls of={CopyEmailButtonStories.Playground} />
+
+`email` is required. `className` is not accepted: the parent positions the button.
+
+## States
+
+- **Default**: "Copy email".
+- **Hover, focus**: as in `Button`.
+- **Copied**: the label is "Copied" for two seconds. Screen readers hear it too.
+- **Failed**: the browser gave no clipboard access; a `danger` text under the button says to select the address.
+
+There is no disabled state: copying is always available.
+
+## Size
+
+It is as wide as its label. Below `md` it is compact (`compactOnMobile` of `Button`), with a touch area taller than the button.
+
+## When to use
+
+Next to a visible email address that is also a `mailto` link. It does not show the address itself.
+
+## Tokens used
+
+- Those of the `secondary` `Button`.
+- `text-caption`, `danger` for the failure text; `gap-2`.
+
+## Code
+
+```tsx
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+
+<CopyEmailButton email="minide028@gmail.com" />
+```

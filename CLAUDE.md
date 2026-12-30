@@ -7,7 +7,7 @@
 - Сайт-портфоліо «Digital Specialist».
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
-- Сайт: `src/app/` (`layout.tsx`: шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`); компоненти: `src/components/`; картинки: `src/assets/`.
+- Сайт: `src/app/` (`layout.tsx`: шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`; сторінка `/contact`: `contact/page.tsx`); компоненти: `src/components/`; картинки: `src/assets/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
 - Мова інтерфейсу, Storybook (зокрема `title`) і коментарів у коді — тільки англійська. Цей файл і спілкування зі мною — українською або російською.
 - `lang="en"` у `layout` не змінюй. Шрифти лишаються з `subsets: ['latin', 'cyrillic']`.
@@ -43,9 +43,9 @@
 | Клас | Розмір / висота рядка / жирність | Для чого |
 |---|---|---|
 | `text-hero` | 48–64px (нижче `md`), 72–144px від ширини колонки (`@container`) / 0.95 / 900, −0.045em | тільки `h1` «Digital Specialist» |
-| `text-display` | 54–90px / 1.02 / 900, трекінг −4px (до 700px −2px) | заголовки секцій Contact і Selected Work (від `md`); `h1` сторінки About (від `md`) |
-| `text-stat` | 36px / 1.15 / 700 | цифри досягнень; заголовок секції Selected Work (нижче `md`), назва галереї (від `md`), декоративна обкладинка; на сторінці About: `h1` (нижче `md`, з `font-black`) і `h2` (від `md`) |
-| `text-heading` | 22px / 1.15 / 700 | логотип, заголовок діалогу; на сторінці About: `h2` (нижче `md`) і `h3` (від `md`) |
+| `text-display` | 54–90px / 1.02 / 900, трекінг −4px (до 700px −2px) | заголовки секцій Contact і Selected Work (від `md`); `h1` сторінок About і Contact (від `md`) |
+| `text-stat` | 36px / 1.15 / 700 | цифри досягнень; заголовок секції Selected Work (нижче `md`), назва галереї (від `md`), декоративна обкладинка; на сторінках About і Contact: `h1` (нижче `md`, з `font-black`) і `h2` (від `md`) |
+| `text-heading` | 22px / 1.15 / 700 | логотип, заголовок діалогу; на сторінках About і Contact: `h2` (нижче `md`); на About `h3` (від `md`) |
 | `text-lead` | 19px / 1.6 / 400 | підзаголовок під головним заголовком |
 | `text-card-title` | 16px / 1.15 / 700 | назви в картках і категоріях; `h3` сторінки About (нижче `md`) |
 | `text-body` | 16px / 1.6 / 400 | абзаци, пункти меню |
@@ -70,13 +70,13 @@
 
 | Компонент | Призначення й варіанти | Стани |
 |---|---|---|
-| `Button` | дія або (з `href`) посилання у вигляді кнопки: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`) | default, hover, focus, disabled з `disabledReason` (посилання — без disabled) |
+| `Button` | дія або (з `href`) посилання у вигляді кнопки: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`), `reloadDocument` (посилання з повним завантаженням сторінки) | default, hover, focus, disabled з `disabledReason` (посилання — без disabled) |
 | `Navigation` | шапка: PORTFOLIO, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `md` — меню | default, hover, focus, active; меню відкрите / закрите |
 | `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
 | `SkillsFolder` | скляна папка з капсулами навичок, які можна перетягувати (matter-js): `open`, `onOpenChange`, `onDraggingChange`, `reducedMotion`; заповнює висоту батька | відкрита / закрита, focus, перетягування, reduced motion (hover на папці — лише курсор) |
 | `ToolOrbit` | логотипи інструментів рухаються по скругленому прямокутнику навколо `children`: `paused`, `reducedMotion`; логотипи — `src/assets/tools/` | рух / пауза, hover, focus, reduced motion |
-| `SocialLink` | кругле посилання-іконка на профіль: `network` `tiktok` / `instagram`, `href` | default, hover, focus (без disabled) |
+| `SocialLink` | кругле посилання-іконка: `network` `tiktok` / `instagram` / `email` / `linkedin` / `behance`, `href`, `showLabel` (підпис під колом) | default, hover, focus (без disabled) |
 | `AnimatedCounter` | число, що один раз рахується від 0, коли з’являється на екрані: `value`, `suffix` | лічить / кінцеве значення, reduced motion (неінтерактивний) |
 | `ArrowBadge` | декоративна кругла стрілка: `size` `sm` / `lg`, `tone` `accent` / `accent-hover`, `active` | default, filled (hover / focus батька або `active`) |
 | `FolderCard` | папка категорії в Selected work: `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
@@ -85,9 +85,11 @@
 | `Input` | однорядкове поле з міткою: `label`, `error` та атрибути `<input>` | default, hover, focus, disabled, error |
 | `Textarea` | багаторядкове поле з міткою: `label`, `hint`, `error` та атрибути `<textarea>`; `hint` ховається, коли є помилка | default, hover, focus, disabled, error |
 | `FormAlert` | повідомлення форми: `tone` `error` / `success`, `title`, `children` | error, success |
+| `ContactForm` | форма зв’язку (головна й `/contact`), одна на сторінку: `showReplyNote` (рядок про строк відповіді), `action` (лише для Storybook) | default, надсилання, помилки полів, помилка надсилання, успіх |
+| `CopyEmailButton` | копіює email (`/contact`): `email`; `secondary` `Button`, нижче `md` компактна | default, hover, focus, Copied, помилка копіювання (без disabled) |
 | `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`, `size` `reading` / `wide` (ширина `wide` — у `Dialog.module.css`) | відкритий / закритий; Close — це `Button` |
 
-Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `SkillsToolkit` (`id="skills"`) — папка навичок і орбіта інструментів. `Contact` (`id="contact"`) — форма зв’язку; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. `Footer` (`id="footer"`) — логотип, ті самі пункти, що в `Navigation` (`navigationItems`), `SocialLink` і копірайт. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
+Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `SkillsToolkit` (`id="skills"`) — папка навичок і орбіта інструментів. `Contact` (`id="contact"`) — запрошення з ілюстрацією та `ContactForm`; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. `Footer` (`id="footer"`) — логотип, ті самі пункти, що в `Navigation` (`navigationItems`), `SocialLink` і копірайт. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
 
 - Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
@@ -111,7 +113,7 @@
 - Нових кольорів не додавай. Відтінки для ілюстрації — `color-mix()` з токенів. `danger` — тільки для помилок.
 - Значення з макета, що трапляється раз, зводь до найближчого токена; новий токен — лише для повторюваної ролі й після погодження.
 - Готові компоненти використовуй замість нових.
-- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
+- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
 - Відключена кнопка — через `aria-disabled` (не `disabled`) з поясненням: `<Button disabled disabledReason="…">`.
 - Картинки лежать у `src/assets/` та імпортуються в код (не з `public/`); формат відповідає розширенню.
 - Після зміни компонента онови його `.stories.tsx` (Controls) і `.mdx`; після зміни токенів — `src/foundations/Tokens.mdx` і цей файл.
@@ -121,6 +123,7 @@
 - План сайту: [docs/site-plan.html](docs/site-plan.html)
 - Опис головної сторінки (секції, id, адаптивність): [docs/homepage.md](docs/homepage.md)
 - Опис сторінки About `/about`: [docs/about.md](docs/about.md)
+- Опис сторінки Contact `/contact`: [docs/contact.md](docs/contact.md)
 - Спільне для всіх сторінок (шапка, футер, обгортка): [docs/layout.md](docs/layout.md)
 - Макет першого екрана (джерело токенів, не Figma): [docs/hero-mockup.html](docs/hero-mockup.html)
 - Storybook: http://localhost:6006 після `npm run storybook` (опублікованої адреси в репозиторії немає).

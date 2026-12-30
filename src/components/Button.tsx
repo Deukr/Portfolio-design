@@ -21,6 +21,7 @@ interface CommonProps {
 export type ActionButtonProps = CommonProps &
   Omit<ComponentProps<"button">, "disabled" | "className"> & {
     href?: undefined;
+    reloadDocument?: never;
     /**
      * Blocks activation but keeps the button focusable.
      * Sets `aria-disabled="true"`, not the native `disabled` attribute.
@@ -37,6 +38,11 @@ export type LinkButtonProps = CommonProps &
   Omit<ComponentProps<"a">, "className" | "href"> & {
     /** Renders a link with the look of a button. Use it to go to another page. */
     href: string;
+    /**
+     * Loads the target as a new document: a plain `<a>` instead of the client-side `Link`.
+     * Nothing of the current page stays in the DOM, so keyboard focus starts from the top.
+     */
+    reloadDocument?: boolean;
     disabled?: never;
     disabledReason?: never;
   };
@@ -88,9 +94,18 @@ export function Button(props: ButtonProps) {
   return props.href === undefined ? <ActionButton {...props} /> : <LinkButton {...props} />;
 }
 
-function LinkButton({ variant, size, compactOnMobile, target, rel, ...rest }: LinkButtonProps) {
+function LinkButton({
+  variant,
+  size,
+  compactOnMobile,
+  reloadDocument = false,
+  target,
+  rel,
+  ...rest
+}: LinkButtonProps) {
+  const Anchor = reloadDocument ? "a" : Link;
   return (
-    <Link
+    <Anchor
       {...rest}
       target={target}
       rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}

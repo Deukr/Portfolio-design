@@ -11,6 +11,7 @@ type PlaygroundArgs = {
   disabled: boolean;
   disabledReason: string;
   href: string;
+  reloadDocument: boolean;
 };
 
 const meta = {
@@ -23,6 +24,10 @@ const meta = {
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     href: { control: "text", description: "Fill it in to render a link. A link has no disabled state." },
+    reloadDocument: {
+      control: "boolean",
+      description: "Link only: load the target as a new document.",
+    },
     children: { control: "text" },
   },
   args: {
@@ -33,10 +38,11 @@ const meta = {
     disabled: false,
     disabledReason: "Fill in the form to continue.",
     href: "",
+    reloadDocument: false,
   },
-  render: ({ href, disabled, disabledReason, ...args }) =>
+  render: ({ href, reloadDocument, disabled, disabledReason, ...args }) =>
     href ? (
-      <Button {...args} href={href} />
+      <Button {...args} href={href} reloadDocument={reloadDocument} />
     ) : (
       <Button {...args} disabled={disabled} disabledReason={disabledReason} />
     ),

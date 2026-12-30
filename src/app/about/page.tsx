@@ -168,7 +168,9 @@ export default function AboutPage() {
           </p>
           {/* A grid stretches the button to the full width below md. */}
           <div className="mt-6 grid md:flex md:justify-center">
-            <Button href="/#contact" size="lg">
+            {/* A full load: a client-side transition keeps this page hidden in the DOM
+                (cacheComponents), and the next Tab after it skips to the footer. */}
+            <Button href="/contact" size="lg" reloadDocument>
               Let’s connect
             </Button>
           </div>

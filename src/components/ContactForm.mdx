@@ -1,0 +1,49 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ContactFormStories from "./ContactForm.stories";
+
+<Meta of={ContactFormStories} />
+
+# ContactForm
+
+The contact form: name, email and message. The Contact section of the home page and the Contact page use it.
+
+<Canvas of={ContactFormStories.Playground} />
+
+## Props
+
+<Controls of={ContactFormStories.Playground} />
+
+`action` (optional) is the server function the form calls; the default is `submitContact`. It is replaced only in Storybook, where nothing is sent.
+`showReplyNote` (default `true`) shows the reply time under the button; the Contact page turns it off, because its introduction says it.
+`serverAnswer` above is a control of this page, not a prop. `className` is not accepted: the parent sets the width.
+
+## States
+
+- **Default, hover, focus**: given by `Input`, `Textarea` and `Button`.
+- **Sending**: the fields are read only, the button is disabled and says "Sending...".
+- **Invalid**: the server checks the fields; errors show under them and focus moves to the first one.
+- **Failed**: an error `FormAlert` under the button. What was typed stays.
+- **Sent**: the form is replaced by a success `FormAlert`.
+
+## Protection and sending
+
+A hidden trap field stops simple bots. The checks are in `sections/contact.validation.ts`, the email is sent by `sections/contact.actions.ts` through Resend.
+
+## When to use
+
+One per page: the field ids are fixed. The form has no heading, so put it under an `h2` of the section.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `muted`, and those of the fields, button and alert.
+- Text: `text-caption` for the reply note.
+- Shape: `rounded-card`.
+- Spacing: `p-4`, `md:p-6`, `lg:p-8`, `gap-4`, `lg:gap-6`.
+
+## Code
+
+```tsx
+import { ContactForm } from "@/components/ContactForm";
+
+<ContactForm />
+```

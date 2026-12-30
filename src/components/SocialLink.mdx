@@ -5,7 +5,7 @@ import * as SocialLinkStories from "./SocialLink.stories";
 
 # SocialLink
 
-A round icon link to a social network profile. The page footer uses it.
+A round icon link to a social network profile or an email address. The page footer uses it without labels, the Contact page with them.
 
 <Canvas of={SocialLinkStories.Playground} />
 
@@ -13,16 +13,17 @@ A round icon link to a social network profile. The page footer uses it.
 
 <Controls of={SocialLinkStories.Playground} />
 
-Both props are required and have no default. `className` is not accepted: the parent positions the link.
+`network` and `href` are required. `className` is not accepted: the parent positions the link.
 
-- **network**: `tiktok` or `instagram`. Sets the icon and the accessible name.
-- **href**: address of the profile. Use only real profile addresses.
+- **network**: `tiktok`, `instagram`, `email`, `linkedin` or `behance`. Sets the icon and the name.
+- **href**: address of the profile, or `mailto:` for `email`. Use only real addresses.
+- **showLabel** (default `false`): the name under the circle.
 
 ## States
 
 - **Default**: transparent background, `accent` border and icon.
 - **Hover**: `accent` fill with a `surface` icon.
-- **Focus**: `accent` outline, shown for keyboard users.
+- **Focus**: `accent` outline, shown for keyboard users. With a label it surrounds the circle and the name.
 
 It is an ordinary navigation link, so it has no disabled state: without an address, do not render it.
 
@@ -32,15 +33,16 @@ Use it for a link to a profile. For a link with text, use `Button` with `href`.
 
 ## Accessibility
 
-The link is named by `aria-label`: the network name and "(opens in a new tab)".
+The link is named by `aria-label`: the network name and "(opens in a new tab)"; for a `mailto:` link, "Email" and the address.
 The icon is hidden from screen readers.
 The click area includes the whole circle and is large enough for touch.
-The link always opens in a new tab, with `rel="noopener noreferrer"`.
+Profiles open in a new tab, with `rel="noopener noreferrer"`; a `mailto:` link does not.
 
 ## Tokens used
 
 - Colors: `accent`, `surface`.
 - Shape: `rounded-full`.
+- Label: `text-caption`, `muted`, `gap-3`.
 - Spacing: `p-3`. Icon size: `size-6`.
 
 ## Code
