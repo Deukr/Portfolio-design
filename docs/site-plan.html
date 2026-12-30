@@ -94,31 +94,77 @@
     border-radius: 14px; padding: 14px 16px; font-size: 14px;
   }
   .flag { color: var(--note-fg); font-weight: 600; }
+  a { color: var(--accent-fg); }
 </style>
 </head>
 <body>
 <main>
 
   <header class="card">
-    <div class="label">Site plan · final draft for review · EN (primary) + DE</div>
+    <div class="label">Site plan · matches the current site · EN · DE later</div>
     <h1>Digital Specialist Portfolio</h1>
-    <p class="muted">Structure and content, based on your answers. Site copy is in English. The German version mirrors the English structure and is translated with AI.</p>
+    <p class="muted">Structure and content of the site as it is built now. Site copy is in English. Items marked <span class="tag">Later</span> are planned but do not exist yet.</p>
   </header>
 
   <section class="card">
     <div class="label">1. Positioning</div>
-    <p class="positioning">Digital Specialist. Connecting creativity, technology and people. I combine design, digital content, AI tools and organizational skills to create meaningful digital experiences.</p>
+    <p class="positioning">Digital Specialist. Connecting creativity, technology and people. I design visual and digital content, create multilingual materials and bring ideas to life with modern tools.</p>
   </section>
 
   <section class="card">
-    <div class="label">2. Navigation and About</div>
-    <div class="nav"><span>About</span><span>Projects</span><span>Skills</span><span>Contact</span></div>
-    <ul>
-      <li><strong>About:</strong> who I am and my professional experience. Under <em>Professional Experience</em> the page states that the company's annual plan was met. It links to the company's program pages on its official website. No company figures are shown.</li>
-      <li><strong>Projects:</strong> the portfolio, grouped into four categories (section 3).</li>
-      <li><strong>Skills:</strong> tools, technologies and skills in progress (section 4).</li>
-      <li><strong>Contact:</strong> <span class="flag">Coming later.</span> Not published yet.</li>
-    </ul>
+    <div class="label">2. Pages and navigation</div>
+    <div class="nav"><span>Home</span><span>About</span><span>Projects</span><span>Skills</span><span>Contact</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Page</th><th>Address</th><th>Purpose</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Home</td>
+            <td><code>/</code></td>
+            <td>Introduces the Digital Specialist and shows key figures, work, skills and a contact form.</td>
+            <td><a href="homepage.md">homepage.md</a></td>
+          </tr>
+          <tr>
+            <td>About</td>
+            <td><code>/about</code></td>
+            <td>Tells who Yuliya is, presents the professional experience and way of working, and invites visitors to get in touch.</td>
+            <td><a href="about.md">about.md</a></td>
+          </tr>
+          <tr>
+            <td>Contact</td>
+            <td><code>/contact</code></td>
+            <td>Lets visitors get in touch by form, email, LinkedIn or Behance.</td>
+            <td><a href="contact.md">contact.md</a></td>
+          </tr>
+          <tr>
+            <td>Projects page <span class="tag">Later</span></td>
+            <td>Not set</td>
+            <td>Would present the portfolio in four categories as a separate page; today it is the <em>My work includes</em> section of the home page (<code>/#projects</code>).</td>
+            <td>None yet</td>
+          </tr>
+          <tr>
+            <td>Skills page <span class="tag">Later</span></td>
+            <td>Not set</td>
+            <td>Would present tools and skills as a separate page; today it is the <em>Skills &amp; Toolkit</em> section of the home page (<code>/#skills</code>).</td>
+            <td>None yet</td>
+          </tr>
+          <tr>
+            <td>CV <span class="tag">Later</span></td>
+            <td>Not set</td>
+            <td>Shows the CV on the site for viewing.</td>
+            <td>None yet</td>
+          </tr>
+          <tr>
+            <td>German version <span class="tag">Later</span></td>
+            <td>Not set</td>
+            <td>Mirrors the English structure in German, translated with AI.</td>
+            <td>None yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">The header and footer are shared by all pages and described in <a href="layout.md">layout.md</a>.</p>
+    <p class="note" style="margin-top:14px"><span class="flag">Later:</span> on the About page, state under <em>Professional experience</em> that the company's annual plan was met and link to the company's program pages on its official website. No company figures are shown.</p>
   </section>
 
   <section class="card">
@@ -128,23 +174,23 @@
         <thead><tr><th>Category</th><th>Content</th><th>Type of experience</th></tr></thead>
         <tbody>
           <tr>
-            <td>Social Media Design</td>
-            <td>Visual content, posts and announcements for the company's social media. Links to the company's official website where relevant.</td>
-            <td><span class="tag">Professional</span></td>
-          </tr>
-          <tr>
             <td>Print Design</td>
-            <td>Flyers and information materials. Publication permission received from the company. Multilingual adaptation for 10 languages, including Arabic: text and design adapted, with right-to-left direction, alignment and element placement. Course participant photos are <strong>not</strong> published, as consent covers only the company.</td>
+            <td>MY TURN, MIRA and Peace Ambassadors flyers. Publication permission received from the company. MY TURN flyer in 10 languages (German and Turkish versions are shown); the adaptation covers Arabic, with right-to-left direction, alignment and element placement. Course participant photos are <strong>not</strong> published, as consent covers only the company.</td>
             <td><span class="tag">Professional</span></td>
           </tr>
           <tr>
             <td>UI/UX &amp; Web Design</td>
-            <td>Website, landing page and mobile app design projects (study projects).</td>
+            <td>MY TURN WordPress landing page, Primary School Website, Plan &amp; Cook, GrowNear and Personal Portfolio. Primary School Website, Plan &amp; Cook and GrowNear are study projects.</td>
             <td><span class="tag">Study project</span></td>
           </tr>
           <tr>
+            <td>Social Media Design</td>
+            <td>Deutsch &amp; Musik (own project) and Courses &amp; Events (announcements for a German course and a library visit).</td>
+            <td><span class="tag">Professional</span> <span class="tag">Self-initiated</span></td>
+          </tr>
+          <tr>
             <td>AI &amp; Content Creation</td>
-            <td>Own educational TikTok and Instagram projects, active since May 2026. TikTok: 30 000 followers. Instagram: 15 000 followers. Individual videos reached 200 000 to 300 000 views. Educational video content for German, based on songs, created with AI.</td>
+            <td>Deutsch &amp; Musik: own educational TikTok and Instagram project with AI visuals and music. TikTok: 30.1K followers and 104K likes. Instagram: 15.4K followers. Background, not shown on the site: active since May 2026, individual videos reached 200 000 to 300 000 views, German learning videos are based on songs.</td>
             <td><span class="tag">Self-initiated</span></td>
           </tr>
         </tbody>
@@ -156,28 +202,30 @@
   <section class="card">
     <div class="label">4. Skills</div>
     <ul>
-      <li><strong>Tools in use:</strong> Canva, Figma, ChatGPT, Claude, Leonardo AI, Grok.</li>
-      <li><strong>Currently learning:</strong> WordPress and Elementor. Shown with this label, not as an established skill.</li>
-      <li><strong>Currently learning:</strong> Motion Design. The hero folder animation is developed independently.</li>
+      <li><strong>My Creative Skills (folder):</strong> Graphic Design, UI/UX Design, Print Design, Social Media Management, Content Creation, AI Technologies, Video Editing, Web &amp; CMS Management, Multilingual Content, Client Relations, Project Coordination, Team Leadership.</li>
+      <li><strong>What I Use (moving around the folder):</strong> Figma, Canva, CapCut, WordPress, ChatGPT, Claude, Suno AI, &amp; more.</li>
     </ul>
   </section>
 
   <section class="card">
     <div class="label">5. Home page</div>
     <ol>
-      <li><strong>Hero:</strong> the positioning sentence. On the right, an interactive lilac folder with a Motion Design animation. When opened, the four project categories appear.</li>
-      <li><strong>Categories:</strong> the four categories from the folder, each linking to its projects.</li>
+      <li><strong>Hero:</strong> the heading <em>Digital Specialist</em> with the positioning text. An interactive lilac folder with a Motion Design animation (on the right from tablet width, below the text on phones). When opened, the four project categories appear.</li>
       <li>
-        <strong>Key achievements:</strong> three figures on the home page.
+        <strong>Key achievements:</strong> three figures on the first screen.
         <div class="kpis" style="margin-top:14px">
           <div class="kpi"><strong>45K+</strong>Followers, TikTok and Instagram combined</div>
           <div class="kpi"><strong>1M+</strong>Monthly video views</div>
           <div class="kpi"><strong>10</strong>Languages for visual material adaptation</div>
         </div>
-        <p class="note" style="margin-top:14px"><span class="flag">To confirm before publication:</span> the period and platform for "1M+ monthly video views" (TikTok, Instagram, or both; which month or period).</p>
+        <p class="note" style="margin-top:14px"><span class="flag">To confirm (the figure is already on the site):</span> the period and platform for "1M+ monthly video views" (TikTok, Instagram, or both; which month or period).</p>
       </li>
-      <li><strong>Calls to action:</strong> <em>Explore my work</em> (to Projects) and <em>View CV</em> (opens the CV on the site for viewing).</li>
+      <li><strong>About:</strong> a short introduction with a portrait and the link <em>More about me</em> to <code>/about</code>.</li>
+      <li><strong>My work includes:</strong> the four categories from the folder; each opens a gallery of its projects.</li>
+      <li><strong>Skills &amp; Toolkit:</strong> the skills folder and the tools (section 4).</li>
+      <li><strong>Contact:</strong> an invitation, a contact form and a link to <code>/contact</code>.</li>
     </ol>
+    <p style="margin-top:14px"><strong>Calls to action on the first screen:</strong> <em>Explore My Work</em> (opens the folder) and <em>Learn More</em> (to About). Full description: <a href="homepage.md">homepage.md</a>.</p>
   </section>
 
   <section class="card">
@@ -193,18 +241,19 @@
   <section class="card">
     <div class="label">7. Languages, CV and personal details</div>
     <ul>
-      <li><strong>Languages:</strong> English is primary. German mirrors the English structure exactly and is translated with AI.</li>
-      <li><strong>CV:</strong> German version ready, opens on the site from <em>View CV</em>. <span class="flag">English version: still open.</span></li>
+      <li><strong>Languages:</strong> the site is in English. <span class="tag">Later</span> A German version that mirrors the English structure exactly, translated with AI.</li>
+      <li><strong>CV:</strong> <span class="tag">Later</span> Not on the site. German version ready. <span class="flag">English version: still open.</span></li>
       <li><strong>Location:</strong> Erfurt, Germany.</li>
-      <li><strong>Not shown for now:</strong> relocation readiness and availability.</li>
+      <li><strong>Contacts shown:</strong> email, LinkedIn and Behance on <code>/contact</code>; TikTok and Instagram in the footer.</li>
+      <li><strong>Not shown for now:</strong> relocation readiness and availability dates. The site only says it is open to new opportunities.</li>
     </ul>
   </section>
 
   <section class="card">
     <div class="label">8. Open questions</div>
     <ul>
-      <li>English CV: is it ready, or will it be prepared later?</li>
-      <li>Contact details and social media links: to be added later. Which ones will be shown?</li>
+      <li>English CV: is it ready, or will it be prepared later? Is a CV needed on the site?</li>
+      <li>Should skills in progress (WordPress and Elementor, Motion Design) be marked <em>Currently learning</em>? The site does not show this label.</li>
       <li>"1M+ monthly video views": which platform (TikTok, Instagram, or both) and which period?</li>
       <li>Before publication, should the German translation be checked by a native speaker, in addition to AI translation?</li>
     </ul>
