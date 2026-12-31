@@ -7,10 +7,23 @@
 - Сайт-портфоліо «Digital Specialist».
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
-- Сайт: `src/app/` (`layout.tsx`: шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`; сторінка `/contact`: `contact/page.tsx`); компоненти: `src/components/`; картинки: `src/assets/`.
+- Сайт: `src/app/(site)/` (`layout.tsx` і `SiteShell.tsx`: кореневий layout сайту, шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`; сторінка `/contact`: `contact/page.tsx`); 404: `src/app/global-not-found.tsx`; шрифти й токени: `src/app/fonts.ts`, `src/app/globals.css`; компоненти: `src/components/`; картинки: `src/assets/` (картинки кейсів — виняток, див. CMS).
+- Адмінка: `src/app/(admin)/` (окремий кореневий layout без стилів сайту), API — `src/app/api/keystatic/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
 - Мова інтерфейсу, Storybook (зокрема `title`) і коментарів у коді — тільки англійська. Цей файл і спілкування зі мною — українською або російською.
 - `lang="en"` у `layout` не змінюй. Шрифти лишаються з `subsets: ['latin', 'cyrillic']`.
+
+## CMS (Keystatic)
+
+- Локальний режим (GitHub ще не підключено). Адмінка англійською: http://127.0.0.1:3000/keystatic після `npm run dev`.
+- Конфіг: `keystatic.config.ts` (колекція `work`), режим зберігання — `keystatic.storage.ts`.
+- У production в локальному режимі `/keystatic` і `/api/keystatic` віддають 404 (`src/proxy.ts`): авторизації в ньому немає. Локально адмінка працює через `npm run dev` (не `npm start`). З іншим режимом зберігання блокування вимикається саме.
+- Кейси: `src/content/work/<slug>/index.mdoc` (поля у frontmatter, текст кейсу — Markdoc).
+- Картинки кейсів: `public/images/work/<slug>/`: `cover.webp`, `ogImage.jpg` (або `.png`) і картинки з тексту. Теку з slug Keystatic додає сам, тож `{slug}` у шляху не пиши. Картинки з тексту отримують унікальні імена, щоб не затерти одна одну й обкладинку.
+- Обкладинка й картинки в тексті — WebP, картинка для шерингу — JPG або PNG.
+- Обов’язкові поля: назва, slug, роль, рік, порядок, короткий опис, обкладинка, її alt, картинка для шерингу. Теги, текст кейсу й чернетка — ні.
+- `order` не повторюється: адмінка цього не перевіряє, тому `npm run build` зупиняється на повторах (`scripts/check-work-order.mjs`).
+- Сторінки `/work` і сторінок кейсів ще немає.
 
 ## Робота з Git
 
@@ -109,7 +122,7 @@
   офіційні назви, бренди й абревіатури пишуться за правилами англійської (Yuliya, Erfurt, AI, UI/UX). Регістр задається
   в самому тексті: CSS `text-transform: capitalize` і клас `capitalize` не використовуй. Зміст і формулювання затверджених
   текстів не змінюй. Головна сторінка, навігація й футер ще не переведені: їх змінюй лише на моє прохання.
-- Шапка і футер — тільки в `src/app/layout.tsx`, сторінки їх не дублюють.
+- Шапка і футер — тільки в `src/app/(site)/SiteShell.tsx` (його використовують layout сайту й 404), сторінки їх не дублюють.
 - Кольори, розміри тексту, радіуси й пропорції — тільки з токенів.
 - Класів, яких немає в `@theme` (`text-white`, `bg-black`, `text-lg`, `rounded-xl` тощо), не використовуй.
 - Відступи в компонентах — тільки 2, 3, 4, 6, 8. `max-w-page` і `section` — тільки на сторінках.
@@ -119,7 +132,7 @@
 - Готові компоненти використовуй замість нових.
 - Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
 - Відключена кнопка — через `aria-disabled` (не `disabled`) з поясненням: `<Button disabled disabledReason="…">`.
-- Картинки лежать у `src/assets/` та імпортуються в код (не з `public/`); формат відповідає розширенню.
+- Картинки кейсів із Keystatic лежать у `public/images/work/`. Решта картинок — у `src/assets/` та імпортуються в код (не з `public/`). Формат відповідає розширенню.
 - Після зміни компонента онови його `.stories.tsx` (Controls) і `.mdx`; після зміни токенів — `src/foundations/Tokens.mdx` і цей файл.
 
 ## Посилання

@@ -80,8 +80,8 @@ In the story above the links are handled with `event.preventDefault()`, so the p
 
 ## When to use
 
-- Use it once per page, as the main navigation in the header. The site renders it in `src/app/layout.tsx`; pages do not add it.
-- Set `activeItem` to the page that is currently shown. On the site `src/app/SiteNavigation.tsx` does this from the address: `/` is Home, `/about` is About, `/contact` is Contact.
+- Use it once per page, as the main navigation in the header. The site renders it in `src/app/(site)/SiteShell.tsx`; pages do not add it.
+- Set `activeItem` to the page that is currently shown. On the site `src/app/(site)/SiteNavigation.tsx` does this from the address: `/` is Home, `/about` is About, `/contact` is Contact.
 - Do not use it for actions such as "Contact me": use `Button`.
 - Do not add or rename items in the page code. Changes to the item list are made in the component.
 

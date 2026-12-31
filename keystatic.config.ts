@@ -1,0 +1,173 @@
+import { collection, config, fields } from "@keystatic/core";
+import { createElement } from "react";
+import { storage } from "./keystatic.storage";
+
+// Case images go to public/images/work/<slug>/: Keystatic adds the slug folder itself.
+const images = {
+  directory: "public/images/work",
+  publicPath: "/images/work/",
+};
+
+/** A required image field that accepts only the listed file types. */
+function imageField(options: {
+  label: string;
+  description: string;
+  extensions: string[];
+  message: string;
+}) {
+  const { extensions, message, ...rest } = options;
+  const field = fields.image({ ...rest, ...images, validation: { isRequired: true } });
+  const isAllowed = (extension: string) => extensions.includes(extension.toLowerCase());
+
+  return {
+    ...field,
+    Input(props: Parameters<typeof field.Input>[0]) {
+      return createElement(field.Input, {
+        ...props,
+        onChange(value: Parameters<typeof props.onChange>[0]) {
+          if (value && !isAllowed(value.extension)) return window.alert(message);
+          const extension = value?.extension.toLowerCase().replace("jpeg", "jpg");
+          props.onChange(value && { ...value, extension: extension! });
+        },
+      });
+    },
+    validate(value: Parameters<typeof field.validate>[0]) {
+      if (value && !isAllowed(value.extension)) throw new Error(message);
+      return field.validate(value);
+    },
+  };
+}
+
+/**
+ * A safe and unique name for an image in the case text. All images of a case share one
+ * folder, so two files with the same name would overwrite each other or the cover.
+ */
+function textImageName(original: string) {
+  const dot = original.lastIndexOf(".");
+  const name = original
+    .slice(0, dot)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const unique = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  return `${name || "image"}-${unique}${original.slice(dot).toLowerCase()}`;
+}
+
+/** The case text: formatted text with WebP images. */
+function caseContent() {
+  const field = fields.markdoc({
+    label: "Case text",
+    description: "Context, process, solution and outcome. Images must be WebP files.",
+    options: { image: { ...images, transformFilename: textImageName } },
+  });
+
+  return {
+    ...field,
+    Input(props: Parameters<typeof field.Input>[0]) {
+      return createElement(field.Input, {
+        ...props,
+        onChange(value: Parameters<typeof props.onChange>[0]) {
+          // Images of another type (button, paste or drop) are removed at once.
+          const wrong: { from: number; to: number }[] = [];
+          value.doc.descendants((node, from) => {
+            if (node.type.name === "image" && !/\.webp$/i.test(node.attrs.filename)) {
+              wrong.push({ from, to: from + node.nodeSize });
+            }
+          });
+          if (wrong.length === 0) return props.onChange(value);
+
+          // From the end, so that the earlier positions stay valid.
+          const removal = wrong.reverse().reduce((tr, { from, to }) => tr.delete(from, to), value.tr);
+          props.onChange(value.apply(removal));
+          window.alert("Images in the case text must be WebP files.");
+        },
+      });
+    },
+  };
+}
+
+export default config({
+  storage,
+  locale: "en-US",
+  collections: {
+    work: collection({
+      label: "Work",
+      // The trailing slash gives each case its own folder: <slug>/index.mdoc.
+      path: "src/content/work/*/",
+      slugField: "slug",
+      format: { contentField: "content" },
+      entryLayout: "content",
+      columns: ["order", "draft"],
+      schema: {
+        title: fields.text({
+          label: "Title",
+          description: "The name of the case, for example: MY TURN — Multilingual flyer design.",
+          validation: { isRequired: true },
+        }),
+        slug: fields.text({
+          label: "Page address (slug)",
+          description:
+            "The last part of the page address, for example: my-turn-flyer. Use only small Latin letters, numbers and hyphens.",
+          validation: {
+            isRequired: true,
+            pattern: {
+              regex: /^[a-z0-9-]+$/,
+              message: "Use only small Latin letters, numbers and hyphens.",
+            },
+          },
+        }),
+        role: fields.text({
+          label: "Role",
+          description: "Your role in the project, for example: Graphic designer.",
+          validation: { isRequired: true },
+        }),
+        year: fields.integer({
+          label: "Year",
+          description: "The year of the project, for example: 2026.",
+          validation: { isRequired: true },
+        }),
+        order: fields.integer({
+          label: "Order",
+          description:
+            "The position of the case in the list: 1 comes first. Give every case its own number.",
+          validation: { isRequired: true },
+        }),
+        tags: fields.array(fields.text({ label: "Tag" }), {
+          label: "Tags",
+          description: "Kinds of work, for example: Print design, Editorial design.",
+          itemLabel: (props) => props.value,
+        }),
+        summary: fields.text({
+          label: "Short description",
+          description: "One sentence about the case.",
+          validation: { isRequired: true },
+        }),
+        cover: imageField({
+          label: "Cover image",
+          description: "The main picture of the case. A WebP file.",
+          extensions: ["webp"],
+          message: "The cover image must be a WebP file.",
+        }),
+        coverAlt: fields.text({
+          label: "Cover image description",
+          description:
+            "What the picture shows, for people who cannot see it (alt text).",
+          validation: { isRequired: true },
+        }),
+        content: caseContent(),
+        draft: fields.checkbox({
+          label: "Draft",
+          description: "Turn on while the case is not ready to be shown.",
+          defaultValue: false,
+        }),
+        ogImage: imageField({
+          label: "Sharing image",
+          description:
+            "The picture shown when the page is shared in social media or messengers. A JPG or PNG file.",
+          extensions: ["jpg", "jpeg", "png"],
+          message: "The sharing image must be a JPG or PNG file.",
+        }),
+      },
+    }),
+  },
+});

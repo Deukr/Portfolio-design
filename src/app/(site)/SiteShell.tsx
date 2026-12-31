@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
 import { Footer } from "@/components/sections/Footer";
-import { inter, satoshiStylesheet } from "./fonts";
+import { inter, satoshiStylesheet } from "../fonts";
 import { SiteNavigation } from "./SiteNavigation";
-import "./globals.css";
+import "../globals.css";
 import styles from "./layout.module.css";
 
-export const metadata: Metadata = {
-  title: "Digital Specialist Portfolio",
-  description: "Connecting creativity, technology and people.",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** The document of the public site: header, page content and footer. */
+export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
       <head>

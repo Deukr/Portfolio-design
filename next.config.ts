@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // The site and the admin have separate root layouts, so unknown addresses
+  // use app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
+  // Keystatic's local mode runs on 127.0.0.1, which the dev server blocks by default.
+  allowedDevOrigins: ["127.0.0.1"],
   // Next.js does not serve index.html for folders in public/. Redirect, not
   // rewrite: Storybook loads its files by relative paths.
   async redirects() {
