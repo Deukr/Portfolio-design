@@ -107,6 +107,7 @@
 | `Textarea` | багаторядкове поле з міткою: `label`, `hint`, `error` та атрибути `<textarea>`; `hint` ховається, коли є помилка | default, hover, focus, disabled, error |
 | `FormAlert` | повідомлення форми: `tone` `error` / `success`, `title`, `children` | error, success |
 | `ContactForm` | форма зв’язку (головна й `/contact`), одна на сторінку: `showReplyNote` (рядок про строк відповіді), `action` (лише для Storybook) | default, надсилання, помилки полів, помилка надсилання, успіх |
+| `CtaSection` | запрошення наприкінці сторінки (`/about`, `/work`): градієнтна панель, `h2` з акцентною частиною, абзац і `primary` `Button`-посилання з повним завантаженням: `id`, `title`, `titleAccent`, `description`, `buttonLabel`, `href` | default, hover, focus (без disabled) |
 | `CopyEmailButton` | копіює email (`/contact`): `email`; `secondary` `Button`, нижче `md` компактна | default, hover, focus, Copied, помилка копіювання (без disabled) |
 | `Dialog` | модальне вікно: `open`, `title`, `children`, `onClose`, `size` `reading` / `wide` (ширина `wide` — у `Dialog.module.css`) | відкритий / закритий; Close — це `Button` |
 
@@ -118,7 +119,7 @@
 - Переходи між сторінками: там, де клієнтська навігація з `cacheComponents` спричиняє підтверджену проблему
   клавіатурного фокуса (наступний Tab після переходу потрапляє у футер), використовуй звичайне посилання з повним
   завантаженням: `<a href>` або `<Button href reloadDocument>`. Зараз це More about me, contact page і View all projects на головній,
-  Let’s connect на `/about`, чотири папки Selected work, картки кейсів і Back to projects. Вкладки категорій на `/work` лишаються `Link`: сторінка та сама, фокус не губиться. Інші посилання без такої перевірки не переводь.
+  Let’s connect на `/about`, Get in touch на `/work`, чотири папки Selected work, картки кейсів і Back to projects. Вкладки категорій на `/work` лишаються `Link`: сторінка та сама, фокус не губиться. Інші посилання без такої перевірки не переводь.
 - Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`, мініатюри `ImageGallery`, зображення `ImageWithText`, кнопки-іконки `ImageLightbox`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
 - `WorkCard`: під заголовком `h2` (на `/work` він прихований), без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.

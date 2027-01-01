@@ -49,6 +49,10 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
 - `CategoryFolder`: чотири вкладки `CategoryTab` і панель `accent-hover` з картками `WorkCard`. Порожній напрям:
   No published projects in this category yet.
 - Параметр читається під час запиту, тому вміст сторінки лежить у `<Suspense>`.
+- Під папкою, перед футером, — `CtaSection` (`work-cta`, відступ зверху `pt-section`: 128px, нижче `md` 48px), однакова для всіх напрямів:
+  `h2` Let’s create something together (акцентом — something together), абзац Have a project in mind or looking
+  for a creative digital specialist? I’d love to hear from you and explore how we can work together., кнопка
+  Get in touch → `/contact`. Вигляд — як у CTA на `/about`.
 - Вкладки — клієнтські `Link`: фокус лишається на вибраній вкладці.
 - Вигляд повторює `FolderTabs` на `/about` (форма, скруглення, кольори, типографіка, відступи). Сам `FolderTabs`
   не змінювався, спільний лише `FolderTabs.module.css`. Компоненти окремі, бо тут вкладки — посилання з
@@ -116,7 +120,7 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
 
 ## Переходи
 
-Картки, Back to projects і View all projects на головній — звичайні посилання з повним завантаженням
+Картки, Get in touch, Back to projects і View all projects на головній — звичайні посилання з повним завантаженням
 (`reloadDocument`): після клієнтського переходу при `cacheComponents` наступний Tab потрапляє у футер.
 Сторінка кейса має `export const instant = false`: вона чекає `params`, і перевірка миттєвої навігації
 в dev інакше показує Insight, а для чернетки — Issue.

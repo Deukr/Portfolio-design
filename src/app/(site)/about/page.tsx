@@ -4,21 +4,17 @@ import rolePicture from "@/assets/experience-role.webp";
 import backgroundPicture from "@/assets/experience-background.webp";
 import journeyPicture from "@/assets/experience-journey.webp";
 import approachPicture from "@/assets/experience-approach.webp";
-import { Button } from "@/components/Button";
+import { CtaSection } from "@/components/CtaSection";
 import { FolderTabs } from "@/components/FolderTabs";
+import { sectionTitleClasses as h2, softPanelClasses as softPanel } from "@/components/panel";
 import { pageMetadata } from "@/lib/seo";
 import layout from "../layout.module.css";
-import styles from "../page.module.css";
 
 export const metadata = pageMetadata({ title: "About" });
 
-// The same gradient panel as the Contact section of the home page.
-const softPanel = `${styles.panel} ${styles.compact} rounded-card px-4 py-8 md:px-8`;
 const panel = `${softPanel} border border-line`;
 
-// Heading levels: h1 > h2 > h3 on every screen width.
-const h2 = "font-display text-heading md:text-stat";
-
+// Heading levels: h1 > h2 > h3 on every screen width; `h2` is shared with CtaSection.
 const paragraphs = "flex flex-col gap-4 text-body text-muted";
 
 const experience = [
@@ -156,29 +152,14 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className={softPanel}>
-        <section
-          id="about-cta"
-          aria-labelledby="about-cta-title"
-          className="mx-auto w-full max-w-page text-center"
-        >
-          <h2 id="about-cta-title" className={h2}>
-            Open to new <span className="text-accent">opportunities</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-reading text-body text-muted">
-            I look forward to bringing my experience, creativity and digital skills to new
-            professional challenges, collaborations and freelance projects.
-          </p>
-          {/* A grid stretches the button to the full width below md. */}
-          <div className="mt-6 grid md:flex md:justify-center">
-            {/* A full load: a client-side transition keeps this page hidden in the DOM
-                (cacheComponents), and the next Tab after it skips to the footer. */}
-            <Button href="/contact" size="lg" reloadDocument>
-              Let’s connect
-            </Button>
-          </div>
-        </section>
-      </div>
+      <CtaSection
+        id="about-cta"
+        title="Open to new"
+        titleAccent="opportunities"
+        description="I look forward to bringing my experience, creativity and digital skills to new professional challenges, collaborations and freelance projects."
+        buttonLabel="Let’s connect"
+        href="/contact"
+      />
     </main>
   );
 }

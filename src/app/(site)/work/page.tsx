@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { CategoryFolder } from "@/components/CategoryFolder";
+import { CtaSection } from "@/components/CtaSection";
 import { categories, categoryHref } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
 import { getPublishedWork } from "@/lib/work";
@@ -61,6 +62,17 @@ async function Projects({ searchParams }: Pick<PageProps<"/work">, "searchParams
             )}
           </CategoryFolder>
         </div>
+      </div>
+
+      <div className="pt-section">
+        <CtaSection
+          id="work-cta"
+          title="Let’s create"
+          titleAccent="something together"
+          description="Have a project in mind or looking for a creative digital specialist? I’d love to hear from you and explore how we can work together."
+          buttonLabel="Get in touch"
+          href="/contact"
+        />
       </div>
     </main>
   );

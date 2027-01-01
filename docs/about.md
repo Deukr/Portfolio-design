@@ -27,7 +27,7 @@
 | 1 | About Intro | `about-intro` | `h1` | градієнтна панель | `next/image` |
 | 2 | Professional experience | `about-experience` | `h2` | градієнтна панель | `FolderTabs` |
 | 3 | What drives my work | `about-approach` | `h2`, два `h3` | на фоні `canvas`, дві картки | — |
-| 4 | Open to new opportunities | `about-cta` | `h2` | градієнтна панель | `Button` |
+| 4 | Open to new opportunities | `about-cta` | `h2` | градієнтна панель | `CtaSection` |
 
 Назва «About Intro» службова й на сторінці не виводиться. Надзаголовків у секціях немає.
 
@@ -46,7 +46,7 @@
 ## Спільне оформлення
 
 - **Панелі Intro, Professional experience і CTA (дві останні без рамки):** той самий вигляд, що в панелі Contact на головній (класи `panel` і `compact` з
-  `src/app/(site)/page.module.css`, файл не змінюється): ширина 97%, градієнт від `surface` до `accent-soft`,
+  `src/app/(site)/page.module.css`, зібрані в `src/components/panel.ts`): ширина 97%, градієнт від `surface` до `accent-soft`,
   `rounded-card`, `border border-line`, `px-4 py-8 md:px-8`.
 - **Секція 3:** обгортка як на головній (`frame` з `src/app/(site)/layout.module.css`), `px-4 py-8 md:px-8`.
   Відступи перед і після Professional experience та перед CTA зменшені (`pt-8`, `py-8`).
@@ -149,6 +149,8 @@
 - `h2`: Open to new opportunities (акцентом — opportunities)
 - I look forward to bringing my experience, creativity and digital skills to new professional challenges, collaborations and freelance projects.
 - Кнопка: Let’s connect
+
+**Компонент:** `CtaSection` (`src/components/CtaSection.tsx`), той самий, що на `/work`.
 
 **Композиція:** заголовок, абзац і кнопка по центру. Абзац `text-body text-muted`, `max-w-reading`, `mt-6`;
 кнопка нижче, `mt-6`.

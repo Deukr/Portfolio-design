@@ -31,7 +31,7 @@ Pass `href` to go to another page. The result is a real link: it is announced as
 
 By default the link is a Next.js `Link`: the page changes without reloading. Pass `reloadDocument` (`boolean`, default `false`) to render a plain `<a>` that loads the target as a new document. It looks the same.
 
-Use it when nothing of the current page may stay behind. With `cacheComponents`, a client-side transition keeps the previous page hidden in the DOM, and after it the next Tab can skip the new page and land in the footer. The "Let's connect" button on the About page uses it for this reason. A full load is slower and drops client state, so do not use it elsewhere without need. `reloadDocument` is accepted only with `href`.
+Use it when nothing of the current page may stay behind. With `cacheComponents`, a client-side transition keeps the previous page hidden in the DOM, and after it the next Tab can skip the new page and land in the footer. The button of `CtaSection` uses it for this reason. A full load is slower and drops client state, so do not use it elsewhere without need. `reloadDocument` is accepted only with `href`.
 
 A link has no disabled state: `disabled` and `disabledReason` are not accepted with `href`. If there is nowhere to go, do not show the link.
 
