@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
 import { publishedWorkSlugs } from "./published-work";
 
+// The Work pages read the cases and measure their pictures at request time. Next.js cannot
+// see these files in the code, so without this list they are missing from the function on Vercel.
+// Folder patterns, so a new case is included by the next build.
+const workFiles = ["./src/content/work/**/*", "./public/images/work/**/*"];
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: { "/work": workFiles, "/work/*": workFiles },
   // src/proxy.ts answers 404 for every other /work/<slug>.
   env: { PUBLISHED_WORK_SLUGS: publishedWorkSlugs().join(",") },
   // The site and the admin have separate root layouts, so unknown addresses
