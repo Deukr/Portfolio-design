@@ -80,6 +80,11 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
 
 Пункт Projects у шапці підсвічений на `/work` і на сторінках кейсів.
 
+## SEO
+
+`title` і `og:title` — назва кейса, `description` і `og:description` — короткий опис, `og:image` — Sharing image з
+адмінки (без неї — `public/og-default.jpg`). Сторінка `/work` має назву Projects. Деталі — `src/lib/seo.ts`.
+
 ## Переходи
 
 Картки, Back to projects і View all projects на головній — звичайні посилання з повним завантаженням
@@ -89,4 +94,4 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
 
 ## Не зроблено
 
-SEO (назви вкладок, описи, картинка для шерингу `ogImage`) і GitHub-режим Keystatic.
+GitHub-режим Keystatic.

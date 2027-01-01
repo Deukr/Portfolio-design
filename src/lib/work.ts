@@ -27,6 +27,8 @@ export interface WorkSummary {
 
 export interface WorkCase extends WorkSummary {
   coverAlt: string;
+  /** The "Sharing image" of the admin. */
+  ogImage: CaseImage | null;
   /** The case text, ready for `Markdoc.renderers.react`. */
   content: RenderableTreeNode;
 }
@@ -154,6 +156,7 @@ export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
   return {
     ...(await toSummary(slug, entry)),
     coverAlt: entry.coverAlt,
+    ogImage: entry.ogImage ? await readImage(entry.ogImage) : null,
     content: await renderContent(node),
   };
 }

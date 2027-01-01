@@ -1,9 +1,12 @@
 import { Suspense } from "react";
 import { CategoryFolder } from "@/components/CategoryFolder";
 import { categories, categoryHref } from "@/lib/categories";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedWork } from "@/lib/work";
 import layout from "../layout.module.css";
 import { WorkGrid } from "./WorkGrid";
+
+export const metadata = pageMetadata({ title: "Projects" });
 
 /** The "Projects" page: the published cases of one category (`?category=`). */
 export default function WorkPage({ searchParams }: PageProps<"/work">) {

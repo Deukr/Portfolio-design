@@ -1,7 +1,10 @@
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { SocialLink, type SocialNetwork } from "@/components/SocialLink";
+import { pageMetadata } from "@/lib/seo";
 import styles from "../page.module.css";
+
+export const metadata = pageMetadata({ title: "Contact" });
 
 // The same gradient panel as on the About page.
 const panel = `${styles.panel} ${styles.compact} rounded-card border border-line px-4 py-8 md:px-8`;

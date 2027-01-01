@@ -6,8 +6,11 @@ import journeyPicture from "@/assets/experience-journey.webp";
 import approachPicture from "@/assets/experience-approach.webp";
 import { Button } from "@/components/Button";
 import { FolderTabs } from "@/components/FolderTabs";
+import { pageMetadata } from "@/lib/seo";
 import layout from "../layout.module.css";
 import styles from "../page.module.css";
+
+export const metadata = pageMetadata({ title: "About" });
 
 // The same gradient panel as the Contact section of the home page.
 const softPanel = `${styles.panel} ${styles.compact} rounded-card px-4 py-8 md:px-8`;

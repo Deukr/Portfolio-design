@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { categoryHref } from "@/lib/categories";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedCase, getPublishedWork } from "@/lib/work";
 import layout from "../../layout.module.css";
 import { WorkGrid } from "../WorkGrid";
@@ -16,6 +18,21 @@ export async function generateStaticParams() {
   // Cache Components needs at least one address. Without published cases it is a "Not found" one.
   if (cases.length === 0) return [{ slug: "no-published-cases" }];
   return cases.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const work = await getPublishedCase(slug);
+  // A draft or unknown address: the page answers "Not found" with the site's metadata.
+  if (!work) return {};
+
+  const { title, summary, ogImage } = work;
+  return pageMetadata({
+    title,
+    description: summary,
+    // Without its own sharing image the case gets the common one.
+    image: ogImage ? { url: ogImage.src, width: ogImage.width, height: ogImage.height } : undefined,
+  });
 }
 
 /** One case: header, cover, text and the other projects. */
