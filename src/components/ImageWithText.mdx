@@ -1,0 +1,33 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ImageWithTextStories from "./ImageWithText.stories";
+
+<Meta of={ImageWithTextStories} />
+
+# ImageWithText
+
+An image and text in two columns. Case pages use it for the "Image with text" block of the admin.
+
+<Canvas of={ImageWithTextStories.Playground} />
+
+## Props
+
+<Controls of={ImageWithTextStories.Playground} />
+
+`className` is not accepted. `children` is formatted text: paragraphs, lists, links.
+
+## Layout
+
+- From `md`: two equal columns; `imagePosition` puts the image on the left or on the right.
+- Below `md`: one column, the image above the text.
+- The image keeps its proportions and is never cropped. It does not open a large view.
+
+## States
+
+The block is not interactive. Links in the text have their own states.
+
+## Tokens used
+
+- Colors: `text`, `muted`.
+- Text: `text-heading` with `font-display`, `text-body`.
+- Radius: `rounded-control`.
+- Spacing: `gap-4`, `gap-6`.

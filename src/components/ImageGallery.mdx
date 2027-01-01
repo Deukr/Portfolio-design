@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ImageGalleryStories from "./ImageGallery.stories";
+
+<Meta of={ImageGalleryStories} />
+
+# ImageGallery
+
+A grid of image previews with an optional title and description. A preview opens `ImageLightbox`. Case pages use it for the "Image gallery" block of the admin.
+
+<Canvas of={ImageGalleryStories.Playground} />
+
+## Props
+
+<Controls of={ImageGalleryStories.Playground} />
+
+`className` is not accepted. Each image has `src`, `width`, `height`, `alt` and, optionally, `caption` and `wholeImage`.
+
+## Layout
+
+| Width of the screen | Columns |
+|---|---|
+| below 640px | 1; 2 for tall previews (`portrait` ratio, or only tall images) if the gallery is at least 320px wide |
+| 640–1023px | 2 |
+| from 1024px | `columns` |
+
+- `width`: `full` (100%), `medium` (75%) or `compact` (50%), centered. Below `md` the gallery always takes the full width.
+- A preview fills its frame and shows the top of a tall picture. With `wholeImage` the whole picture is shown on `accent-soft`.
+
+## Why not GalleryCard
+
+`GalleryCard` needs a category and a description, has a fixed 4:3 cover and an arrow. A preview here is a picture only, so the component has its own `<button>`.
+
+## States
+
+- **Default**: `line` border.
+- **Hover** and **focus**: `accent` border and a zoom icon. Keyboard focus also shows the `accent` outline.
+
+There is no disabled state: a gallery without images is not shown.
+
+## Accessibility
+
+- Each preview is a native button named "View larger: " and the alt text.
+- The zoom icon is decorative.
+- A title names the section.
+- The icon and border transitions only run without reduced motion.
+
+## Tokens used
+
+- Colors: `surface`, `line`, `accent`, `accent-soft`, `muted`.
+- Text: `text-heading` with `font-display`, `text-body`, `text-caption`.
+- Radius: `rounded-control`; `rounded-full` for the zoom icon.
+- Aspect ratios: `aspect-cover`, `aspect-portrait`, `aspect-illustration`.
+- Spacing: `gap-2`, `gap-4`, `right-3`, `bottom-3`, `size-8`.

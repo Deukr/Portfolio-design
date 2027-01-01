@@ -1,0 +1,41 @@
+/*
+  Height of the image area: component geometry. On a low screen it gives way to the rest of
+  the dialog (title, buttons, caption, paddings: about 17rem), so the buttons stay on screen.
+*/
+.viewport {
+  height: max(5rem, min(60dvh, calc(100dvh - 17rem)));
+}
+
+/*
+  A phone turned sideways: too low to stack the buttons above the image. They move into a
+  column beside it, and the image gets the height that is left under the title (about 11rem
+  for the title, Close and the paddings). The column fits Previous and Next in one row.
+*/
+@media (orientation: landscape) and (max-height: 500px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "controls view"
+      "caption view";
+  }
+
+  .controls {
+    grid-area: controls;
+    align-content: flex-start;
+  }
+
+  .mode {
+    margin-left: 0;
+  }
+
+  .caption {
+    grid-area: caption;
+  }
+
+  .viewport {
+    grid-area: view;
+    height: max(8rem, calc(100dvh - 11rem));
+  }
+}

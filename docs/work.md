@@ -80,6 +80,20 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
 
 Пункт Projects у шапці підсвічений на `/work` і на сторінках кейсів.
 
+## Блоки в тексті кейса
+
+У редакторі Case text (меню вставки) є два блоки. Конфіг — `keystatic.config.ts`, читання — `src/lib/work.ts`,
+вивід — `CaseText.tsx`. Кейси без блоків виглядають, як раніше.
+
+- **Image gallery** (`ImageGallery`): Title і Description (необов’язкові), Columns (2, 3, 4), Gallery width
+  (Full, Medium, Compact), Preview ratio (Cover, Portrait, Illustration) і список зображень. У кожного — WebP,
+  Alt text, Caption (необов’язковий) і Show whole image. Порядок змінюється перетягуванням, файли додаються по одному.
+- **Image with text** (`ImageWithText`): Image, Alt text, Title (необов’язковий), Image position (Left, Right).
+  Текст із абзацами, списками й посиланнями пишеться всередині блока. Нижче `md` зображення над текстом.
+
+Картинки блоків лежать у `public/images/work/<slug>/` з унікальними іменами. Мініатюри галереї відкривають
+`ImageLightbox`: лічильник, Previous / Next, стрілки ← →, Escape, режими Fit to window та Actual size.
+
 ## SEO
 
 `title` і `og:title` — назва кейса, `description` і `og:description` — короткий опис, `og:image` — Sharing image з

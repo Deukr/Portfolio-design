@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ImageLightboxStories from "./ImageLightbox.stories";
+
+<Meta of={ImageLightboxStories} />
+
+# ImageLightbox
+
+The large view of a set of images. It is built on `Dialog` (`size="wide"`) and is used by `ImageGallery`.
+
+<Canvas of={ImageLightboxStories.Playground} />
+
+## Props
+
+<Controls of={ImageLightboxStories.Playground} />
+
+The component is controlled: the parent keeps `open` and `index`. `className` is not accepted.
+
+## View modes
+
+- **Fit to window** (default): the whole image fits in the image area.
+- **Actual size**: one pixel of the file is one CSS pixel; the area scrolls in both directions.
+
+Closing the view returns it to Fit to window.
+
+## Low landscape screens
+
+On a landscape screen up to 500px high (a phone turned sideways) the buttons, the counter and the caption move into a column on the left, and the image takes the full height beside them. The order of the keyboard focus is the same.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| Left and right arrows | Previous and next image, in a loop. On the focused image area that scrolls sideways they scroll it instead. |
+| Tab | Moves between Close, Previous, Next, the view mode and the image area. |
+| Up and down arrows | Scroll the focused image area. |
+| Escape | Closes. |
+
+## States
+
+Closed or open; Fit to window or Actual size. With one image there are no Previous and Next buttons. The buttons have the states of `Button`; there is no disabled state, as the images go in a loop. Nothing is animated.
+
+## Accessibility
+
+- Focus stays inside the dialog and returns to the preview that opened it.
+- The counter is a live region: it reads the number and the alt text of the new image.
+
+## Tokens used
+
+- Colors: `line`, `accent`, `accent-soft`, `muted`.
+- Text: `text-caption`.
+- Radius: `rounded-control`.
+- Spacing: `gap-3`.
+- The height of the image area (60% of the screen, less on a low screen, so the buttons stay visible) and the width of the side column are component geometry in `ImageLightbox.module.css`.

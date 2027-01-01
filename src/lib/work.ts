@@ -129,15 +129,61 @@ const markdocConfig: Config = {
       },
     },
   },
+  // The blocks of the admin (keystatic.config.ts).
+  tags: {
+    "image-gallery": {
+      render: "ImageGallery",
+      selfClosing: true,
+      attributes: {
+        title: { type: String },
+        description: { type: String },
+        columns: { type: String },
+        galleryWidth: { type: String },
+        ratio: { type: String },
+        images: { type: Array },
+      },
+    },
+    "image-with-text": {
+      render: "ImageWithText",
+      attributes: {
+        image: { type: String },
+        alt: { type: String },
+        title: { type: String },
+        imagePosition: { type: String },
+        src: { type: String },
+        width: { type: Number },
+        height: { type: Number },
+      },
+    },
+  },
 };
 
+/** An image of the gallery block, as it is written in the case file. */
+interface StoredGalleryImage {
+  image: string;
+  alt?: string;
+  caption?: string;
+  wholeImage?: boolean;
+}
+
+/** Adds the file sizes to every picture of the text. */
+async function addImageSizes(node: Node) {
+  if (node.type === "image") {
+    Object.assign(node.attributes, await readImage(node.attributes.src));
+  } else if (node.tag === "image-gallery") {
+    const stored: StoredGalleryImage[] = node.attributes.images ?? [];
+    node.attributes.images = await Promise.all(
+      stored
+        .filter(({ image }) => image)
+        .map(async ({ image, ...rest }) => ({ ...rest, ...(await readImage(image)) })),
+    );
+  } else if (node.tag === "image-with-text" && node.attributes.image) {
+    Object.assign(node.attributes, await readImage(node.attributes.image));
+  }
+}
+
 async function renderContent(node: Node): Promise<RenderableTreeNode> {
-  const images = [...node.walk()].filter((child) => child.type === "image");
-  await Promise.all(
-    images.map(async (image) => {
-      Object.assign(image.attributes, await readImage(image.attributes.src));
-    }),
-  );
+  await Promise.all([...node.walk()].map(addImageSizes));
   // Plain objects, so the result of the cached function can be stored.
   return JSON.parse(JSON.stringify(Markdoc.transform(node, markdocConfig)));
 }

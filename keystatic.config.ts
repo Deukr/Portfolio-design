@@ -1,4 +1,5 @@
 import { collection, config, fields } from "@keystatic/core";
+import { block, wrapper } from "@keystatic/core/content-components";
 import { createElement, Fragment } from "react";
 import { storage } from "./keystatic.storage";
 import { categories } from "./src/lib/categories";
@@ -15,6 +16,8 @@ function imageField(options: {
   description: string;
   extensions: string[];
   message: string;
+  /** Only for fields inside the case text, where the file name is kept. */
+  transformFilename?: (original: string) => string;
 }) {
   const { extensions, message, ...rest } = options;
   const field = fields.image({ ...rest, ...images, validation: { isRequired: true } });
@@ -87,12 +90,108 @@ function textImageName(original: string) {
   return `${name || "image"}-${unique}${original.slice(dot).toLowerCase()}`;
 }
 
-/** The case text: formatted text with WebP images. */
+/** A WebP picture of a block of the case text. */
+function blockImageField() {
+  return imageField({
+    label: "Image",
+    description: "A WebP file.",
+    extensions: ["webp"],
+    message: "Images in the case text must be WebP files.",
+    transformFilename: textImageName,
+  });
+}
+
+function altField() {
+  return fields.text({
+    label: "Alt text",
+    description: "What the picture shows, for people who cannot see it.",
+    validation: { isRequired: true },
+  });
+}
+
+/** The blocks that can be inserted into the case text. Their look: CaseText.tsx. */
+const caseBlocks = {
+  "image-gallery": block({
+    label: "Image gallery",
+    description: "A grid of images that open in a large view.",
+    schema: {
+      title: fields.text({ label: "Title", description: "Optional." }),
+      description: fields.text({ label: "Description", description: "Optional." }),
+      columns: fields.select({
+        label: "Columns",
+        description: "On large screens. Smaller screens show fewer.",
+        options: [
+          { label: "2", value: "2" },
+          { label: "3", value: "3" },
+          { label: "4", value: "4" },
+        ],
+        defaultValue: "3",
+      }),
+      galleryWidth: fields.select({
+        label: "Gallery width",
+        description: "On phones the gallery always takes the full width.",
+        options: [
+          { label: "Full (100%)", value: "full" },
+          { label: "Medium (75%)", value: "medium" },
+          { label: "Compact (50%)", value: "compact" },
+        ],
+        defaultValue: "full",
+      }),
+      ratio: fields.select({
+        label: "Preview ratio",
+        options: [
+          { label: "Cover (4:3)", value: "cover" },
+          { label: "Portrait (4:5)", value: "portrait" },
+          { label: "Illustration (16:9)", value: "illustration" },
+        ],
+        defaultValue: "cover",
+      }),
+      images: fields.array(
+        fields.object({
+          image: blockImageField(),
+          alt: altField(),
+          caption: fields.text({ label: "Caption", description: "Optional." }),
+          wholeImage: fields.checkbox({
+            label: "Show whole image",
+            description: "The preview is not cropped.",
+            defaultValue: false,
+          }),
+        }),
+        {
+          label: "Images",
+          description: "Drag to change the order.",
+          itemLabel: (props) => props.fields.alt.value || "Image",
+          validation: { length: { min: 1 } },
+        },
+      ),
+    },
+  }),
+  "image-with-text": wrapper({
+    label: "Image with text",
+    description: "An image and text in two columns. Write the text inside the block.",
+    schema: {
+      image: blockImageField(),
+      alt: altField(),
+      title: fields.text({ label: "Title", description: "Optional." }),
+      imagePosition: fields.select({
+        label: "Image position",
+        options: [
+          { label: "Left", value: "left" },
+          { label: "Right", value: "right" },
+        ],
+        defaultValue: "left",
+      }),
+    },
+  }),
+};
+
+/** The case text: formatted text with WebP images and blocks. */
 function caseContent() {
   const field = fields.markdoc({
     label: "Case text",
     description: "Context, process, solution and outcome. Images must be WebP files.",
     options: { image: { ...images, transformFilename: textImageName } },
+    components: caseBlocks,
   });
 
   return {

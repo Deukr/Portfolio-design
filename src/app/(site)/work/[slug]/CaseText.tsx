@@ -1,10 +1,47 @@
 import Markdoc, { type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import React, { type ReactNode } from "react";
+import { ImageGallery, type ImageGalleryProps } from "@/components/ImageGallery";
+import { ImageWithText, type ImageWithTextProps } from "@/components/ImageWithText";
 
 type Children = { children?: ReactNode };
 
+type GalleryBlock = Pick<ImageGalleryProps, "title" | "description" | "ratio" | "images"> & {
+  columns?: string;
+  galleryWidth?: ImageGalleryProps["width"];
+};
+
+type ImageWithTextBlock = Children & {
+  src?: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+  title?: string;
+  imagePosition?: ImageWithTextProps["imagePosition"];
+};
+
 const components = {
+  // Blocks of the admin. Unknown settings fall back to the defaults of the components.
+  ImageGallery: ({ title, description, columns, galleryWidth, ratio, images }: GalleryBlock) => (
+    <ImageGallery
+      title={title}
+      description={description}
+      columns={columns ? (Number(columns) as ImageGalleryProps["columns"]) : undefined}
+      width={galleryWidth}
+      ratio={ratio}
+      images={images}
+    />
+  ),
+  ImageWithText: ({ src, width, height, alt = "", title, imagePosition, children }: ImageWithTextBlock) => (
+    <ImageWithText
+      image={src && width && height ? { src, width, height } : undefined}
+      alt={alt}
+      title={title}
+      imagePosition={imagePosition}
+    >
+      {children}
+    </ImageWithText>
+  ),
   Body: ({ children }: Children) => <div className="flex flex-col gap-4 break-words">{children}</div>,
   // The page already has its h1, so a level 1 heading of the text becomes an h2.
   Heading: ({ level, children }: Children & { level: number }) =>
