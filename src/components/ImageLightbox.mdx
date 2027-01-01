@@ -5,7 +5,9 @@ import * as ImageLightboxStories from "./ImageLightbox.stories";
 
 # ImageLightbox
 
-The large view of a set of images. It is built on `Dialog` (`size="wide"`) and is used by `ImageGallery`.
+A full screen viewer of a set of images, used by `ImageGallery`. It covers the browser window without the system full screen mode.
+
+It has its own native modal `<dialog>` and does not use `Dialog`: that one has a fixed width, paddings and a text Close button, which take room from the image.
 
 <Canvas of={ImageLightboxStories.Playground} />
 
@@ -17,37 +19,46 @@ The component is controlled: the parent keeps `open` and `index`. `className` is
 
 ## View modes
 
-- **Fit to window** (default): the whole image fits in the image area.
-- **Actual size**: one pixel of the file is one CSS pixel; the area scrolls in both directions.
+The view that suits an image is chosen by the size of its file, so the CMS needs no new fields.
 
-Closing the view returns it to Fit to window.
+| Image | Opens as |
+|---|---|
+| Long desktop screenshot | **Fit to width**: the whole width of the site is in view; the page scrolls down. |
+| Long phone or tablet screenshot | **Device size**: the width of that screen, centered (a 750px file is a 375px phone at 2x). |
+| Anything else: photos, mockups, boards, illustrations | **Fit to window**: the whole image. |
 
-## Low landscape screens
+"Long" means a height of twice the width or more; from 1.5 times the width for a usual screen width.
 
-On a landscape screen up to 500px high (a phone turned sideways) the buttons, the counter and the caption move into a column on the left, and the image takes the full height beside them. The order of the keyboard focus is the same.
+The list in the panel offers **Fit to width**, **Fit to window** and **Actual size** (one pixel of the file is one CSS pixel). **Zoom in** and **Zoom out** step by a quarter, between the whole image and 100%: an image is never enlarged above its file. The image scrolls sideways only after a zoom or in Actual size. Opening the viewer or changing the image starts from the top with the suitable view.
+
+## Panel
+
+One row: the title of the gallery (or the alt text) and the caption, Previous, the counter, Next, Zoom out, the scale, Zoom in, the view mode, Close. On a narrow upright screen the tools take a second row. On a phone turned sideways the caption is hidden. With one image there are no Previous and Next buttons.
 
 ## Keyboard
 
 | Key | Action |
 |---|---|
-| Left and right arrows | Previous and next image, in a loop. On the focused image area that scrolls sideways they scroll it instead. |
-| Tab | Moves between Close, Previous, Next, the view mode and the image area. |
+| Left and right arrows | Previous and next image, in a loop. In the list of view modes, and on a focused image that scrolls sideways, they keep their usual action. |
+| Tab | Moves between the buttons, the view mode and the image area. |
 | Up and down arrows | Scroll the focused image area. |
 | Escape | Closes. |
 
 ## States
 
-Closed or open; Fit to window or Actual size. With one image there are no Previous and Next buttons. The buttons have the states of `Button`; there is no disabled state, as the images go in a loop. Nothing is animated.
+Closed or open. Buttons: default, hover, focus; Zoom in and Zoom out also disabled (`aria-disabled`) at the limits. Nothing is animated.
 
 ## Accessibility
 
-- Focus stays inside the dialog and returns to the preview that opened it.
+- The buttons with icons have names, and the icons are hidden from screen readers. They are the component's own `<button>`: `Button` has no icon variant.
+- Close has the focus on opening. Focus stays inside the viewer and returns to the preview that opened it.
+- The page behind does not scroll and keeps its position.
 - The counter is a live region: it reads the number and the alt text of the new image.
 
 ## Tokens used
 
-- Colors: `line`, `accent`, `accent-soft`, `muted`.
-- Text: `text-caption`.
+- Colors: `canvas`, `surface`, `line`, `accent`, `accent-soft`, `text`, `muted`.
+- Text: `text-card-title`, `text-caption`, `text-button`.
 - Radius: `rounded-control`.
-- Spacing: `gap-3`.
-- The height of the image area (60% of the screen, less on a low screen, so the buttons stay visible) and the width of the side column are component geometry in `ImageLightbox.module.css`.
+- Spacing: `gap-2`, `p-2`, `p-3`, `px-3`, `py-2`.
+- The size of the window and the rows of the panel are component geometry in `ImageLightbox.module.css`.

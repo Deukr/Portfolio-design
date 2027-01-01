@@ -100,7 +100,7 @@
 | `CategoryFolder` | панель категорій на `/work`: ряд `CategoryTab` і панель `accent-hover` з вмістом: `items`, `activeId`, `aria-label`, `children` | стани `CategoryTab` |
 | `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |
 | `ImageGallery` | сітка мініатюр на сторінці кейса, відкриває `ImageLightbox`: `images` (з `wholeImage` і `caption` у кожної), `title`, `description`, `columns` 2 / 3 / 4, `width` `full` / `medium` / `compact`, `ratio` `cover` / `portrait` / `illustration` | default, hover (іконка збільшення), focus (без disabled) |
-| `ImageLightbox` | перегляд зображень на `Dialog` `wide`: `open`, `title`, `images`, `index`, `onIndexChange`, `onClose`; Previous / Next, стрілки ← →, лічильник | відкритий / закритий, Fit to window / Actual size |
+| `ImageLightbox` | переглядач на все вікно (власний `<dialog>`, не `Dialog`): `open`, `title?`, `images`, `index`, `onIndexChange`, `onClose`; панель з іконками, стрілки ← →, лічильник, Zoom in / out до 100%, режими Fit to width / Fit to window / Actual size / Device size; початковий режим — за розмірами файла | відкритий / закритий, hover, focus, Zoom disabled на межах |
 | `ImageWithText` | зображення й форматований текст у дві колонки: `image`, `alt`, `title`, `imagePosition` `left` / `right` | неінтерактивний |
 | `Input` | однорядкове поле з міткою: `label`, `error` та атрибути `<input>` | default, hover, focus, disabled, error |
 | `Textarea` | багаторядкове поле з міткою: `label`, `hint`, `error` та атрибути `<textarea>`; `hint` ховається, коли є помилка | default, hover, focus, disabled, error |
@@ -112,13 +112,13 @@
 Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `SkillsToolkit` (`id="skills"`) — папка навичок і орбіта інструментів. `Contact` (`id="contact"`) — запрошення з ілюстрацією та `ContactForm`; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. `Footer` (`id="footer"`) — логотип, ті самі пункти, що в `Navigation` (`navigationItems`), `SocialLink` і копірайт. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
 
 - Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Єдиний виняток (на моє прохання): Back to projects
-  під вмістом кейса, з декоративною `←`. Круглі стрілки — `ArrowBadge`.
+  під вмістом кейса, з декоративною `←`; кнопки-іконки панелі `ImageLightbox` (Previous, Next, Zoom, Close). Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
 - Переходи між сторінками: там, де клієнтська навігація з `cacheComponents` спричиняє підтверджену проблему
   клавіатурного фокуса (наступний Tab після переходу потрапляє у футер), використовуй звичайне посилання з повним
   завантаженням: `<a href>` або `<Button href reloadDocument>`. Зараз це More about me, contact page і View all projects на головній,
   Let’s connect на `/about`, чотири папки Selected work, картки кейсів і Back to projects. Вкладки категорій на `/work` лишаються `Link`: сторінка та сама, фокус не губиться. Інші посилання без такої перевірки не переводь.
-- Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`, мініатюри `ImageGallery`); опиши це в `.mdx`.
+- Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`, мініатюри `ImageGallery`, кнопки-іконки `ImageLightbox`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
 - `WorkCard`: під заголовком `h2` (на `/work` він прихований), без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.
 - `ProjectFolder`: один раз на головній. Анімація одноразова, коротша за 5 с; повторювану без паузи не роби. Геометрія в `.module.css` — не токени.

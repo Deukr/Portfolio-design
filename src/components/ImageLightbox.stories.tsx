@@ -5,6 +5,18 @@ import website from "@/assets/selected-work/myturn-web.webp";
 import { Button } from "./Button";
 import { ImageLightbox, type ImageLightboxProps } from "./ImageLightbox";
 
+// A drawn page screenshot, 1440 × 4000: a long desktop page without a file in the project.
+const page = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="4000" font-family="Arial" font-size="64">' +
+    Array.from(
+      { length: 10 },
+      (_, row) =>
+        `<rect y="${row * 400}" width="1440" height="400" fill="${row % 2 ? "white" : "gainsboro"}"/>` +
+        `<text x="64" y="${row * 400 + 200}">Section ${row + 1}</text>`,
+    ).join("") +
+    "</svg>",
+)}`;
+
 const meta = {
   title: "Components/ImageLightbox",
   component: ImageLightbox,
@@ -21,6 +33,7 @@ const meta = {
     images: [
       { src: flyer.src, width: flyer.width, height: flyer.height, alt: "Multilingual flyer", caption: "Flyer" },
       { src: website.src, width: website.width, height: website.height, alt: "Website of the campaign" },
+      { src: page, width: 1440, height: 4000, alt: "Long desktop page" },
     ],
     open: false,
     index: 0,

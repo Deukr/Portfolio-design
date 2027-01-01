@@ -136,7 +136,7 @@ export function ImageGallery({
 
       <ImageLightbox
         open={open}
-        title={title || "Image gallery"}
+        title={title}
         images={images}
         index={index}
         onIndexChange={setIndex}

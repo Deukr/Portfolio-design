@@ -92,7 +92,7 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
   Текст із абзацами, списками й посиланнями пишеться всередині блока. Нижче `md` зображення над текстом.
 
 Картинки блоків лежать у `public/images/work/<slug>/` з унікальними іменами. Мініатюри галереї відкривають
-`ImageLightbox`: лічильник, Previous / Next, стрілки ← →, Escape, режими Fit to window та Actual size.
+`ImageLightbox`: перегляд на все вікно без системного повноекранного режиму. Довгий скриншот сайту відкривається по ширині, телефона й планшета — у розмірі пристрою, решта — цілком (визначається за розмірами файла, нових полів у CMS немає). Лічильник, Previous / Next, стрілки ← →, Escape, Zoom in / out, режими Fit to width, Fit to window, Actual size; масштаб не більший за 100%.
 
 ## SEO
 
