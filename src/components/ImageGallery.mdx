@@ -51,3 +51,8 @@ There is no disabled state: a gallery without images is not shown.
 - Radius: `rounded-control`; `rounded-full` for the zoom icon.
 - Aspect ratios: `aspect-cover`, `aspect-portrait`, `aspect-illustration`.
 - Spacing: `gap-2`, `gap-4`, `right-3`, `bottom-3`, `size-8`.
+
+## Preview mode
+
+Pictures served from `/preview/media/` (a case previewed before its deploy) are shown `unoptimized`:
+the `next/image` optimizer does not send the editor's sign-in.

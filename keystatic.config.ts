@@ -254,6 +254,8 @@ export default config({
       label: "Work",
       // The trailing slash gives each case its own folder: <slug>/index.mdoc.
       path: "src/content/work/*/",
+      // The "Preview" link of a saved case: src/app/(site)/preview/.
+      previewUrl: "/preview/start?slug={slug}",
       slugField: "slug",
       format: { contentField: "content" },
       entryLayout: "content",

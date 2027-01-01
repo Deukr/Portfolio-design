@@ -14,6 +14,7 @@ const pageItems: Record<string, NavigationItemId> = {
 export function SiteNavigation() {
   const pathname = usePathname();
   // A case page belongs to Projects.
-  const activeItem = pathname.startsWith("/work/") ? "projects" : pageItems[pathname];
+  const isCase = pathname.startsWith("/work/") || pathname.startsWith("/preview/work/");
+  const activeItem = isCase ? "projects" : pageItems[pathname];
   return <Navigation activeItem={activeItem} />;
 }

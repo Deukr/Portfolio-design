@@ -3,6 +3,7 @@ import Image from "next/image";
 import React, { type ReactNode } from "react";
 import { ImageGallery, type ImageGalleryProps } from "@/components/ImageGallery";
 import { ImageWithText, type ImageWithTextProps } from "@/components/ImageWithText";
+import { isPreviewImage } from "@/lib/preview-path";
 import { siteUrl } from "@/lib/seo";
 
 type Children = { children?: ReactNode };
@@ -110,6 +111,7 @@ const components = {
       width={width}
       height={height}
       sizes="(min-width: 1280px) 1168px, 100vw"
+      unoptimized={isPreviewImage(src)}
       className="block h-auto w-full rounded-control"
     />
   ),

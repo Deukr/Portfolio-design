@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
+import { isPreviewImage } from "@/lib/preview-path";
 import { ImageLightbox } from "./ImageLightbox";
 
 /** How an image opens in the large view. `auto` judges by the size of the file. */
@@ -137,6 +138,7 @@ export function ImageGallery({
                   src={image.src}
                   alt=""
                   fill
+                  unoptimized={isPreviewImage(image.src)}
                   sizes="(min-width: 1024px) 600px, (min-width: 640px) 50vw, 100vw"
                   className={image.wholeImage ? "object-contain" : "object-cover object-top"}
                 />

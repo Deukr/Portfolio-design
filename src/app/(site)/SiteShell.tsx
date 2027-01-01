@@ -1,5 +1,6 @@
 import { Footer } from "@/components/sections/Footer";
 import { inter, satoshiStylesheet } from "../fonts";
+import { PreviewBanner } from "./PreviewBanner";
 import { SiteNavigation } from "./SiteNavigation";
 import "../globals.css";
 import styles from "./layout.module.css";
@@ -19,6 +20,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         >
           Skip to content
         </a>
+        <PreviewBanner />
         <div className={`${styles.frame} ${styles.header} relative px-4 pt-4 md:px-8 md:pt-8`}>
           <div className="mx-auto max-w-page">
             <SiteNavigation />

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { isPreviewImage } from "@/lib/preview-path";
 import { previewButton, ZoomBadge, type ViewMode } from "./ImageGallery";
 import { ImageLightbox } from "./ImageLightbox";
 
@@ -53,6 +54,7 @@ export function ImageWithText({
               width={image.width}
               height={image.height}
               sizes="(min-width: 1280px) 588px, (min-width: 768px) 50vw, 100vw"
+              unoptimized={isPreviewImage(image.src)}
               className="h-auto w-full"
             />
             <ZoomBadge />

@@ -5,7 +5,10 @@ import type { Config } from "@keystatic/core";
 const useGitHub =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
+/** The GitHub repository of the site and its content. */
+export const repo = "Deukr/Portfolio-design";
+
 /** Where Keystatic keeps the content. Used by the admin config and by src/proxy.ts. */
 export const storage: Config["storage"] = useGitHub
-  ? { kind: "github", repo: "Deukr/Portfolio-design" }
+  ? { kind: "github", repo }
   : { kind: "local" };
