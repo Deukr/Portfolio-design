@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useId, useState } from "react";
 import { ImageLightbox } from "./ImageLightbox";
 
+/** How an image opens in the large view. `auto` judges by the size of the file. */
+export type ViewMode = "auto" | "window" | "width" | "device" | "actual";
+
 export interface GalleryImage {
   src: string;
   /** Size of the file in pixels. */
@@ -14,6 +17,10 @@ export interface GalleryImage {
   caption?: string;
   /** The preview shows the whole picture instead of filling the frame. */
   wholeImage?: boolean;
+  /** The first view in the large view. It does not change the preview. */
+  viewMode?: ViewMode;
+  /** Width of the design in CSS pixels, for the Device size view. */
+  designWidth?: number;
 }
 
 export interface ImageGalleryProps {
@@ -35,6 +42,28 @@ const ratios = {
   portrait: "aspect-portrait",
   illustration: "aspect-illustration",
 };
+
+/** The frame of a preview that opens the large view. Also used by `ImageWithText`. */
+export const previewButton =
+  "group relative block w-full cursor-zoom-in overflow-hidden rounded-control border border-line bg-accent-soft " +
+  "outline-offset-4 motion-safe:transition-colors hover:border-accent " +
+  "focus-visible:border-accent focus-visible:outline-3 focus-visible:outline-accent";
+
+/** The zoom mark in the corner of a preview, shown on hover and focus. */
+export function ZoomBadge() {
+  return (
+    <span
+      aria-hidden="true"
+      className={
+        "absolute right-3 bottom-3 flex size-8 items-center justify-center rounded-full " +
+        "border border-line bg-surface text-accent opacity-0 motion-safe:transition-opacity " +
+        "group-hover:opacity-100 group-focus-visible:opacity-100"
+      }
+    >
+      <ZoomIcon />
+    </span>
+  );
+}
 
 function ZoomIcon() {
   return (
@@ -102,11 +131,7 @@ export function ImageGallery({
                   setIndex(position);
                   setOpen(true);
                 }}
-                className={
-                  `group relative block w-full cursor-zoom-in overflow-hidden rounded-control border border-line bg-accent-soft ${ratios[ratio]} ` +
-                  "outline-offset-4 motion-safe:transition-colors hover:border-accent " +
-                  "focus-visible:border-accent focus-visible:outline-3 focus-visible:outline-accent"
-                }
+                className={`${previewButton} ${ratios[ratio]}`}
               >
                 <Image
                   src={image.src}
@@ -115,16 +140,7 @@ export function ImageGallery({
                   sizes="(min-width: 1024px) 600px, (min-width: 640px) 50vw, 100vw"
                   className={image.wholeImage ? "object-contain" : "object-cover object-top"}
                 />
-                <span
-                  aria-hidden="true"
-                  className={
-                    "absolute right-3 bottom-3 flex size-8 items-center justify-center rounded-full " +
-                    "border border-line bg-surface text-accent opacity-0 motion-safe:transition-opacity " +
-                    "group-hover:opacity-100 group-focus-visible:opacity-100"
-                  }
-                >
-                  <ZoomIcon />
-                </span>
+                <ZoomBadge />
               </button>
               {image.caption && (
                 <figcaption className="text-caption text-muted">{image.caption}</figcaption>

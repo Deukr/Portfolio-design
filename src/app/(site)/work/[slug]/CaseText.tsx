@@ -18,6 +18,8 @@ type ImageWithTextBlock = Children & {
   alt?: string;
   title?: string;
   imagePosition?: ImageWithTextProps["imagePosition"];
+  viewMode?: ImageWithTextProps["viewMode"];
+  designWidth?: number;
 };
 
 const components = {
@@ -32,12 +34,14 @@ const components = {
       images={images}
     />
   ),
-  ImageWithText: ({ src, width, height, alt = "", title, imagePosition, children }: ImageWithTextBlock) => (
+  ImageWithText: ({ src, width, height, alt = "", title, imagePosition, viewMode, designWidth, children }: ImageWithTextBlock) => (
     <ImageWithText
       image={src && width && height ? { src, width, height } : undefined}
       alt={alt}
       title={title}
       imagePosition={imagePosition}
+      viewMode={viewMode}
+      designWidth={designWidth}
     >
       {children}
     </ImageWithText>

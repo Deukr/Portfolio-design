@@ -5,7 +5,7 @@ import * as ImageLightboxStories from "./ImageLightbox.stories";
 
 # ImageLightbox
 
-A full screen viewer of a set of images, used by `ImageGallery`. It covers the browser window without the system full screen mode.
+A full screen viewer of a set of images, used by `ImageGallery` and `ImageWithText`. It covers the browser window without the system full screen mode.
 
 It has its own native modal `<dialog>` and does not use `Dialog`: that one has a fixed width, paddings and a text Close button, which take room from the image.
 
@@ -19,7 +19,11 @@ The component is controlled: the parent keeps `open` and `index`. `className` is
 
 ## View modes
 
-The view that suits an image is chosen by the size of its file, so the CMS needs no new fields.
+Each image can set `viewMode` (the **Initial viewing mode** field of the admin): `auto`, `window`, `width`, `device` or `actual`. It is used every time the image opens or is switched to; the visitor can change it in the panel.
+
+`designWidth` (**Design width (px)** in the admin) is the width of the design. **Device size** shows the image that wide, or as wide as the view if that is less, and never above the pixels of the file. With it a 2x export opens at the size of the design. Without it the width is guessed from usual screen widths, and failing that it is the width of the file.
+
+With `auto`, or no setting, the view is chosen by the size of the file. It is never Actual size:
 
 | Image | Opens as |
 |---|---|
@@ -29,7 +33,7 @@ The view that suits an image is chosen by the size of its file, so the CMS needs
 
 "Long" means a height of twice the width or more; from 1.5 times the width for a usual screen width.
 
-The list in the panel offers **Fit to width**, **Fit to window** and **Actual size** (one pixel of the file is one CSS pixel). **Zoom in** and **Zoom out** step by a quarter, between the whole image and 100%: an image is never enlarged above its file. The image scrolls sideways only after a zoom or in Actual size. Opening the viewer or changing the image starts from the top with the suitable view.
+The list in the panel offers **Device size** (when a design width is set or can be told), **Fit to width**, **Fit to window** and **Actual size** (one pixel of the file is one CSS pixel). **Zoom in** and **Zoom out** step by a quarter, between the whole image and 100%: an image is never enlarged above its file. The image scrolls sideways only after a zoom or in Actual size. Opening the viewer or changing the image starts from the top with the suitable view.
 
 ## Panel
 

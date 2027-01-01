@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import type { GalleryImage } from "./ImageGallery";
+import type { GalleryImage, ViewMode } from "./ImageGallery";
 import styles from "./ImageLightbox.module.css";
 
 export interface ImageLightboxProps {
@@ -16,7 +16,7 @@ export interface ImageLightboxProps {
   onClose: () => void;
 }
 
-type Mode = "width" | "window" | "actual" | "device";
+type Mode = Exclude<ViewMode, "auto">;
 
 // Widths of screens in CSS pixels. A screenshot is usually exported 1, 2 or 3 times larger.
 const phones = [320, 360, 375, 390, 393, 402, 412, 414, 428, 430, 440];
@@ -31,22 +31,34 @@ function screenWidth(width: number, screens: number[], densities: number[]) {
 }
 
 /**
- * How an image opens, judged by its size alone, so that the CMS needs no new fields.
- * A page screenshot is long; everything else is shown whole.
+ * The view that suits an image, judged by its size alone, so older cases need no settings.
+ * A page screenshot is long; everything else is shown whole. It is never Actual size.
  */
-function startView({ width, height }: GalleryImage): { mode: Mode; device?: number } {
+function autoMode({ width, height }: GalleryImage): Mode {
   const ratio = height / width;
   const phone = screenWidth(width, phones, [1, 2, 3]);
   const desktop = screenWidth(width, desktops, [1, 2]);
   const tablet = screenWidth(width, tablets, [1, 2]);
   const long = ratio >= 2 || (ratio >= 1.5 && Boolean(phone || desktop || tablet));
 
-  if (!long) return { mode: "window" };
-  if (phone) return { mode: "device", device: phone };
-  if (desktop) return { mode: "width" };
-  if (tablet) return { mode: "device", device: tablet };
-  // An unknown narrow screenshot is not stretched either.
-  return width < 1200 ? { mode: "device", device: width } : { mode: "width" };
+  if (!long) return "window";
+  if (phone) return "device";
+  if (desktop) return "width";
+  // A tablet, or an unknown narrow screenshot that is not stretched either.
+  return tablet || width < 1200 ? "device" : "width";
+}
+
+/** The first view of an image and the width of its design, if that is set or can be told. */
+function startView(image: GalleryImage): { mode: Mode; device?: number } {
+  const guess =
+    screenWidth(image.width, phones, [1, 2, 3]) ??
+    screenWidth(image.width, desktops, [1, 2]) ??
+    screenWidth(image.width, tablets, [1, 2]);
+  const chosen = image.viewMode && image.viewMode !== "auto" ? image.viewMode : undefined;
+  const mode = chosen ?? autoMode(image);
+  // Device size without a width to go by shows the file at its own width.
+  const device = image.designWidth || guess || (mode === "device" ? image.width : undefined);
+  return { mode, device };
 }
 
 const iconButton =
@@ -271,7 +283,7 @@ export function ImageLightbox({ open, title, images, index, onIndexChange, onClo
                     Custom zoom
                   </option>
                 )}
-                {start?.mode === "device" && <option value="device">Device size</option>}
+                {start?.device && <option value="device">Device size</option>}
                 <option value="width">Fit to width</option>
                 <option value="window">Fit to window</option>
                 <option value="actual">Actual size</option>

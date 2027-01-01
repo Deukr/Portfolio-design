@@ -9,6 +9,8 @@ const meta = {
     title: { control: "text" },
     alt: { control: "text" },
     imagePosition: { control: "inline-radio", options: ["left", "right"] },
+    viewMode: { control: "select", options: ["auto", "window", "width", "device", "actual"] },
+    designWidth: { control: "number" },
     // An imported image and formatted text cannot be edited in Controls.
     image: { control: false },
     children: { control: false },
@@ -18,6 +20,7 @@ const meta = {
     alt: "Multilingual flyer",
     title: "Design approach",
     imagePosition: "left",
+    viewMode: "auto",
     children: (
       <>
         <p>A clear hierarchy helps readers find the dates and the address first.</p>

@@ -100,8 +100,8 @@
 | `CategoryFolder` | панель категорій на `/work`: ряд `CategoryTab` і панель `accent-hover` з вмістом: `items`, `activeId`, `aria-label`, `children` | стани `CategoryTab` |
 | `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |
 | `ImageGallery` | сітка мініатюр на сторінці кейса, відкриває `ImageLightbox`: `images` (з `wholeImage` і `caption` у кожної), `title`, `description`, `columns` 2 / 3 / 4, `width` `full` / `medium` / `compact`, `ratio` `cover` / `portrait` / `illustration` | default, hover (іконка збільшення), focus (без disabled) |
-| `ImageLightbox` | переглядач на все вікно (власний `<dialog>`, не `Dialog`): `open`, `title?`, `images`, `index`, `onIndexChange`, `onClose`; панель з іконками, стрілки ← →, лічильник, Zoom in / out до 100%, режими Fit to width / Fit to window / Actual size / Device size; початковий режим — за розмірами файла | відкритий / закритий, hover, focus, Zoom disabled на межах |
-| `ImageWithText` | зображення й форматований текст у дві колонки: `image`, `alt`, `title`, `imagePosition` `left` / `right` | неінтерактивний |
+| `ImageLightbox` | переглядач на все вікно (власний `<dialog>`, не `Dialog`): `open`, `title?`, `images`, `index`, `onIndexChange`, `onClose`; панель з іконками, стрілки ← →, лічильник, Zoom in / out до 100%, режими Fit to width / Fit to window / Actual size / Device size; початковий режим — `viewMode` і `designWidth` зображення (поля Initial viewing mode і Design width в адмінці), а без них (Auto) за розмірами файла | відкритий / закритий, hover, focus, Zoom disabled на межах |
+| `ImageWithText` | зображення (відкриває `ImageLightbox`) й форматований текст у дві колонки: `image`, `alt`, `title`, `imagePosition` `left` / `right`, `viewMode`, `designWidth` | default, hover (іконка збільшення), focus (без disabled) |
 | `Input` | однорядкове поле з міткою: `label`, `error` та атрибути `<input>` | default, hover, focus, disabled, error |
 | `Textarea` | багаторядкове поле з міткою: `label`, `hint`, `error` та атрибути `<textarea>`; `hint` ховається, коли є помилка | default, hover, focus, disabled, error |
 | `FormAlert` | повідомлення форми: `tone` `error` / `success`, `title`, `children` | error, success |
@@ -118,7 +118,7 @@
   клавіатурного фокуса (наступний Tab після переходу потрапляє у футер), використовуй звичайне посилання з повним
   завантаженням: `<a href>` або `<Button href reloadDocument>`. Зараз це More about me, contact page і View all projects на головній,
   Let’s connect на `/about`, чотири папки Selected work, картки кейсів і Back to projects. Вкладки категорій на `/work` лишаються `Link`: сторінка та сама, фокус не губиться. Інші посилання без такої перевірки не переводь.
-- Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`, мініатюри `ImageGallery`, кнопки-іконки `ImageLightbox`); опиши це в `.mdx`.
+- Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`, мініатюри `ImageGallery`, зображення `ImageWithText`, кнопки-іконки `ImageLightbox`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
 - `WorkCard`: під заголовком `h2` (на `/work` він прихований), без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.
 - `ProjectFolder`: один раз на головній. Анімація одноразова, коротша за 5 с; повторювану без паузи не роби. Геометрія в `.module.css` — не токени.
@@ -140,7 +140,7 @@
 - Нових кольорів не додавай. Відтінки для ілюстрації — `color-mix()` з токенів. `danger` — тільки для помилок.
 - Значення з макета, що трапляється раз, зводь до найближчого токена; новий токен — лише для повторюваної ролі й після погодження.
 - Готові компоненти використовуй замість нових.
-- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `CategoryTab`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, `ImageGallery`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
+- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `CategoryTab`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, `ImageGallery`, `ImageWithText`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
 - Відключена кнопка — через `aria-disabled` (не `disabled`) з поясненням: `<Button disabled disabledReason="…">`.
 - Картинки кейсів із Keystatic лежать у `public/images/work/`. Решта картинок — у `src/assets/` та імпортуються в код (не з `public/`). Формат відповідає розширенню.
 - Після зміни компонента онови його `.stories.tsx` (Controls) і `.mdx`; після зміни токенів — `src/foundations/Tokens.mdx` і цей файл.

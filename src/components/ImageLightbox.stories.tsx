@@ -33,7 +33,7 @@ const meta = {
     images: [
       { src: flyer.src, width: flyer.width, height: flyer.height, alt: "Multilingual flyer", caption: "Flyer" },
       { src: website.src, width: website.width, height: website.height, alt: "Website of the campaign" },
-      { src: page, width: 1440, height: 4000, alt: "Long desktop page" },
+      { src: page, width: 1440, height: 4000, alt: "Long desktop page", viewMode: "device", designWidth: 720 },
     ],
     open: false,
     index: 0,

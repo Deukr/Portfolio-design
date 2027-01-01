@@ -150,6 +150,8 @@ const markdocConfig: Config = {
         alt: { type: String },
         title: { type: String },
         imagePosition: { type: String },
+        viewMode: { type: String },
+        designWidth: { type: Number },
         src: { type: String },
         width: { type: Number },
         height: { type: Number },
@@ -164,6 +166,8 @@ interface StoredGalleryImage {
   alt?: string;
   caption?: string;
   wholeImage?: boolean;
+  viewMode?: string;
+  designWidth?: number;
 }
 
 /** Adds the file sizes to every picture of the text. */

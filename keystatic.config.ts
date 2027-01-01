@@ -109,6 +109,31 @@ function altField() {
   });
 }
 
+/** How a picture of a block opens in the large view. Both are optional: older cases have neither. */
+function viewFields() {
+  return {
+    viewMode: fields.select({
+      label: "Initial viewing mode",
+      description:
+        "The scale of the image when it opens in the large view. It does not change the preview.",
+      options: [
+        { label: "Auto — automatic scaling", value: "auto" },
+        { label: "Fit to window — show entire image", value: "window" },
+        { label: "Fit to width — show full image width", value: "width" },
+        { label: "Device size — original design width", value: "device" },
+        { label: "Actual size — original file pixels", value: "actual" },
+      ],
+      defaultValue: "auto",
+    }),
+    designWidth: fields.integer({
+      label: "Design width (px)",
+      description:
+        "For Device size: the width of the design in Figma, for example 375, 834 or 1440. Left empty, it is guessed from the file.",
+      validation: { min: 1 },
+    }),
+  };
+}
+
 /** The blocks that can be inserted into the case text. Their look: CaseText.tsx. */
 const caseBlocks = {
   "image-gallery": block({
@@ -156,6 +181,7 @@ const caseBlocks = {
             description: "The preview is not cropped.",
             defaultValue: false,
           }),
+          ...viewFields(),
         }),
         {
           label: "Images",
@@ -172,6 +198,7 @@ const caseBlocks = {
     schema: {
       image: blockImageField(),
       alt: altField(),
+      ...viewFields(),
       title: fields.text({ label: "Title", description: "Optional." }),
       imagePosition: fields.select({
         label: "Image position",
