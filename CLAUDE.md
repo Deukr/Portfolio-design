@@ -15,9 +15,10 @@
 
 ## CMS (Keystatic)
 
-- Локальний режим (GitHub ще не підключено). Адмінка англійською: http://127.0.0.1:3000/keystatic після `npm run dev`.
+- На сайті (production) — GitHub-режим: репозиторій `Deukr/Portfolio-design`, збереження йде одразу в `main` і публікує сайт. `npm run dev` — локальний режим; GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1`. Адмінка англійською: http://127.0.0.1:3000/keystatic.
+- Змінні для GitHub-режиму (локально в `.env`, для сайту — у Vercel): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Без перших трьох збірка проходить, а `/api/keystatic` відповідає 503.
 - Конфіг: `keystatic.config.ts` (колекція `work`), режим зберігання — `keystatic.storage.ts`.
-- У production в локальному режимі `/keystatic` і `/api/keystatic` віддають 404 (`src/proxy.ts`): авторизації в ньому немає. Локально адмінка працює через `npm run dev` (не `npm start`). З іншим режимом зберігання блокування вимикається саме.
+- Локальний режим адмінки працює тільки через `npm run dev`. `src/proxy.ts` віддає 404 на `/keystatic` у production лише в локальному режимі, тобто зараз не блокує.
 - Кейси: `src/content/work/<slug>/index.mdoc` (поля у frontmatter, текст кейсу — Markdoc).
 - Картинки кейсів: `public/images/work/<slug>/`: `cover.webp`, `ogImage.jpg` (або `.png`) і картинки з тексту. Теку з slug Keystatic додає сам, тож `{slug}` у шляху не пиши. Картинки з тексту отримують унікальні імена, щоб не затерти одна одну й обкладинку.
 - Обкладинка й картинки в тексті — WebP, картинка для шерингу — JPG або PNG.

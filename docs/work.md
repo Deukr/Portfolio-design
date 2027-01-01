@@ -92,6 +92,7 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
 Сторінка кейса має `export const instant = false`: вона чекає `params`, і перевірка миттєвої навігації
 в dev інакше показує Insight, а для чернетки — Issue.
 
-## Не зроблено
+## Редагування на сайті
 
-GitHub-режим Keystatic.
+На опублікованому сайті Keystatic працює в GitHub-режимі (`keystatic.storage.ts`): збереження — це коміт у `main`,
+зміна з’являється на сайті після нової збірки. Потрібні GitHub App і його змінні у Vercel (список — у `CLAUDE.md`).
