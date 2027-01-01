@@ -50,8 +50,7 @@ Print Design, UI/UX & Web Design, Social Media Design, AI & Content Creation.
   No published projects in this category yet.
 - Параметр читається під час запиту, тому вміст сторінки лежить у `<Suspense>`.
 - Під папкою, перед футером, — `CtaSection` (`work-cta`, відступ зверху `pt-section`: 128px, нижче `md` 48px), однакова для всіх напрямів:
-  `h2` Let’s create something together (акцентом — something together), абзац Have a project in mind or looking
-  for a creative digital specialist? I’d love to hear from you and explore how we can work together., кнопка
+  `h2` Let’s work together (акцентом — together), абзац Interested in my approach to design? I’d love to discuss your next project or opportunity., кнопка
   Get in touch → `/contact`. Вигляд — як у CTA на `/about`.
 - Вкладки — клієнтські `Link`: фокус лишається на вибраній вкладці.
 - Вигляд повторює `FolderTabs` на `/about` (форма, скруглення, кольори, типографіка, відступи). Сам `FolderTabs`

@@ -67,9 +67,9 @@ async function Projects({ searchParams }: Pick<PageProps<"/work">, "searchParams
       <div className="pt-section">
         <CtaSection
           id="work-cta"
-          title="Let’s create"
-          titleAccent="something together"
-          description="Have a project in mind or looking for a creative digital specialist? I’d love to hear from you and explore how we can work together."
+          title="Let’s work"
+          titleAccent="together"
+          description="Interested in my approach to design? I’d love to discuss your next project or opportunity."
           buttonLabel="Get in touch"
           href="/contact"
         />
