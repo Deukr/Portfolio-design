@@ -7,7 +7,7 @@ import * as NavigationStories from "./Navigation.stories";
 
 The site header: the logo "PORTFOLIO" and the main links Home, About, Projects, Skills and Contact. On a wide screen the links sit in a row. On a narrow screen they collapse into a menu opened by a Menu button.
 
-Items are real links, so they work from any page: Home (`/`), About (`/about`) and Contact (`/contact`) open pages; Projects and Skills scroll to sections of the home page (`/#projects`, `/#skills`). They load the page in full,, so the navigation works without JavaScript, like in the original mockup. Opening a dialog or the interactive folder is connected later through `onItemSelect`.
+Items are real links, so they work from any page: Home (`/`), About (`/about`), Projects (`/work`) and Contact (`/contact`) open pages; Skills scrolls to a section of the home page (`/#skills`). They load the page in full,, so the navigation works without JavaScript, like in the original mockup. Opening a dialog or the interactive folder is connected later through `onItemSelect`.
 
 <Canvas of={NavigationStories.Playground} />
 
@@ -81,7 +81,7 @@ In the story above the links are handled with `event.preventDefault()`, so the p
 ## When to use
 
 - Use it once per page, as the main navigation in the header. The site renders it in `src/app/(site)/SiteShell.tsx`; pages do not add it.
-- Set `activeItem` to the page that is currently shown. On the site `src/app/(site)/SiteNavigation.tsx` does this from the address: `/` is Home, `/about` is About, `/contact` is Contact.
+- Set `activeItem` to the page that is currently shown. On the site `src/app/(site)/SiteNavigation.tsx` does this from the address: `/` is Home, `/about` is About, `/work` and the case pages are Projects, `/contact` is Contact.
 - Do not use it for actions such as "Contact me": use `Button`.
 - Do not add or rename items in the page code. Changes to the item list are made in the component.
 

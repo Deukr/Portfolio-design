@@ -16,39 +16,9 @@ import peaceBack from "@/assets/selected-work/peace-ambassadors-back.jpg";
 import peaceFront from "@/assets/selected-work/peace-ambassadors-front.jpg";
 import planCook from "@/assets/selected-work/plan-and-cook.png";
 import type { ProjectCategoryId } from "@/components/ProjectFolder";
-import type { FolderCardTone } from "@/components/FolderCard";
+import { categories } from "@/lib/categories";
 
-export const categories: {
-  id: ProjectCategoryId;
-  title: string;
-  description: string;
-  tone: FolderCardTone;
-}[] = [
-  {
-    id: "print",
-    title: "Print Design",
-    description: "Flyers, editorial layouts and multilingual visual materials.",
-    tone: "accent",
-  },
-  {
-    id: "ui-ux",
-    title: "UI/UX & Web Design",
-    description: "Website design, mobile interfaces and digital experiences.",
-    tone: "tint",
-  },
-  {
-    id: "social-media",
-    title: "Social Media Design",
-    description: "Visual storytelling and social content.",
-    tone: "deep",
-  },
-  {
-    id: "ai-content",
-    title: "AI & Content Creation",
-    description: "AI visuals, music and educational content.",
-    tone: "soft",
-  },
-];
+export { categories };
 
 export type ProjectImage = { src: StaticImageData; alt: string };
 

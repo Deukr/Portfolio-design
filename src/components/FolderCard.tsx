@@ -12,6 +12,11 @@ export interface FolderCardProps
   description: string;
   /** Fill of the folder. All folders have the same size and shape. */
   tone?: FolderCardTone;
+  /**
+   * Makes the folder a link to another page, loaded as a new document so keyboard focus
+   * starts from the top. `onClick` and `aria-controls` are for the button only.
+   */
+  href?: string;
 }
 
 const tones: Record<FolderCardTone, string> = {
@@ -22,20 +27,16 @@ const tones: Record<FolderCardTone, string> = {
 };
 
 /**
- * A large folder that opens one project category.
+ * A large folder that opens one project category: a button, or a link with `href`.
  * See the Docs page for tones, states and accessibility.
  */
-export function FolderCard({ title, description, tone = "soft", ...rest }: FolderCardProps) {
-  return (
-    <button
-      {...rest}
-      type="button"
-      className={
-        "group relative flex h-full min-h-48 w-full cursor-pointer rounded-card text-left " +
-        "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent " +
-        "motion-safe:transition-transform motion-safe:hover:-translate-y-1 lg:min-h-64"
-      }
-    >
+export function FolderCard({ title, description, tone = "soft", href, ...rest }: FolderCardProps) {
+  const className =
+    "group relative flex h-full min-h-48 w-full cursor-pointer rounded-card text-left " +
+    "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent " +
+    "motion-safe:transition-transform motion-safe:hover:-translate-y-1 lg:min-h-64";
+  const content = (
+    <>
       <span
         className={`flex w-full flex-col justify-between gap-6 overflow-hidden rounded-card px-3 pt-8 pb-4 md:p-6 md:pt-8 ${tones[tone]}`}
       >
@@ -47,6 +48,19 @@ export function FolderCard({ title, description, tone = "soft", ...rest }: Folde
       <span className="absolute top-0 right-0">
         <ArrowBadge size="lg" tone="accent-hover" />
       </span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <a id={rest.id} href={href} className={className}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <button {...rest} type="button" className={className}>
+      {content}
     </button>
   );
 }

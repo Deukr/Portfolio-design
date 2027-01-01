@@ -12,16 +12,16 @@
 
 - `SiteShell.tsx`: посилання Skip to content (видиме з клавіатури), шапка, вміст сторінки, футер.
 - Ширину (97%) і прозорі бічні межі задає клас `frame` з `src/app/(site)/layout.module.css`; бічні поля — класи `px-4 md:px-8` (16px, від `md` 32px) у `SiteShell.tsx`; всередині `max-w-page`. Фон `canvas` — на `body`.
-- Skip to content веде на `#content`. Його мають головна (секція Hero), `/about` і `/contact` (`main`). Кожна нова сторінка позначає ним свій основний вміст (один на сторінку, з `tabIndex={-1}`).
-- Сторінка 404 (`src/app/global-not-found.tsx`) теж має `main` з `#content`.
+- Skip to content веде на `#content`. Його мають головна (секція Hero), `/about`, `/contact`, `/work` і сторінки кейсів (`main`). Кожна нова сторінка позначає ним свій основний вміст (один на сторінку, з `tabIndex={-1}`).
+- Сторінка 404 (`src/app/global-not-found.tsx`) теж має `main` з `#content`. Чернетка кейса показує те саме через `src/app/(site)/not-found.tsx`.
 - На головній панель першого екрана заходить під шапку (клас `underHeader` у `page.module.css`), тому її градієнт видно й за шапкою. Інші сторінки цього не роблять.
 
 ## Navigation
 
 **Зміст:** логотип PORTFOLIO (у шапці це текст, не посилання) і пункти Home, About, Projects, Skills, Contact
-з адресами `/`, `/about`, `/#projects`, `/#skills`, `/contact`.
+з адресами `/`, `/about`, `/work`, `/#skills`, `/contact`.
 
-**Поведінка:** пункти мають стани default, hover, focus. Пункт поточної сторінки підсвічений (`accent-hover`, підкреслення, `aria-current="page"`): `/` — Home, `/about` — About, `/contact` — Contact. Його визначає `src/app/(site)/SiteNavigation.tsx` за адресою. Прокрутка до секцій головної підсвітку не змінює. Один компонент на сторінку.
+**Поведінка:** пункти мають стани default, hover, focus. Пункт поточної сторінки підсвічений (`accent-hover`, підкреслення, `aria-current="page"`): `/` — Home, `/about` — About, `/work` і `/work/<slug>` — Projects, `/contact` — Contact. Його визначає `src/app/(site)/SiteNavigation.tsx` за адресою. Прокрутка до секцій головної підсвітку не змінює. Один компонент на сторінку.
 
 **Меню (нижче `lg`, тобто до 1023 px)** відкривається й закривається кнопкою Menu / Close. Також закривається:
 

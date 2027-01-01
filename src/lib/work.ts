@@ -1,0 +1,159 @@
+// Reads the Work cases from Keystatic. Server only. Drafts never leave this file.
+import path from "node:path";
+import { createReader } from "@keystatic/core/reader";
+import Markdoc, { type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
+import { cacheLife } from "next/cache";
+import sharp from "sharp";
+import config from "../../keystatic.config";
+import type { ProjectCategoryId } from "@/components/ProjectFolder";
+import { categories } from "./categories";
+
+export interface CaseImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export interface WorkSummary {
+  slug: string;
+  title: string;
+  category: ProjectCategoryId;
+  role: string;
+  year: number;
+  tags: string[];
+  summary: string;
+  cover: CaseImage;
+}
+
+export interface WorkCase extends WorkSummary {
+  coverAlt: string;
+  /** The case text, ready for `Markdoc.renderers.react`. */
+  content: RenderableTreeNode;
+}
+
+const reader = createReader(process.cwd(), config);
+
+// In `npm run dev` an edit saved in the admin appears after a reload or two.
+function cacheContent() {
+  if (process.env.NODE_ENV === "development") cacheLife({ revalidate: 1 });
+  else cacheLife("max");
+}
+
+/** The real size of an image file in `public/`, so `next/image` keeps its proportions. */
+async function readImage(src: string): Promise<CaseImage> {
+  const file = path.join(process.cwd(), "public", decodeURI(src));
+  // `autoOrient` is the size after the rotation stored in the file is applied.
+  const { autoOrient } = await sharp(file).metadata();
+  return { src, width: autoOrient.width, height: autoOrient.height };
+}
+
+async function toSummary(
+  slug: string,
+  entry: {
+    title: string;
+    category: string;
+    role: string;
+    year: number | null;
+    tags: readonly string[];
+    summary: string;
+    cover: string | null;
+  },
+): Promise<WorkSummary> {
+  // The admin requires both, so a missing one is a broken file: stop the build with its name.
+  if (!entry.cover || entry.year === null) {
+    throw new Error(`Work case "${slug}" has no cover or year.`);
+  }
+  const category = categories.find(({ id }) => id === entry.category);
+  if (!category) throw new Error(`Work case "${slug}" has no design category.`);
+  return {
+    slug,
+    title: entry.title,
+    category: category.id,
+    role: entry.role,
+    year: entry.year,
+    tags: entry.tags.filter(Boolean),
+    summary: entry.summary,
+    cover: await readImage(entry.cover),
+  };
+}
+
+/** All published cases, sorted by `order`. */
+export async function getPublishedWork(): Promise<WorkSummary[]> {
+  "use cache";
+  cacheContent();
+
+  const entries = await reader.collections.work.all();
+  const published = entries
+    .filter(({ entry }) => !entry.draft)
+    .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0));
+  return Promise.all(published.map(({ slug, entry }) => toSummary(slug, entry)));
+}
+
+// Markdoc calls a component only when its name starts with a capital letter (see CaseText).
+const markdocConfig: Config = {
+  nodes: {
+    document: { render: "Body" },
+    heading: {
+      attributes: { level: { type: Number, required: true } },
+      transform(node, options) {
+        return new Markdoc.Tag("Heading", node.attributes, node.transformChildren(options));
+      },
+    },
+    paragraph: { render: "Paragraph" },
+    list: {
+      attributes: { ordered: { type: Boolean } },
+      transform(node, options) {
+        return new Markdoc.Tag("List", node.attributes, node.transformChildren(options));
+      },
+    },
+    link: { render: "TextLink", attributes: { href: { type: String }, title: { type: String } } },
+    blockquote: { render: "Quote" },
+    hr: { render: "Divider" },
+    fence: {
+      attributes: { content: { type: String } },
+      transform(node) {
+        return new Markdoc.Tag("CodeBlock", {}, [node.attributes.content]);
+      },
+    },
+    table: { render: "Table" },
+    image: {
+      render: "CaseImage",
+      attributes: {
+        src: { type: String, required: true },
+        alt: { type: String },
+        title: { type: String },
+        width: { type: Number },
+        height: { type: Number },
+      },
+    },
+  },
+};
+
+async function renderContent(node: Node): Promise<RenderableTreeNode> {
+  const images = [...node.walk()].filter((child) => child.type === "image");
+  await Promise.all(
+    images.map(async (image) => {
+      Object.assign(image.attributes, await readImage(image.attributes.src));
+    }),
+  );
+  // Plain objects, so the result of the cached function can be stored.
+  return JSON.parse(JSON.stringify(Markdoc.transform(node, markdocConfig)));
+}
+
+/** One published case with its text, or `null` for a draft or an unknown address. */
+export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
+  "use cache";
+  cacheContent();
+
+  // Only an address the admin can create is looked up on disk.
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
+  const entry = await reader.collections.work.read(slug);
+  if (!entry || entry.draft) return null;
+
+  const { node } = await entry.content();
+  return {
+    ...(await toSummary(slug, entry)),
+    coverAlt: entry.coverAlt,
+    content: await renderContent(node),
+  };
+}

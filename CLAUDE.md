@@ -7,7 +7,7 @@
 - Сайт-портфоліо «Digital Specialist».
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
-- Сайт: `src/app/(site)/` (`layout.tsx` і `SiteShell.tsx`: кореневий layout сайту, шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`; сторінка `/contact`: `contact/page.tsx`); 404: `src/app/global-not-found.tsx`; шрифти й токени: `src/app/fonts.ts`, `src/app/globals.css`; компоненти: `src/components/`; картинки: `src/assets/` (картинки кейсів — виняток, див. CMS).
+- Сайт: `src/app/(site)/` (`layout.tsx` і `SiteShell.tsx`: кореневий layout сайту, шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`; сторінка `/contact`: `contact/page.tsx`; сторінки `/work` і `/work/[slug]`: `work/`); дані кейсів: `src/lib/work.ts`; 404: `src/app/global-not-found.tsx` і `(site)/not-found.tsx` (спільний вміст — `NotFoundContent.tsx`); шрифти й токени: `src/app/fonts.ts`, `src/app/globals.css`; компоненти: `src/components/`; картинки: `src/assets/` (картинки кейсів — виняток, див. CMS).
 - Адмінка: `src/app/(admin)/` (окремий кореневий layout без стилів сайту), API — `src/app/api/keystatic/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
 - Мова інтерфейсу, Storybook (зокрема `title`) і коментарів у коді — тільки англійська. Цей файл і спілкування зі мною — українською або російською.
@@ -21,9 +21,10 @@
 - Кейси: `src/content/work/<slug>/index.mdoc` (поля у frontmatter, текст кейсу — Markdoc).
 - Картинки кейсів: `public/images/work/<slug>/`: `cover.webp`, `ogImage.jpg` (або `.png`) і картинки з тексту. Теку з slug Keystatic додає сам, тож `{slug}` у шляху не пиши. Картинки з тексту отримують унікальні імена, щоб не затерти одна одну й обкладинку.
 - Обкладинка й картинки в тексті — WebP, картинка для шерингу — JPG або PNG.
-- Обов’язкові поля: назва, slug, роль, рік, порядок, короткий опис, обкладинка, її alt, картинка для шерингу. Теги, текст кейсу й чернетка — ні.
+- Обов’язкові поля: назва, slug, категорія (Design category), роль, рік, порядок, короткий опис, обкладинка, її alt, картинка для шерингу. Теги, текст кейсу й чернетка — ні.
 - `order` не повторюється: адмінка цього не перевіряє, тому `npm run build` зупиняється на повторах (`scripts/check-work-order.mjs`).
-- Сторінки `/work` і сторінок кейсів ще немає.
+- Сайт показує кейси на `/work` і `/work/<slug>` ([docs/work.md](docs/work.md)); чернетки не показує. Пункт меню називається Projects.
+- HTTP 404 для чернеток і невідомих `/work/<slug>` віддає `src/proxy.ts` за списком із `published-work.ts` (збирається під час збірки).
 
 ## Робота з Git
 
@@ -85,15 +86,17 @@
 |---|---|---|
 | `Button` | дія або (з `href`) посилання у вигляді кнопки: `variant` `primary` / `secondary`, `size` `md` / `lg`, `compactOnMobile` (менша нижче `md`), `reloadDocument` (посилання з повним завантаженням сторінки) | default, hover, focus, disabled з `disabledReason` (посилання — без disabled) |
 | `Navigation` | шапка: PORTFOLIO, Home, About, Projects, Skills, Contact; `activeItem`, `onItemSelect`, `logoHref`, `aria-label`; нижче `lg` (1024px) — меню | default, hover, focus, active; меню відкрите / закрите |
-| `WorkCard` | картка-посилання: `cover`, `title`, `description`, `href` (усі обов'язкові); один варіант | default, hover, focus |
+| `WorkCard` | картка-посилання у вигляді вікна браузера: `cover`, `title`, `description`, `href` (обов'язкові), `role`, `year`, `tags`, `reloadDocument`, `onAccent` (на фоні `accent`: контур фокуса `surface`), `compact` (нижча картка на `/work`: від `md` обкладинка 16:9 без обрізання) | default, hover, focus |
 | `ProjectFolder` | папка з чотирма категоріями: `open`, `onOpenChange`, `onCategorySelect` | відкрита / закрита, hover, focus, reduced motion |
 | `SkillsFolder` | скляна папка з капсулами навичок, які можна перетягувати (matter-js): `open`, `onOpenChange`, `onDraggingChange`, `reducedMotion`; заповнює висоту батька | відкрита / закрита, focus, перетягування, reduced motion (hover на папці — лише курсор) |
 | `ToolOrbit` | логотипи інструментів рухаються по скругленому прямокутнику навколо `children`: `paused`, `reducedMotion`; логотипи — `src/assets/tools/` | рух / пауза, hover, focus, reduced motion |
 | `SocialLink` | кругле посилання-іконка: `network` `tiktok` / `instagram` / `email` / `linkedin` / `behance`, `href`, `showLabel` (підпис під колом) | default, hover, focus (без disabled) |
 | `AnimatedCounter` | число, що один раз рахується від 0, коли з’являється на екрані: `value`, `suffix` | лічить / кінцеве значення, reduced motion (неінтерактивний) |
 | `ArrowBadge` | декоративна кругла стрілка: `size` `sm` / `lg`, `tone` `accent` / `accent-hover`, `active` | default, filled (hover / focus батька або `active`) |
-| `FolderCard` | папка категорії в Selected work: `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
+| `FolderCard` | папка категорії в Selected work (з `href` — посилання): `title`, `description`, `tone` `accent` / `tint` / `deep` / `soft` | default, hover, focus |
 | `FolderTabs` | папка з нумерованими вкладками (tabs): `items` (`label`, `title`, `text`, `image?`), `aria-label`; у кожній вкладці рамка 16:9 під декоративну картинку; від `md` на вкладках лише назви, нижче `md` — лише номери | default, hover, focus, відкрита вкладка (без disabled) |
+| `CategoryTab` | вкладка-папка, посилання на категорію, вигляд як у `FolderTabs`: `label`, `shortLabel` (нижче `md`), `href`, `active` | default, hover, focus, active (без disabled) |
+| `CategoryFolder` | панель категорій на `/work`: ряд `CategoryTab` і панель `accent-hover` з вмістом: `items`, `activeId`, `aria-label`, `children` | стани `CategoryTab` |
 | `GalleryCard` | картка роботи в галереї (кнопка): `cover`, `category`, `description`, `label` | default, hover, focus |
 | `Input` | однорядкове поле з міткою: `label`, `error` та атрибути `<input>` | default, hover, focus, disabled, error |
 | `Textarea` | багаторядкове поле з міткою: `label`, `hint`, `error` та атрибути `<textarea>`; `hint` ховається, коли є помилка | default, hover, focus, disabled, error |
@@ -104,15 +107,16 @@
 
 Секції сторінки лежать у `src/components/sections/`. `SelectedWork` (`id="projects"`) відкриває галерею за хешем `#print`, `#ui-ux`, `#social-media`, `#ai-content`. `SkillsToolkit` (`id="skills"`) — папка навичок і орбіта інструментів. `Contact` (`id="contact"`) — запрошення з ілюстрацією та `ContactForm`; поля перевіряються на сервері (`contact.validation.ts`), лист надсилає Server Action (`contact.actions.ts`) через Resend. `Footer` (`id="footer"`) — логотип, ті самі пункти, що в `Navigation` (`navigationItems`), `SocialLink` і копірайт. Змінні середовища: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (одержувач), необов’язково `CONTACT_FROM_EMAIL` (відправник); локально в `.env.local`, для сайту — у Vercel.
 
-- Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Круглі стрілки — `ArrowBadge`.
+- Прямокутні кнопки — без стрілок (`↗`, `←`, `→`), тільки текст. Єдиний виняток (на моє прохання): Back to projects
+  під вмістом кейса, з декоративною `←`. Круглі стрілки — `ArrowBadge`.
 - `Button`: для переходу на іншу сторінку — `<Button href="…">` (справжнє посилання). Новий варіант чи розмір — спершу запитай мене.
 - Переходи між сторінками: там, де клієнтська навігація з `cacheComponents` спричиняє підтверджену проблему
   клавіатурного фокуса (наступний Tab після переходу потрапляє у футер), використовуй звичайне посилання з повним
-  завантаженням: `<a href>` або `<Button href reloadDocument>`. Зараз це More about me і contact page на головній
-  та Let’s connect на `/about`. Інші посилання без такої перевірки не переводь.
+  завантаженням: `<a href>` або `<Button href reloadDocument>`. Зараз це More about me, contact page і View all projects на головній,
+  Let’s connect на `/about`, чотири папки Selected work, картки кейсів і Back to projects. Вкладки категорій на `/work` лишаються `Link`: сторінка та сама, фокус не губиться. Інші посилання без такої перевірки не переводь.
 - Власна `<button>` дозволена лише в спеціалізованих компонентах (Menu в `Navigation`, папка й категорії, `FolderCard`, `GalleryCard`, папка й капсули `SkillsFolder`, інструменти `ToolOrbit`, вкладки `FolderTabs`); опиши це в `.mdx`.
 - `Navigation`: один на сторінку; пункти — посилання, змінюються тільки в компоненті; роль `menu` не використовуй; Escape закриває меню.
-- `WorkCard`: під заголовком `h2`, без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.
+- `WorkCard`: під заголовком `h2` (на `/work` він прихований), без кнопок і посилань усередині; роботу без сторінки не показуй. Обкладинка декоративна (`alt=""`); `work-cover-example.jpg` — лише приклад.
 - `ProjectFolder`: один раз на головній. Анімація одноразова, коротша за 5 с; повторювану без паузи не роби. Геометрія в `.module.css` — не токени.
 
 ## Правила
@@ -130,7 +134,7 @@
 - Нових кольорів не додавай. Відтінки для ілюстрації — `color-mix()` з токенів. `danger` — тільки для помилок.
 - Значення з макета, що трапляється раз, зводь до найближчого токена; новий токен — лише для повторюваної ролі й після погодження.
 - Готові компоненти використовуй замість нових.
-- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
+- Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `CategoryTab`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
 - Відключена кнопка — через `aria-disabled` (не `disabled`) з поясненням: `<Button disabled disabledReason="…">`.
 - Картинки кейсів із Keystatic лежать у `public/images/work/`. Решта картинок — у `src/assets/` та імпортуються в код (не з `public/`). Формат відповідає розширенню.
 - Після зміни компонента онови його `.stories.tsx` (Controls) і `.mdx`; після зміни токенів — `src/foundations/Tokens.mdx` і цей файл.
@@ -141,6 +145,7 @@
 - Опис головної сторінки (секції, id, адаптивність): [docs/homepage.md](docs/homepage.md)
 - Опис сторінки About `/about`: [docs/about.md](docs/about.md)
 - Опис сторінки Contact `/contact`: [docs/contact.md](docs/contact.md)
+- Опис сторінок Projects `/work`: [docs/work.md](docs/work.md)
 - Спільне для всіх сторінок (шапка, футер, обгортка): [docs/layout.md](docs/layout.md)
 - Макет першого екрана (джерело токенів, не Figma): [docs/hero-mockup.html](docs/hero-mockup.html)
 - Storybook: http://localhost:6006 після `npm run storybook` (опублікованої адреси в репозиторії немає).

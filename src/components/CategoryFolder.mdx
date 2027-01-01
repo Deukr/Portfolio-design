@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as CategoryFolderStories from "./CategoryFolder.stories";
+
+<Meta of={CategoryFolderStories} />
+
+# CategoryFolder
+
+The categories of the Projects page: a row of `CategoryTab` joined to an `accent-hover` panel with the content of the open category. The folder looks like `FolderTabs` on the About page.
+
+## Desktop and tablet
+
+Full category names. The frame is 960 wide; scroll it sideways if the window is narrower.
+
+<div className="overflow-x-auto">
+  <iframe
+    title="CategoryFolder on a desktop"
+    src="iframe.html?id=components-categoryfolder--playground&viewMode=story"
+    width="960"
+    height="240"
+  />
+</div>
+
+## Mobile, 375
+
+Below `md` the tabs show short names (Print, UI/UX, Social, AI) and stay in one row.
+
+<iframe
+  title="CategoryFolder on a phone"
+  src="iframe.html?id=components-categoryfolder--playground&viewMode=story"
+  width="375"
+  height="300"
+/>
+
+## Playground
+
+<Canvas of={CategoryFolderStories.Playground} />
+
+## Props
+
+<Controls of={CategoryFolderStories.Playground} />
+
+`className` is not accepted. Give every item its own `id` and address. Change `activeId` to move the open tab.
+
+## Structure and accessibility
+
+- The tabs are a `nav` with a list of links, not ARIA tabs: each one has its own address.
+- The open one has `aria-current="page"`. Tab and Enter work as for any link.
+- Screen readers hear the full names at every width.
+- On the panel use content that stays readable: a `surface` block or `WorkCard` with `onAccent`.
+
+## Tokens used
+
+- Colors: `accent-hover` (panel). Radius: `rounded-card`. Spacing: `gap-2 px-4` for the tabs, `px-6 py-4` in the panel.

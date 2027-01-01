@@ -7,7 +7,7 @@ import * as WorkCardStories from "./WorkCard.stories";
 
 # WorkCard
 
-A card for one work in the portfolio: cover, title and short description. The whole card is a single link, so it works with the keyboard and with screen readers.
+A card for one work in the portfolio, styled as a browser window: the cover, then title, role and year, short description, tags and a round arrow (`ArrowBadge`). The whole card is a single link, so it works with the keyboard and with screen readers.
 
 <Canvas of={WorkCardStories.Playground} />
 
@@ -15,14 +15,16 @@ A card for one work in the portfolio: cover, title and short description. The wh
 
 <Controls of={WorkCardStories.Playground} />
 
-All four props are required. `className` is not accepted: the look comes only from the design tokens. The card fills the width of its container, so the page grid decides how wide it is.
+`cover`, `title`, `description` and `href` are required. `role`, `year`, `tags` and `reloadDocument` are optional: without them the card shows only the cover, title and description. `cover` is an imported image, or `{ src, width, height }` with the real size of a file in `public/` (the Work cases from Keystatic). `className` is not accepted: the look comes only from the design tokens. The card fills the width of its container, so the page grid decides how wide it is.
 
 ## Variants
 
-There is one variant and one size. Cards in a row look the same, with different content:
+The regular card and `compact`, a lower one used in the category folder of the Projects page: a slim window bar, tighter spacing and, from `md`, an `aspect-illustration` cover area. A compact card never crops the cover: `accent-soft` fills the sides where the proportions differ. Text sizes are the same.
+
+Regular cards in a row, with different content:
 
 <Unstyled>
-  <div className="grid grid-cols-1 gap-6 font-sans text-text md:grid-cols-3">
+  <div className="grid grid-cols-1 gap-6 font-sans text-text md:grid-cols-2">
     <WorkCard cover={cover} href="#projects" title="Social Media Design" description="Visual content and announcements for company social media." />
     <WorkCard cover={cover} href="#projects" title="Print Design" description="Multilingual flyers, informational materials and print preparation." />
     <WorkCard cover={cover} href="#projects" title="UI/UX & Web Design" description="Study projects: landing pages, website redesign and mobile app design." />
@@ -31,25 +33,25 @@ There is one variant and one size. Cards in a row look the same, with different 
 
 ## States
 
-- **Default**: `surface` background with a `line` border.
-- **Hover**: the background becomes `accent-soft`, the border `accent`, and the title `accent-hover`. Hover a card above to see it.
-- **Focus**: a visible `accent` outline with a gap, shown for keyboard focus only. Press Tab to see it.
+- **Default**: `surface` background with a `line` border; the window bar is `accent-soft`.
+- **Hover**: the background becomes `accent-soft`, the border `accent`, the title `accent-hover`, and the arrow fills with `accent`.
+- **Focus**: a visible outline with a gap, shown for keyboard focus only: `accent`, or `surface` with `onAccent` (a card on an `accent-hover` panel, as in `CategoryFolder`).
 
 There is no disabled state: if a work has no page to open, do not show it as a card.
 
 ## Accessibility
 
-- The link is named by its visible text: the title, then the description.
-- The cover is decorative (empty `alt`), because the title already names the work.
+- The link is named by its visible text: the title, role and year, the description, then the tags.
+- The window bar, the arrow and the cover are decorative; the title already names the work.
 - The title is a level 3 heading: place the cards under a level 2 section heading.
 
 ## Tokens used
 
 - Colors: `surface`, `line`, `accent`, `accent-hover`, `accent-soft`, `text`, `muted`.
-- Text: `text-card-title` with `font-display` for the title, `text-body` for the description.
-- Radius: `rounded-card`.
-- Aspect ratio: `aspect-cover`.
-- Spacing: `p-4` around the text, `gap-2` between the title and the description.
+- Text: `text-card-title` (from `md` `text-heading`) with `font-display` for the title, `text-body` for the description, `text-caption` for role, year and tags.
+- Radius: `rounded-card`, `rounded-control` (tags, address bar), `rounded-full` (the three dots).
+- Aspect ratio: `aspect-cover`; with `compact`, from `md` `aspect-illustration`.
+- Spacing: `px-4 py-3` in the window bar, `p-4` around the text, `gap-2` between lines and tags, `gap-3` before the arrow.
 
 ## Contrast
 
@@ -58,6 +60,10 @@ Measured from the token values.
 - title (`text` on `surface`): 18.44:1; on hover (`accent-hover` on `accent-soft`): 6.32:1.
 - description (`muted` on `surface`): 7.62:1; on hover (`accent-soft`): 6.26:1.
 - focus outline (`accent` on `canvas`): 5.48:1; on `surface`: 5.72:1.
+
+## Full page load
+
+`reloadDocument` renders a plain `<a>`. Use it where a client-side transition breaks keyboard focus: with `cacheComponents` the previous page stays hidden in the DOM and the next Tab skips to the footer. The case cards of the Projects page and "Other projects" use it.
 
 ## When to use
 

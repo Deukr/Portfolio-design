@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { CategoryTab } from "./CategoryTab";
+import * as CategoryTabStories from "./CategoryTab.stories";
+
+<Meta of={CategoryTabStories} />
+
+# CategoryTab
+
+A folder tab that links to one category. It looks like a tab of `FolderTabs` (About page) but is a link with its own address. Use it through `CategoryFolder`, which joins the open tab to its panel.
+
+<Canvas of={CategoryTabStories.Playground} />
+
+## Props
+
+<Controls of={CategoryTabStories.Playground} />
+
+`className` is not accepted.
+
+## Active and inactive
+
+<Unstyled>
+  <div className="grid grid-cols-2 gap-2 px-4 font-sans">
+    <div className="flex">
+      <CategoryTab label="UI/UX & Web Design" shortLabel="UI/UX" href="#ui-ux" active />
+    </div>
+    <div className="flex">
+      <CategoryTab label="Social Media Design" shortLabel="Social" href="#social-media" />
+    </div>
+  </div>
+</Unstyled>
+
+## States
+
+- **Default**: `accent-soft` fill, `line` border, `accent-hover` text.
+- **Hover**: `line` fill.
+- **Focus**: `accent` outline with a gap, shown for keyboard focus only.
+- **Active**: `accent-hover` fill, `surface` text, two inward curves into the panel, `aria-current="page"`.
+
+There is no disabled state: every category has a page, an empty one says so.
+
+## Accessibility and behaviour
+
+- The accessible name is always the full `label`; `shortLabel` is hidden from screen readers.
+- It is a link: Tab moves between tabs, Enter opens one.
+- The link keeps the scroll position, and focus stays on the chosen tab.
+
+## Tokens used
+
+- Colors: `accent`, `accent-hover`, `accent-soft`, `line`, `surface`.
+- Text: `text-card-title` with `font-display`.
+- Radius: `rounded-card` on the top corners.
+- Spacing: `px-2 py-3`.
+
+The inward curves come from `FolderTabs.module.css`, shared with `FolderTabs`.
+
+## Contrast
+
+- Inactive (`accent-hover` on `accent-soft`): 6.32:1. Active (`surface` on `accent-hover`): 7.70:1.

@@ -7,6 +7,7 @@ import { Dialog } from "@/components/Dialog";
 import { FolderCard } from "@/components/FolderCard";
 import { GalleryCard } from "@/components/GalleryCard";
 import type { ProjectCategoryId } from "@/components/ProjectFolder";
+import { categoryHref } from "@/lib/categories";
 import { ProjectCoverArt } from "./ProjectCoverArt";
 import { categories, projects, type Project } from "./selected-work.data";
 
@@ -134,14 +135,20 @@ export function SelectedWork() {
                 title={title}
                 description={description}
                 tone={tone}
-                onClick={() => {
-                  window.location.hash = id;
-                }}
+                href={categoryHref(id)}
               />
             </li>
           ))}
         </ul>
       )}
+
+      {/* A grid stretches the button to the full width below md. A full load keeps the
+          keyboard focus order (cacheComponents). */}
+      <div className="mt-8 grid md:flex md:justify-center">
+        <Button href="/work" variant="secondary" size="lg" reloadDocument>
+          View all projects
+        </Button>
+      </div>
 
       <Dialog
         size="wide"

@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
+import { publishedWorkSlugs } from "./published-work";
 
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // src/proxy.ts answers 404 for every other /work/<slug>.
+  env: { PUBLISHED_WORK_SLUGS: publishedWorkSlugs().join(",") },
   // The site and the admin have separate root layouts, so unknown addresses
   // use app/global-not-found.tsx.
   experimental: { globalNotFound: true },

@@ -5,7 +5,7 @@ import * as FolderCardStories from "./FolderCard.stories";
 
 # FolderCard
 
-A large folder that opens one project category in the Selected work section. It is a button, not a link: the gallery opens on the same page.
+A large folder that opens one project category in the Selected work section. With `href` it is a link to another page (the home page folders lead to `/work?category=…`); without it, a button.
 
 <Canvas of={FolderCardStories.Playground} />
 
@@ -13,7 +13,7 @@ A large folder that opens one project category in the Selected work section. It 
 
 <Controls of={FolderCardStories.Playground} />
 
-`id`, `onClick` and `aria-controls` are passed to the button. `className` is not accepted.
+`id`, `onClick` and `aria-controls` are passed to the button. A link gets `id` and `href` and loads the page in full, so keyboard focus starts from the top. `className` is not accepted.
 
 ## Variants
 

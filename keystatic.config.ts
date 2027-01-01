@@ -1,6 +1,7 @@
 import { collection, config, fields } from "@keystatic/core";
-import { createElement } from "react";
+import { createElement, Fragment } from "react";
 import { storage } from "./keystatic.storage";
+import { categories } from "./src/lib/categories";
 
 // Case images go to public/images/work/<slug>/: Keystatic adds the slug folder itself.
 const images = {
@@ -33,6 +34,39 @@ function imageField(options: {
     },
     validate(value: Parameters<typeof field.validate>[0]) {
       if (value && !isAllowed(value.extension)) throw new Error(message);
+      return field.validate(value);
+    },
+  };
+}
+
+/** The required design direction of a case. A new case starts without one. */
+function categoryField() {
+  const field = fields.select({
+    label: "Design category",
+    description: "Required. The folder of the Projects page where the case is shown.",
+    options: [
+      { label: "Choose a category", value: "" },
+      ...categories.map(({ id, title }) => ({ label: title, value: id })),
+    ],
+    defaultValue: "",
+  });
+
+  const message = "Choose a design category.";
+  return {
+    ...field,
+    // The dropdown shows no error of its own, so it is added under it.
+    Input(props: Parameters<typeof field.Input>[0]) {
+      return createElement(
+        Fragment,
+        null,
+        createElement(field.Input, props),
+        props.forceValidation && !props.value
+          ? createElement("p", { role: "alert", style: { color: "crimson", margin: 0, font: "14px system-ui, sans-serif" } }, message)
+          : null,
+      );
+    },
+    validate(value: Parameters<typeof field.validate>[0]) {
+      if (!value) throw new Error(message);
       return field.validate(value);
     },
   };
@@ -116,6 +150,7 @@ export default config({
             },
           },
         }),
+        category: categoryField(),
         role: fields.text({
           label: "Role",
           description: "Your role in the project, for example: Graphic designer.",
