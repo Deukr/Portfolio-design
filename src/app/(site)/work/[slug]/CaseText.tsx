@@ -3,6 +3,7 @@ import Image from "next/image";
 import React, { type ReactNode } from "react";
 import { ImageGallery, type ImageGalleryProps } from "@/components/ImageGallery";
 import { ImageWithText, type ImageWithTextProps } from "@/components/ImageWithText";
+import { siteUrl } from "@/lib/seo";
 
 type Children = { children?: ReactNode };
 
@@ -21,6 +22,12 @@ type ImageWithTextBlock = Children & {
   viewMode?: ImageWithTextProps["viewMode"];
   designWidth?: number;
 };
+
+/** A web address of another site. Paths, anchors, `mailto:` and full addresses of this site are not. */
+function isExternal(href = "") {
+  if (!/^(https?:)?\/\//i.test(href) || !URL.canParse(href, siteUrl)) return false;
+  return new URL(href, siteUrl).host !== new URL(siteUrl).host;
+}
 
 const components = {
   // Blocks of the admin. Unknown settings fall back to the defaults of the components.
@@ -67,6 +74,8 @@ const components = {
     <a
       href={href}
       title={title}
+      // Another site opens in a new tab, so the case stays open.
+      {...(isExternal(href) && { target: "_blank", rel: "noopener noreferrer" })}
       className="rounded-control text-accent underline outline-offset-4 hover:text-accent-hover focus-visible:outline-3 focus-visible:outline-accent"
     >
       {children}
