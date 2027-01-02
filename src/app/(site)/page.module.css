@@ -60,3 +60,16 @@
 .titleSecond {
   margin-left: calc(1px - 0.016em);
 }
+
+/*
+  From md (two columns) the open categories end on the right edge of the container, like the header.
+  Their grid is centered in the column and reaches 1.05 card widths to each side; a card is
+  44% of the column, at most 210px (ProjectFolder.module.css). So the column moves right by
+  half its width minus that reach: 50% - 1.05 * min(44%, 210px).
+*/
+@media (min-width: 768px) {
+  .folderColumn {
+    position: relative;
+    left: max(3.8%, 50% - 220.5px);
+  }
+}

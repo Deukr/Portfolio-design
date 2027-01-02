@@ -68,7 +68,7 @@ export function HeroScreen() {
               </div>
             </div>
 
-            <div ref={folderArea} data-intro-item="rise" className="md:relative md:left-4 lg:left-8">
+            <div ref={folderArea} data-intro-item="rise" className={styles.folderColumn}>
               <ProjectFolder
                 open={folderOpen}
                 onOpenChange={setFolderOpen}
