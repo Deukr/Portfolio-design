@@ -2,3 +2,9 @@
 .tint {
   background: color-mix(in srgb, var(--color-accent-soft) 64%, var(--color-surface));
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.group):active .tint {
+    background: var(--color-accent-soft);
+  }
+}

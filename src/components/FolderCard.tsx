@@ -19,11 +19,12 @@ export interface FolderCardProps
   href?: string;
 }
 
+// With "reduce motion" the folder does not move when pressed, so its fill changes instead.
 const tones: Record<FolderCardTone, string> = {
-  accent: "bg-accent text-surface",
+  accent: "bg-accent text-surface motion-reduce:group-active:bg-accent-hover",
   tint: `${styles.tint} text-accent-hover`,
-  deep: "bg-accent-hover text-surface",
-  soft: "bg-accent-soft text-accent-hover",
+  deep: "bg-accent-hover text-surface motion-reduce:group-active:bg-accent",
+  soft: "bg-accent-soft text-accent-hover motion-reduce:group-active:bg-line",
 };
 
 /**

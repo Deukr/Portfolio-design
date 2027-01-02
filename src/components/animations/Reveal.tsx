@@ -19,6 +19,7 @@ const STEP = 0.1; // between the elements that enter together
 const MAX_DELAY = 0.4; // so a long jump down the page does not build a queue
 const WORD_STEP = 0.06;
 const WORDS_SPREAD = 0.3;
+const SOFT = 0.3; // "reduce motion": a short fade
 
 /** What actually moves: the words of a heading, otherwise the element itself. */
 function parts(element: HTMLElement) {
@@ -38,8 +39,15 @@ export function Reveal({ children }: RevealProps) {
       const element = root.current;
       if (!element) return;
 
-      // Nothing is hidden with "reduce motion".
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", (_, contextSafe) => {
+      const queries = {
+        motion: "(prefers-reduced-motion: no-preference)",
+        reduced: "(prefers-reduced-motion: reduce)",
+      };
+      gsap.matchMedia().add(queries, (context, contextSafe) => {
+        // "Reduce motion": opacity only, with no movement, sequence or delay.
+        const reduced = Boolean(context.conditions?.reduced);
+        const moves = (item: HTMLElement) => !reduced && item.dataset.reveal !== "fade";
+
         // Only what is still below the screen is hidden, so nothing visible blinks. What was
         // revealed before stays, the first screen belongs to `Intro` (except what it passes on,
         // `data-intro-skip`), and an element inside another marked one moves with it.
@@ -53,8 +61,7 @@ export function Reveal({ children }: RevealProps) {
         if (!waiting.length || !contextSafe) return;
 
         waiting.forEach((item) => {
-          const y = item.dataset.reveal === "fade" ? {} : { y: RISE };
-          gsap.set(parts(item), { opacity: 0, ...y });
+          gsap.set(parts(item), { opacity: 0, ...(moves(item) ? { y: RISE } : {}) });
         });
 
         const show = contextSafe((item: HTMLElement, delay: number) => {
@@ -64,11 +71,12 @@ export function Reveal({ children }: RevealProps) {
           const targets = parts(item);
           gsap.to(targets, {
             opacity: 1,
-            ...(item.dataset.reveal === "fade" ? {} : { y: 0 }),
-            duration: DURATION,
+            ...(moves(item) ? { y: 0 } : {}),
+            duration: reduced ? SOFT : DURATION,
             ease: "power2.out",
-            delay,
-            stagger: targets.length > 1 ? Math.min(WORD_STEP, WORDS_SPREAD / (targets.length - 1)) : 0,
+            delay: reduced ? 0 : delay,
+            stagger:
+              !reduced && targets.length > 1 ? Math.min(WORD_STEP, WORDS_SPREAD / (targets.length - 1)) : 0,
             // Nothing stays on the elements, so their own hover effects work as before.
             onComplete: () => {
               gsap.set(targets, { clearProps: "opacity,transform,translate,rotate,scale" });

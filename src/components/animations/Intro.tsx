@@ -18,6 +18,7 @@ const STEP = 0.12;
 const SPREAD = 0.7;
 const FADE = 0.6;
 const REVEAL = 0.8;
+const SOFT = 0.3; // "reduce motion": everything fades in together
 
 const RISE = 24; // px
 
@@ -52,13 +53,14 @@ export function Intro({ children }: IntroProps) {
             return !later;
           },
         );
-        // Already visible: "reduce motion" is on, or the script came after the CSS fallback.
+        // Already visible: the script came after the CSS fallback.
         // Hiding the content again would make it blink.
         if (!items.length || getComputedStyle(items[0]).opacity !== "0") {
           element.dataset.intro = "done";
           return;
         }
 
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const animated: Element[] = [...items];
         const step = items.length > 1 ? Math.min(STEP, SPREAD / (items.length - 1)) : 0;
         const next = gsap.timeline({
@@ -73,7 +75,10 @@ export function Intro({ children }: IntroProps) {
         const uncover = (target: Element, at: number) =>
           next.fromTo(target, { clipPath: COVERED }, { clipPath: UNCOVERED, duration: REVEAL }, at);
 
-        items.forEach((item, index) => {
+        // "Reduce motion": opacity only, with no movement, uncovering or sequence.
+        if (reduced) next.fromTo(items, { opacity: 0 }, { opacity: 1, duration: SOFT, ease: "none" });
+
+        (reduced ? [] : items).forEach((item, index) => {
           const kind = item.dataset.introItem;
           const at = index * step;
           const y = kind === "fade" || kind === "reveal" ? 0 : RISE;

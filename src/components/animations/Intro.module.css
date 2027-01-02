@@ -5,14 +5,21 @@
 
 /*
   Hidden from the first paint until the script takes over, so nothing blinks.
-  Only with JavaScript and without "reduce motion". If the script does not
-  arrive, the content appears by itself.
+  Only with JavaScript. If the script does not arrive, the content appears by itself.
 */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) {
   .root[data-intro="pending"] :global([data-intro-item]) {
     opacity: 0;
     animation: fallback 0s 4s forwards;
   }
+}
+
+/*
+  A CSS transition of an element (the 200 ms of buttons) would chase every frame of the intro
+  and make it lag and jerk. It comes back when the intro is over.
+*/
+.root:not([data-intro="done"]) :global([data-intro-item]) {
+  transition: none;
 }
 
 @keyframes fallback {

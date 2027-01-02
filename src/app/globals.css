@@ -95,12 +95,10 @@
   Crossfade between pages (cross-document View Transitions): links and back/forward load a new
   document, and the browser fades the old one into it. A browser without support just loads the
   page. The admin does not import this file, and changing a category on /work stays in one
-  document, so neither has the transition.
+  document, so neither has the transition. It stays with "reduce motion": only opacity changes.
 */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
+@view-transition {
+  navigation: auto;
 }
 
 ::view-transition-old(root),

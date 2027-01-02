@@ -47,7 +47,8 @@ Between pages the browser crossfades the documents for 300 ms (`globals.css`). T
 
 ## Accessibility and fallbacks
 
-- "Reduce motion": no movement, everything is visible at once.
+- "Reduce motion": no movement, uncovering or sequence. All elements fade in together in 0.3 s.
 - Without JavaScript everything is visible. If the script does not arrive within 4 s, the content appears by itself.
 - Only `opacity`, `transform` and `clip-path` change, so hidden elements can still take keyboard focus and nothing shifts around them.
 - When the intro ends, its inline styles are removed.
+- CSS transitions of the marked elements are off until the intro ends, so they do not lag behind it.
