@@ -6,7 +6,7 @@
 
 - Сайт-портфоліо «Digital Specialist».
 
-- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11. Анімації — GSAP (розділ «Анімації»).
 - Сайт: `src/app/(site)/` (`layout.tsx` і `SiteShell.tsx`: кореневий layout сайту, шапка й `Footer`; сторінка `page.tsx`: `HeroScreen.tsx` + секції `About`, `SelectedWork`, `SkillsToolkit`, `Contact`; сторінка `/about`: `about/page.tsx`; сторінка `/contact`: `contact/page.tsx`; сторінки `/work` і `/work/[slug]`: `work/`); дані кейсів: `src/lib/work.ts`; 404: `src/app/global-not-found.tsx` і `(site)/not-found.tsx` (спільний вміст — `NotFoundContent.tsx`); шрифти й токени: `src/app/fonts.ts`, `src/app/globals.css`; компоненти: `src/components/`; картинки: `src/assets/` (картинки кейсів — виняток, див. CMS).
 - Адмінка: `src/app/(admin)/` (окремий кореневий layout без стилів сайту), API — `src/app/api/keystatic/`.
 - Команди: `npm run dev` (порт 3000), `npm run storybook` (порт 6006), `npm run build`, `npm run lint`.
@@ -27,6 +27,16 @@
 - Сайт показує кейси на `/work` і `/work/<slug>` ([docs/work.md](docs/work.md)); чернетки не показує. Пункт меню називається Projects.
 - Preview чернеток — посилання Preview в адмінці: `/preview/work/<slug>` лише після входу з правом запису в репозиторій, вміст із `main` у GitHub, без кешу ([docs/work.md](docs/work.md)).
 - HTTP 404 для чернеток і невідомих `/work/<slug>` віддає `src/proxy.ts` за списком із `published-work.ts` (збирається під час збірки).
+
+## Анімації
+
+- Для анімацій сторінок (поява блоків під час прокручування, послідовна поява карток кейсів) використовуємо GSAP (`gsap`, `@gsap/react`, плагін ScrollTrigger). Інших бібліотек анімацій не додавай.
+- `gsap`, `ScrollTrigger` і `useGSAP` імпортуй тільки з `@/lib/gsap` (там реєструються плагіни), не з пакетів.
+- Код анімацій — у клієнтських компонентах-обгортках у `src/components/animations/` (теки ще немає; `src/components/motion.ts` — інше: хуки reduced motion і видимості). Сторінки й секції лишаються серверними й тільки обгортають свій вміст. Кожна обгортка — компонент із `.stories.tsx` та `.mdx`.
+- Анімацію створюй усередині `useGSAP` зі `scope` (ref), щоб вона прибиралася разом із компонентом.
+- Reduced motion: руху немає, вміст одразу видимий (`gsap.matchMedia()` або `useReducedMotion`).
+- Вміст не ховай у CSS чи серверній розмітці: без JavaScript він має бути видимим. Для появи не використовуй `autoAlpha` / `visibility`, бо прихований елемент не отримує фокус.
+- Наявні анімації на CSS і matter-js (`ProjectFolder`, `SkillsFolder`, `ToolOrbit`, `AnimatedCounter`) на GSAP без прохання не переписуй.
 
 ## Робота з Git
 
