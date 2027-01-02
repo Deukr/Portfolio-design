@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { RevealWords } from "@/components/animations/RevealWords";
 import { useReducedMotion } from "@/components/motion";
 import { SkillsFolder } from "@/components/SkillsFolder";
 import { ToolOrbit } from "@/components/ToolOrbit";
@@ -23,10 +24,14 @@ export function SkillsToolkit({ defaultOpen = false, reducedMotion = false }: Sk
   return (
     <section id="skills" aria-labelledby="skills-title" className="scroll-mt-4">
       <h2
+        data-reveal="title"
         id="skills-title"
         className="mb-8 text-center font-display text-stat font-black md:text-display"
       >
-        Skills &amp; <span className="text-accent">Toolkit</span>
+        <RevealWords text="Skills &" />{" "}
+        <span className="text-accent">
+          <RevealWords text="Toolkit" />
+        </span>
       </h2>
 
       {/* On narrow screens the track uses the page padding too. */}

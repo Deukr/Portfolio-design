@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type MouseEvent } from "react";
+import { Intro } from "@/components/animations/Intro";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Button } from "@/components/Button";
 import { ProjectFolder, type ProjectCategoryId } from "@/components/ProjectFolder";
@@ -34,41 +35,48 @@ export function HeroScreen() {
   return (
     <div className={`${styles.panel} ${styles.underHeader} rounded-card border border-line p-4 md:p-8`}>
       <div className="mx-auto flex w-full max-w-page flex-1 flex-col">
-        <section
-          id="content"
-          tabIndex={-1}
-          className="grid flex-1 items-center gap-4 pt-8 pb-6 md:grid-cols-2 md:gap-6"
-        >
-          <div className="@container min-w-0">
-            <p className={`${styles.eyebrow} text-caption font-bold text-accent`}>
-              DESIGN · CONTENT · AI · WEB
-            </p>
-            <h1 className="my-6 font-display text-hero">
-              Digital <span className="block text-accent">Specialist</span>
-            </h1>
-            <p className="mb-2 text-lead">Connecting creativity, technology and people.</p>
-            <p className="max-w-reading text-body text-muted">
-              I design visual and digital content, create multilingual materials and bring ideas to
-              life with modern tools.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button size="lg" compactOnMobile onClick={exploreWork}>
-                Explore My Work
-              </Button>
-              <Button size="lg" compactOnMobile variant="secondary" href="#about" onClick={showAbout}>
-                Learn More
-              </Button>
+        <Intro>
+          <section
+            id="content"
+            tabIndex={-1}
+            className="grid flex-1 items-center gap-4 pt-8 pb-6 md:grid-cols-2 md:gap-6"
+          >
+            <div className="@container min-w-0">
+              <p data-intro-item="fade" className={`${styles.eyebrow} text-caption font-bold text-accent`}>
+                DESIGN · CONTENT · AI · WEB
+              </p>
+              <h1 className="my-6 font-display text-hero">
+                <span data-intro-item="rise" className="inline-block">
+                  Digital
+                </span>{" "}
+                <span data-intro-item="rise" className="block text-accent">
+                  Specialist
+                </span>
+              </h1>
+              <p data-intro-item="rise" className="mb-2 text-lead">Connecting creativity, technology and people.</p>
+              <p data-intro-item="rise" className="max-w-reading text-body text-muted">
+                I design visual and digital content, create multilingual materials and bring ideas to
+                life with modern tools.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button data-intro-item="rise" size="lg" compactOnMobile onClick={exploreWork}>
+                  Explore My Work
+                </Button>
+                <Button data-intro-item="rise" size="lg" compactOnMobile variant="secondary" href="#about" onClick={showAbout}>
+                  Learn More
+                </Button>
+              </div>
             </div>
-          </div>
 
-          <div ref={folderArea}>
-            <ProjectFolder
-              open={folderOpen}
-              onOpenChange={setFolderOpen}
-              onCategorySelect={openCategory}
-            />
-          </div>
-        </section>
+            <div ref={folderArea} data-intro-item="rise">
+              <ProjectFolder
+                open={folderOpen}
+                onOpenChange={setFolderOpen}
+                onCategorySelect={openCategory}
+              />
+            </div>
+          </section>
+        </Intro>
 
         <section
           id="achievements"

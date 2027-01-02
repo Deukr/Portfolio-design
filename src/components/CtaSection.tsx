@@ -1,3 +1,4 @@
+import { RevealWords } from "./animations/RevealWords";
 import { Button } from "./Button";
 import { sectionTitleClasses, softPanelClasses } from "./panel";
 
@@ -26,8 +27,11 @@ export function CtaSection({ id, title, titleAccent, description, buttonLabel, h
   return (
     <div className={softPanelClasses}>
       <section id={id} aria-labelledby={titleId} className="mx-auto w-full max-w-page text-center">
-        <h2 id={titleId} className={sectionTitleClasses}>
-          {title} <span className="text-accent">{titleAccent}</span>
+        <h2 data-reveal="title" id={titleId} className={sectionTitleClasses}>
+          <RevealWords text={title} />{" "}
+          <span className="text-accent">
+            <RevealWords text={titleAccent} />
+          </span>
         </h2>
         <p className="mx-auto mt-6 max-w-reading text-body text-muted">{description}</p>
         {/* A grid stretches the button to the full width below md. */}

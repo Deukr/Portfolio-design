@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RevealWords } from "@/components/animations/RevealWords";
 import portrait from "@/assets/about-portrait.jpg";
 
 const textLink =
@@ -14,7 +15,7 @@ export function About() {
       className="grid scroll-mt-8 items-center gap-8 md:grid-cols-2 lg:grid-cols-5"
     >
       {/* From lg the column is as tall as the text, so the frame lines up with it. */}
-      <div className="group relative mx-auto flex w-5/6 max-w-reading items-center px-6 py-6 lg:col-span-2 lg:w-full lg:self-stretch xl:w-5/6">
+      <div data-reveal="fade" className="group relative mx-auto flex w-5/6 max-w-reading items-center px-6 py-6 lg:col-span-2 lg:w-full lg:self-stretch xl:w-5/6">
         {/* Decorations: an outlined frame, a sparkle and a tinted sheet. They move on hover, the photo stays. */}
         <div
           aria-hidden="true"
@@ -46,16 +47,19 @@ export function About() {
       </div>
 
       <div className="min-w-0 lg:col-span-3">
-        <h2 id="about-title" className="mb-6 font-display text-display">
-          Hi, I’m <span className="text-accent">Yuliya!</span>
+        <h2 data-reveal="title" id="about-title" className="mb-6 font-display text-display">
+          <RevealWords text="Hi, I’m" />{" "}
+          <span className="text-accent">
+            <RevealWords text="Yuliya!" />
+          </span>
         </h2>
-        <p className="max-w-reading text-body text-muted">
+        <p data-reveal="rise" className="max-w-reading text-body text-muted">
           I’m a Digital Specialist based in Erfurt, Germany, with over 15 years of professional
           experience in business, client relations, international education and social projects.
           Today, I bring this experience into visual design, social media, web content and AI
           technologies.
         </p>
-        <p className="mt-6 text-body">
+        <p data-reveal="rise" className="mt-6 text-body">
           {/* A full load, not a client-side Link: with cacheComponents the home page stays hidden in
               the DOM after a transition, and the next Tab skips to the footer. */}
           {/* inline-block: the click area takes the full line height, at least 24px. */}

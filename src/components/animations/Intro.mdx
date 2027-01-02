@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as IntroStories from "./Intro.stories";
+
+<Meta of={IntroStories} />
+
+# Intro
+
+The entrance of the first screen of a page, made with GSAP. The wrapper has no box of its own (`display: contents`), so it does not change the layout. Used on Home, About, Projects, a case page and Contact. The header is not animated.
+
+## Playground
+
+Change `run` to play it again.
+
+<Canvas of={IntroStories.Playground} />
+
+<Controls of={IntroStories.Playground} />
+
+## Usage
+
+Wrap the first screen in `Intro` and mark its elements. A page stays a server component.
+
+```tsx
+<Intro>
+  <h1>
+    <IntroWords text="Contact" />
+  </h1>
+  <p data-intro-item="rise">…</p>
+</Intro>
+```
+
+| `data-intro-item` | What happens |
+|---|---|
+| `rise` | fades in and moves up 24px |
+| `fade` | fades in |
+| `reveal` | a photo or a cover is uncovered from top to bottom |
+| `card` | the card rises and its picture is uncovered |
+
+- The elements start in the order of the document. The whole intro takes no more than 1.5 s, however many there are.
+- `IntroWords` takes plain text and makes each word a `rise` element. For a heading with an accent part, use two of them.
+- `Intro` takes only `children`; `className` is not accepted.
+
+## When it plays
+
+Each time the page is shown: on load, after a transition and on return with the back or forward button. Switching a category tab on Projects is not a new page, so it does not play again.
+
+## Accessibility and fallbacks
+
+- "Reduce motion": no movement, everything is visible at once.
+- Without JavaScript everything is visible. If the script does not arrive within 4 s, the content appears by itself.
+- Only `opacity`, `transform` and `clip-path` change, so hidden elements can still take keyboard focus and nothing shifts around them.
+- When the intro ends, its inline styles are removed.

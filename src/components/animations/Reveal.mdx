@@ -1,0 +1,43 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as RevealStories from "./Reveal.stories";
+
+<Meta of={RevealStories} />
+
+# Reveal
+
+Restrained entrance of blocks on scroll, made with GSAP and ScrollTrigger. The wrapper has no box of its own (`display: contents`). Used on Home, About, Projects and a case page. The Contact page has everything on its first screen (`Intro`). The header and the footer are not animated.
+
+## Playground
+
+Scroll inside the story. Change a control to start over.
+
+<Canvas of={RevealStories.Playground} />
+
+<Controls of={RevealStories.Playground} />
+
+## Usage
+
+Wrap the content of a page and mark its blocks. A page stays a server component.
+
+| `data-reveal` | What happens |
+|---|---|
+| `title` | the words from `RevealWords` fade in and move up one after another |
+| `rise` | a block fades in and moves up 14px |
+| `item` | as `rise`; elements that enter together start 0.1 s apart |
+| `fade` | a picture or a block with pictures fades in, without movement |
+
+- Each element appears once, in 0.55 s, when its top passes 92% of the screen height.
+- `Reveal` takes only `children`; `className` is not accepted.
+
+## What is left alone
+
+- Elements already on the screen when the page opens, and everything above them.
+- The first screen marked for `Intro`, so the two animations never overlap.
+- A marked element inside another marked element: it moves with its parent.
+- Dividers, the header, the footer and the components with their own motion.
+
+## Accessibility
+
+- "Reduce motion": nothing is hidden.
+- Without JavaScript nothing is hidden: the elements are hidden by the script only.
+- Only `opacity` and `transform` change, so hidden elements take keyboard focus; a focused block appears at once.

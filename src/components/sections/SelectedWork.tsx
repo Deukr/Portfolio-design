@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RevealWords } from "@/components/animations/RevealWords";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
@@ -81,10 +82,14 @@ export function SelectedWork() {
   return (
     <section ref={section} id="projects" aria-labelledby="projects-title" className="scroll-mt-4">
       <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-6">
-        <h2 id="projects-title" className="font-display text-stat font-black md:text-display">
-          My <span className="text-accent">work</span> includes
+        <h2 data-reveal="title" id="projects-title" className="font-display text-stat font-black md:text-display">
+          <RevealWords text="My" />{" "}
+          <span className="text-accent">
+            <RevealWords text="work" />
+          </span>{" "}
+          <RevealWords text="includes" />
         </h2>
-        <p className="max-w-reading text-body text-muted md:w-1/3">
+        <p data-reveal="rise" className="max-w-reading text-body text-muted md:w-1/3">
           From print to digital — exploring design, technology and creative storytelling.
         </p>
       </header>
@@ -129,7 +134,7 @@ export function SelectedWork() {
       ) : (
         <ul aria-label="Project categories" className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
           {categories.map(({ id, title, description, tone }) => (
-            <li key={id}>
+            <li key={id} data-reveal="item">
               <FolderCard
                 id={`folder-${id}`}
                 title={title}
@@ -144,7 +149,7 @@ export function SelectedWork() {
 
       {/* A grid stretches the button to the full width below md. A full load keeps the
           keyboard focus order (cacheComponents). */}
-      <div className="mt-8 grid md:flex md:justify-center">
+      <div data-reveal="rise" className="mt-8 grid md:flex md:justify-center">
         <Button href="/work" variant="secondary" size="lg" reloadDocument>
           View all projects
         </Button>
