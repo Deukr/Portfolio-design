@@ -37,6 +37,7 @@
 - Reduced motion: руху немає, вміст одразу видимий (`gsap.matchMedia()` або `useReducedMotion`).
 - Вихід першого екрана — `Intro` (`@/components/animations/Intro`): елементи позначаються `data-intro-item` (`rise` / `fade` / `reveal` / `card`), слова заголовка — `IntroWords`. Усе разом — до 1,5 с. На новій сторінці перший екран обгортай у `Intro`; шапку й `/keystatic` не анімуй.
 - Поява під час прокручування — `Reveal` (`@/components/animations/Reveal`): `data-reveal` `title` (слова — `RevealWords`) / `rise` / `item` / `fade`, один раз, 0,55 с, зсув 14px. Стримано: великі блоки, а не дрібні елементи; галерея кейса — один блок. Не анімуй розділювачі, шапку, футер і компоненти з власним рухом; без паралаксу, обертання, масштабування, розмиття й безкінечних анімацій.
+- Перехід між сторінками — crossfade 300 мс через `@view-transition` у `globals.css` (тільки CSS, [docs/layout.md](docs/layout.md)). Клієнтський роутер, `<ViewTransition>` чи JS для цього не додавай; посилання з повним завантаженням не заміняй на `Link`.
 - Без JavaScript вміст має бути видимим: у серверній розмітці його не ховай. Єдиний виняток — `Intro.module.css`: ховає лише за `scripting: enabled` без reduced motion і сам показує через 4 с. Для появи не використовуй `autoAlpha` / `visibility`, бо прихований елемент не отримує фокус.
 - Наявні анімації на CSS і matter-js (`ProjectFolder`, `SkillsFolder`, `ToolOrbit`, `AnimatedCounter`) на GSAP без прохання не переписуй.
 

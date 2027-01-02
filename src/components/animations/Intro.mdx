@@ -43,6 +43,8 @@ Wrap the first screen in `Intro` and mark its elements. A page stays a server co
 
 Each time the page is shown: on load, after a transition and on return with the back or forward button. Switching a category tab on Projects is not a new page, so it does not play again.
 
+Between pages the browser crossfades the documents for 300 ms (`globals.css`). The intro starts during the crossfade, without waiting for it; the header is outside both.
+
 ## Accessibility and fallbacks
 
 - "Reduce motion": no movement, everything is visible at once.

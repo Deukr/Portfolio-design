@@ -21,7 +21,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <PreviewBanner />
-        <div className={`${styles.frame} ${styles.header} relative px-4 pt-4 md:px-8 md:pt-8`}>
+        <div data-site-header className={`${styles.frame} ${styles.header} relative z-10 px-4 pt-4 md:px-8 md:pt-8`}>
           <div className="mx-auto max-w-page">
             <SiteNavigation />
           </div>

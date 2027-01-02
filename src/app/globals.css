@@ -91,6 +91,39 @@
   transition-timing-function: ease-out;
 }
 
+/*
+  Crossfade between pages (cross-document View Transitions): links and back/forward load a new
+  document, and the browser fades the old one into it. A browser without support just loads the
+  page. The admin does not import this file, and changing a category on /work stays in one
+  document, so neither has the transition.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+/* The header stays where it is: the new one replaces the old one at once. Named here,
+   not in a CSS module, which would rename it. The name also makes the header a stacking
+   context, so SiteShell raises it with z-10: the open menu stays above the page. */
+[data-site-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
 /* inline: the next/font variable is read where the font class is applied. */
 @theme inline {
   --font-sans: var(--font-inter), Arial, sans-serif;
