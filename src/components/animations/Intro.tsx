@@ -40,12 +40,11 @@ export function Intro({ children }: IntroProps) {
       let timeline: gsap.core.Timeline | undefined;
 
       const play = contextSafe(() => {
-        // A card that starts below the screen would play unseen: it is left to `Reveal`
-        // (`data-reveal` on the same element), which shows it when it is scrolled to.
+        // An element that starts below the screen would play unseen: with `data-reveal` on it,
+        // it is left to `Reveal`, which shows it when it is scrolled to.
         const items = Array.from(element.querySelectorAll<HTMLElement>("[data-intro-item]")).filter(
           (item) => {
             const later =
-              item.dataset.introItem === "card" &&
               item.dataset.reveal !== undefined &&
               item.getBoundingClientRect().top >= window.innerHeight;
             if (later) item.dataset.introSkip = "";

@@ -40,9 +40,9 @@ export function CaseView({ work, others }: { work: WorkCase; others: WorkSummary
                       />
                     </div>
                     <div className="flex min-w-0 flex-col items-start gap-4 lg:pl-4">
-                      <p data-intro-item="rise" className="text-lead text-muted">{work.summary}</p>
+                      <p data-intro-item="rise" data-reveal="rise" className="text-lead text-muted">{work.summary}</p>
                       {work.tags.length > 0 && (
-                        <ul data-intro-item="rise" aria-label="Tags" className="flex flex-wrap gap-2">
+                        <ul data-intro-item="rise" data-reveal="rise" aria-label="Tags" className="flex flex-wrap gap-2">
                           {work.tags.map((tag) => (
                             <li key={tag} className="rounded-control border border-line bg-surface px-3 py-2 text-caption text-muted">
                               {tag}
@@ -50,8 +50,8 @@ export function CaseView({ work, others }: { work: WorkCase; others: WorkSummary
                           ))}
                         </ul>
                       )}
-                      <p data-intro-item="rise" className="text-caption text-muted">{work.role}</p>
-                      <p data-intro-item="rise" className="text-caption text-muted">Year: {work.year}</p>
+                      <p data-intro-item="rise" data-reveal="rise" className="text-caption text-muted">{work.role}</p>
+                      <p data-intro-item="rise" data-reveal="rise" className="text-caption text-muted">Year: {work.year}</p>
                     </div>
                   </div>
                 </header>

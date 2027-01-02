@@ -33,8 +33,9 @@ Wrap the first screen in `Intro` and mark its elements. A page stays a server co
 | `rise` | fades in and moves up 24px |
 | `fade` | fades in |
 | `reveal` | a photo or a cover is uncovered from top to bottom |
-| `card` | the card rises and its picture is uncovered. A card that starts below the screen and also has `data-reveal="item"` is left to `Reveal` and appears on scroll |
+| `card` | the card rises and its picture is uncovered. See below for cards under the screen |
 
+- An element that starts below the screen and also has `data-reveal` (a card, the text under a photo on a phone) is left to `Reveal` and appears on scroll.
 - The elements start in the order of the document. The whole intro takes no more than 1.5 s, however many there are.
 - `IntroWords` takes plain text and makes each word a `rise` element. For a heading with an accent part, use two of them.
 - `Intro` takes only `children`; `className` is not accepted.

@@ -114,11 +114,11 @@ export default function AboutPage() {
                   </span>
                 </h1>
                 <div className={paragraphs}>
-                  <p data-intro-item="rise">
+                  <p data-intro-item="rise" data-reveal="rise">
                     Hi, I’m Yuliya, a Digital Specialist based in Erfurt, Germany. My work combines
                     visual design, social media, web content and AI technologies.
                   </p>
-                  <p data-intro-item="rise">
+                  <p data-intro-item="rise" data-reveal="rise">
                     I enjoy transforming ideas into meaningful digital experiences that connect
                     creativity, technology and people.
                   </p>
