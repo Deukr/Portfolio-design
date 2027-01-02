@@ -41,12 +41,12 @@ export function Reveal({ children }: RevealProps) {
       // Nothing is hidden with "reduce motion".
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", (_, contextSafe) => {
         // Only what is still below the screen is hidden, so nothing visible blinks. What was
-        // revealed before stays, the first screen belongs to `Intro`, and an element inside
-        // another marked one moves with it.
+        // revealed before stays, the first screen belongs to `Intro` (except what it passes on,
+        // `data-intro-skip`), and an element inside another marked one moves with it.
         const waiting = Array.from(element.querySelectorAll<HTMLElement>("[data-reveal]")).filter(
           (item) =>
             item.dataset.revealed === undefined &&
-            !item.closest("[data-intro]") &&
+            (!item.closest("[data-intro]") || item.dataset.introSkip !== undefined) &&
             !item.parentElement?.closest("[data-reveal]") &&
             item.getBoundingClientRect().top >= window.innerHeight,
         );

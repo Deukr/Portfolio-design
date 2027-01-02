@@ -39,7 +39,19 @@ export function Intro({ children }: IntroProps) {
       let timeline: gsap.core.Timeline | undefined;
 
       const play = contextSafe(() => {
-        const items = Array.from(element.querySelectorAll<HTMLElement>("[data-intro-item]"));
+        // A card that starts below the screen would play unseen: it is left to `Reveal`
+        // (`data-reveal` on the same element), which shows it when it is scrolled to.
+        const items = Array.from(element.querySelectorAll<HTMLElement>("[data-intro-item]")).filter(
+          (item) => {
+            const later =
+              item.dataset.introItem === "card" &&
+              item.dataset.reveal !== undefined &&
+              item.getBoundingClientRect().top >= window.innerHeight;
+            if (later) item.dataset.introSkip = "";
+            else delete item.dataset.introSkip;
+            return !later;
+          },
+        );
         // Already visible: "reduce motion" is on, or the script came after the CSS fallback.
         // Hiding the content again would make it blink.
         if (!items.length || getComputedStyle(items[0]).opacity !== "0") {
