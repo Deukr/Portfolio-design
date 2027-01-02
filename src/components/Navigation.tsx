@@ -120,7 +120,7 @@ export function Navigation({
   }
 
   const logo = (
-    <span className="text-card-title text-text md:text-heading">PORTFOLIO</span>
+    <span className="text-card-title md:text-heading">PORTFOLIO</span>
   );
 
   return (
@@ -134,7 +134,7 @@ export function Navigation({
       {logoHref ? (
         <a
           href={logoHref}
-          className={`rounded-control hover:underline ${focusRing}`}
+          className={`rounded-control underline decoration-transparent hover:decoration-current active:text-accent-hover motion-safe:transition-feedback ${focusRing}`}
         >
           {logo}
         </a>
@@ -148,7 +148,7 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={`relative rounded-control border border-muted bg-surface px-3 py-2 text-button text-text after:absolute after:-inset-2 hover:bg-accent-soft lg:hidden ${focusRing}`}
+        className={`relative rounded-control border border-muted bg-surface px-3 py-2 text-button text-text after:absolute after:-inset-2 hover:bg-accent-soft active:bg-line motion-safe:transition-feedback lg:hidden ${focusRing}`}
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -170,8 +170,8 @@ export function Navigation({
                   href={href}
                   aria-current={active ? "page" : undefined}
                   onClick={(event) => handleSelect(id, event)}
-                  className={`block rounded-control py-3 text-body hover:underline lg:py-2 ${
-                    active ? "text-accent-hover underline" : "text-text"
+                  className={`block rounded-control py-3 text-body underline active:text-accent motion-safe:transition-feedback lg:py-2 ${
+                    active ? "text-accent-hover" : "text-text decoration-transparent hover:decoration-current"
                   } ${focusRing}`}
                 >
                   {label}

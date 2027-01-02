@@ -65,10 +65,10 @@ export function FolderTabs({ items, "aria-label": ariaLabel }: FolderTabsProps) 
             tabIndex={index === active ? 0 : -1}
             onClick={() => setSelected(index)}
             onKeyDown={onKeyDown}
-            className={`flex min-w-0 flex-1 flex-col items-center gap-2 rounded-t-card border border-b-0 px-2 py-3 motion-safe:transition-colors ${focus} ${
+            className={`flex min-w-0 flex-1 flex-col items-center gap-2 rounded-t-card border border-b-0 px-2 py-3 motion-safe:transition-feedback ${focus} ${
               index === active
                 ? `${styles.open} border-accent-hover bg-accent-hover text-surface`
-                : "border-line bg-accent-soft text-accent-hover hover:bg-line"
+                : "border-line bg-accent-soft text-accent-hover hover:bg-line active:border-accent active:bg-line"
             }`}
           >
             <span className="text-caption md:hidden">{String(index + 1).padStart(2, "0")}</span>

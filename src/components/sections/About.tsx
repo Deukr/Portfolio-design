@@ -3,7 +3,7 @@ import { RevealWords } from "@/components/animations/RevealWords";
 import portrait from "@/assets/about-portrait.jpg";
 
 const textLink =
-  "rounded-control text-accent underline hover:text-accent-hover " +
+  "rounded-control text-accent underline hover:text-accent-hover active:text-text motion-safe:transition-feedback " +
   "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent";
 
 /** The "About" section of the home page: a portrait with decorative frames, a short introduction and a link to the About page. */

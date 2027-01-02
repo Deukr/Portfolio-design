@@ -155,6 +155,7 @@
 - Значення з макета, що трапляється раз, зводь до найближчого токена; новий токен — лише для повторюваної ролі й після погодження.
 - Готові компоненти використовуй замість нових.
 - Кожен інтерактивний елемент має default, hover, focus, disabled; поле форми — ще й помилку. Винятки без disabled у наявному коді: пункти й Menu в `Navigation`, `WorkCard`, `CategoryTab`, `ProjectFolder`, `FolderCard`, `GalleryCard`, `SkillsFolder`, `ToolOrbit`, `FolderTabs`, `CopyEmailButton`, `ImageGallery`, `ImageWithText`, а також звичайні навігаційні посилання (зокрема `Button` з `href`).
+- Переходи станів — лише `motion-safe:transition-feedback` (200 мс, `globals.css`), не `transition-colors` / `transition-all`: рамка фокуса має з’являтися одразу. Кожен натискний елемент має `active:` (колір або зсув 1px `translate-y-px`), бо на телефоні hover не працює. Підкреслення під час наведення — `underline decoration-transparent hover:decoration-current`. Без масштабування, підстрибування та свічення. Папки й орбіту інструментів не чіпай.
 - Відключена кнопка — через `aria-disabled` (не `disabled`) з поясненням: `<Button disabled disabledReason="…">`.
 - Картинки кейсів із Keystatic лежать у `public/images/work/`. Решта картинок — у `src/assets/` та імпортуються в код (не з `public/`). Формат відповідає розширенню.
 - Після зміни компонента онови його `.stories.tsx` (Controls) і `.mdx`; після зміни токенів — `src/foundations/Tokens.mdx` і цей файл.

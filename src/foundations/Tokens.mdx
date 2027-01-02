@@ -103,3 +103,7 @@ These two tokens are not used in components.
     <div className="flex items-center gap-3"><div className="h-section w-2 bg-accent" />spacing-section: gap between sections (128px, 48px below md)</div>
   </div>
 </Unstyled>
+
+## Motion of states
+
+`motion-safe:transition-feedback` (`globals.css`): color, background, border, underline color, opacity and `translate` in 200 ms, `ease-out`. The outline is not in the list, so the keyboard focus ring appears at once. A pressed (`:active`) control changes its color or moves down 1px; no scaling, bounce or glow.

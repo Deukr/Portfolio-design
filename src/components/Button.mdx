@@ -85,6 +85,7 @@ The touch area extends above and below the visible button, so it stays comfortab
 ### Explaining a disabled button
 
 Pass `disabledReason` and the text appears under the button. It is linked with `aria-describedby`, so a screen reader reads it together with the button. Always give a reason when you disable a button.
+- **Pressed** (`:active`): the button moves down 1px; primary keeps `accent-hover`, secondary gets a `line` fill. Not for a disabled button. Transitions take 200 ms (`transition-feedback`) and are off with reduced motion; the focus outline appears at once.
 
 ## Tokens used
 

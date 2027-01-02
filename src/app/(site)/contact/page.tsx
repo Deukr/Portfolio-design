@@ -72,7 +72,7 @@ export default function ContactPage() {
                 <div data-intro-item="rise" className="flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${email}`}
-                    className="rounded-control py-2 text-body break-all text-accent underline outline-offset-4 hover:text-accent-hover focus-visible:outline-3 focus-visible:outline-accent"
+                    className="rounded-control py-2 text-body break-all text-accent underline outline-offset-4 hover:text-accent-hover active:text-text motion-safe:transition-feedback focus-visible:outline-3 focus-visible:outline-accent"
                   >
                     {email}
                   </a>

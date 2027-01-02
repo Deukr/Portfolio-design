@@ -64,7 +64,7 @@ function startView(image: GalleryImage): { mode: Mode; device?: number } {
 const iconButton =
   "flex shrink-0 items-center justify-center rounded-control border border-transparent p-2 text-text " +
   "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent md:p-3 " +
-  "not-aria-disabled:hover:bg-accent-soft aria-disabled:cursor-not-allowed aria-disabled:text-muted";
+  "motion-safe:transition-feedback not-aria-disabled:hover:bg-accent-soft not-aria-disabled:active:bg-line aria-disabled:cursor-not-allowed aria-disabled:text-muted";
 
 function IconButton({
   label,
@@ -275,7 +275,7 @@ export function ImageLightbox({ open, title, images, index, onIndexChange, onClo
                 }}
                 className={
                   "rounded-control border border-muted bg-surface p-2 text-button text-text " +
-                  "outline-offset-4 hover:bg-accent-soft focus-visible:outline-3 focus-visible:outline-accent"
+                  "outline-offset-4 motion-safe:transition-feedback hover:bg-accent-soft active:bg-line focus-visible:outline-3 focus-visible:outline-accent"
                 }
               >
                 {typeof current === "number" && (

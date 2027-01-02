@@ -35,6 +35,7 @@ Each item has four states. Hover the links and press Tab in the story above to s
 - **Active**: `accent-hover` color and a permanent underline, plus `aria-current="page"`. The state is not shown by color alone.
 
 The Menu button (narrow screens only) has `muted` border, `surface` background, `accent-soft` background on hover and the same focus outline. Its text changes to "Close" while the menu is open.
+- **Pressed**: an item takes `accent-hover` (the current one `accent`), the Menu button gets a `line` fill. The underline and colors fade in. Transitions take 200 ms (`transition-feedback`) and are off with reduced motion; the focus outline appears at once.
 
 ## Tokens used
 

@@ -55,6 +55,7 @@ export function WorkCard({
       className={
         "group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface " +
         "outline-offset-4 hover:border-accent hover:bg-accent-soft focus-visible:outline-3 " +
+        "motion-safe:transition-feedback active:border-accent-hover active:bg-accent-soft motion-safe:active:translate-y-px " +
         (onAccent ? "focus-visible:outline-surface" : "focus-visible:outline-accent")
       }
     >
@@ -80,7 +81,7 @@ export function WorkCard({
       <div className={`flex flex-col gap-2 px-4 ${compact ? "py-3" : "py-4"}`}>
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-2">
-            <h3 className="font-display text-card-title text-text group-hover:text-accent-hover md:text-heading">
+            <h3 className="font-display text-card-title text-text group-hover:text-accent-hover group-active:text-accent-hover motion-safe:transition-feedback md:text-heading">
               {title}
             </h3>
             {meta && <p className="text-caption text-muted">{meta}</p>}

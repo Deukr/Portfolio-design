@@ -34,7 +34,7 @@ export function FolderCard({ title, description, tone = "soft", href, ...rest }:
   const className =
     "group relative flex h-full min-h-48 w-full cursor-pointer rounded-card text-left " +
     "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent " +
-    "motion-safe:transition-transform motion-safe:hover:-translate-y-1 lg:min-h-64";
+    "motion-safe:transition-feedback motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-px lg:min-h-64";
   const content = (
     <>
       <span

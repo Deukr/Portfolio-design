@@ -31,18 +31,19 @@ export function GalleryCard({ cover, category, description, label, onClick }: Ga
       aria-describedby={`${id}-category ${id}-description`}
       className={
         "group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-card border border-line " +
-        "text-left outline-offset-4 motion-safe:transition-colors hover:border-accent " +
-        "focus-visible:border-accent focus-visible:outline-3 focus-visible:outline-accent"
+        "text-left outline-offset-4 motion-safe:transition-feedback hover:border-accent " +
+        "focus-visible:border-accent focus-visible:outline-3 focus-visible:outline-accent " +
+        "active:border-accent-hover motion-safe:active:translate-y-px"
       }
     >
       <span
         aria-hidden="true"
-        className="relative block aspect-cover w-full bg-accent-soft motion-safe:transition-colors group-hover:bg-surface group-focus-visible:bg-surface"
+        className="relative block aspect-cover w-full bg-accent-soft motion-safe:transition-feedback group-hover:bg-surface group-focus-visible:bg-surface"
       >
         <span className="absolute inset-4 flex items-center justify-center gap-2">{cover}</span>
       </span>
 
-      <span className="flex w-full flex-1 flex-col gap-2 bg-surface p-4 motion-safe:transition-colors group-hover:bg-accent-soft group-focus-visible:bg-accent-soft">
+      <span className="flex w-full flex-1 flex-col gap-2 bg-surface p-4 motion-safe:transition-feedback group-hover:bg-accent-soft group-focus-visible:bg-accent-soft">
         <span className="flex items-center justify-between gap-3">
           <span id={`${id}-category`} className="text-caption font-bold text-accent-hover">
             {category}

@@ -51,6 +51,7 @@ export type ButtonProps = ActionButtonProps | LinkButtonProps;
 
 const base =
   "inline-flex items-center justify-center rounded-control border text-button " +
+  "motion-safe:transition-feedback motion-safe:not-aria-disabled:active:translate-y-px " +
   "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent " +
   "aria-disabled:cursor-not-allowed";
 
@@ -58,10 +59,11 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "border-accent bg-accent text-surface " +
     "not-aria-disabled:hover:border-accent-hover not-aria-disabled:hover:bg-accent-hover " +
+    "not-aria-disabled:active:border-accent-hover not-aria-disabled:active:bg-accent-hover " +
     "aria-disabled:border-accent-soft aria-disabled:bg-accent-soft aria-disabled:text-muted",
   secondary:
     "border-muted bg-surface text-text " +
-    "not-aria-disabled:hover:bg-accent-soft " +
+    "not-aria-disabled:hover:bg-accent-soft not-aria-disabled:active:bg-line " +
     "aria-disabled:border-line aria-disabled:text-muted",
 };
 

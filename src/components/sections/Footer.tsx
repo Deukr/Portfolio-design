@@ -22,9 +22,9 @@ export function Footer() {
         <a
           href="/#top"
           aria-label="PORTFOLIO, back to top"
-          className={`rounded-control hover:underline md:justify-self-start ${focusRing}`}
+          className={`rounded-control text-text underline decoration-transparent hover:decoration-current active:text-accent-hover motion-safe:transition-feedback md:justify-self-start ${focusRing}`}
         >
-          <span className="text-card-title text-text md:text-heading">PORTFOLIO</span>
+          <span className="text-card-title md:text-heading">PORTFOLIO</span>
         </a>
 
         {/* The links take two grid columns, so they stay on one line from md. */}
@@ -34,7 +34,7 @@ export function Footer() {
               <li key={id}>
                 <a
                   href={href}
-                  className={`block rounded-control py-2 text-body text-text hover:underline ${focusRing}`}
+                  className={`block rounded-control py-2 text-body text-text underline decoration-transparent hover:decoration-current active:text-accent-hover motion-safe:transition-feedback ${focusRing}`}
                 >
                   {label}
                 </a>

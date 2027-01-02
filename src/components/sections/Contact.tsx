@@ -44,7 +44,7 @@ export function Contact({ action }: ContactFormProps) {
           {/* A full load, as for "More about me": keyboard focus starts from the top. */}
           <a
             href="/contact"
-            className="rounded-control text-accent underline outline-offset-4 hover:text-accent-hover focus-visible:outline-3 focus-visible:outline-accent"
+            className="rounded-control text-accent underline outline-offset-4 hover:text-accent-hover active:text-text motion-safe:transition-feedback focus-visible:outline-3 focus-visible:outline-accent"
           >
             contact page
           </a>

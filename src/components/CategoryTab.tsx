@@ -26,11 +26,11 @@ export function CategoryTab({ label, shortLabel, href, active = false }: Categor
       aria-current={active ? "page" : undefined}
       className={
         "flex min-w-0 flex-1 items-center justify-center rounded-t-card border border-b-0 px-2 py-3 " +
-        "text-center font-display text-card-title motion-safe:transition-colors " +
+        "text-center font-display text-card-title motion-safe:transition-feedback " +
         "outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent " +
         (active
           ? `${folder.open} border-accent-hover bg-accent-hover text-surface`
-          : "border-line bg-accent-soft text-accent-hover hover:bg-line")
+          : "border-line bg-accent-soft text-accent-hover hover:bg-line active:border-accent active:bg-line")
       }
     >
       {/* Screen readers hear the full name at every width. */}

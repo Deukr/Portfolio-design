@@ -81,6 +81,16 @@
   --spacing-section: 128px; /* gap between large sections; 48px below md */
 }
 
+/*
+  Hover and press feedback: `motion-safe:transition-feedback`. The outline is left out on
+  purpose, so the keyboard focus ring appears at once (`transition-colors` would fade it in).
+*/
+@utility transition-feedback {
+  transition-property: color, background-color, border-color, text-decoration-color, opacity, translate;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
 /* inline: the next/font variable is read where the font class is applied. */
 @theme inline {
   --font-sans: var(--font-inter), Arial, sans-serif;

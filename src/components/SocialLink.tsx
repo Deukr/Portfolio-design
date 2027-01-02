@@ -90,7 +90,7 @@ export function SocialLink({ network, href, showLabel = false }: SocialLinkProps
         href={href}
         {...external}
         aria-label={name}
-        className="grid w-fit place-items-center rounded-full border border-accent p-3 text-accent outline-offset-4 hover:bg-accent hover:text-surface focus-visible:outline-3 focus-visible:outline-accent"
+        className="grid w-fit place-items-center rounded-full border border-accent p-3 text-accent outline-offset-4 hover:bg-accent hover:text-surface active:border-accent-hover active:bg-accent-hover active:text-surface motion-safe:transition-feedback motion-safe:active:translate-y-px focus-visible:outline-3 focus-visible:outline-accent"
       >
         {svg}
       </a>
@@ -104,7 +104,7 @@ export function SocialLink({ network, href, showLabel = false }: SocialLinkProps
       aria-label={name}
       className="group flex w-fit flex-col items-center gap-3 rounded-control outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent"
     >
-      <span className="grid place-items-center rounded-full border border-accent p-3 text-accent group-hover:bg-accent group-hover:text-surface">
+      <span className="grid place-items-center rounded-full border border-accent p-3 text-accent group-hover:bg-accent group-hover:text-surface group-active:border-accent-hover group-active:bg-accent-hover group-active:text-surface motion-safe:transition-feedback motion-safe:group-active:translate-y-px">
         {svg}
       </span>
       <span className="text-caption text-muted">{label}</span>

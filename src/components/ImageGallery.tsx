@@ -47,7 +47,7 @@ const ratios = {
 /** The frame of a preview that opens the large view. Also used by `ImageWithText`. */
 export const previewButton =
   "group relative block w-full cursor-zoom-in overflow-hidden rounded-control border border-line bg-accent-soft " +
-  "outline-offset-4 motion-safe:transition-colors hover:border-accent " +
+  "outline-offset-4 motion-safe:transition-feedback hover:border-accent active:border-accent-hover " +
   "focus-visible:border-accent focus-visible:outline-3 focus-visible:outline-accent";
 
 /** The zoom mark in the corner of a preview, shown on hover and focus. */

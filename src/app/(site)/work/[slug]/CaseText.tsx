@@ -92,7 +92,7 @@ const components = {
       title={title}
       // Another site opens in a new tab, so the case stays open.
       {...(isExternal(href) && { target: "_blank", rel: "noopener noreferrer" })}
-      className="rounded-control text-accent underline outline-offset-4 hover:text-accent-hover focus-visible:outline-3 focus-visible:outline-accent"
+      className="rounded-control text-accent underline outline-offset-4 hover:text-accent-hover active:text-text motion-safe:transition-feedback focus-visible:outline-3 focus-visible:outline-accent"
     >
       {children}
     </a>
