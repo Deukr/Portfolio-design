@@ -45,11 +45,11 @@ export function HeroScreen() {
               <p data-intro-item="fade" className={`${styles.eyebrow} text-caption font-bold text-accent`}>
                 DESIGN · CONTENT · AI · WEB
               </p>
-              <h1 className="my-6 font-display text-hero">
-                <span data-intro-item="rise" className="inline-block">
+              <h1 className="my-6 font-display text-hero md:mt-4 md:mb-8">
+                <span data-intro-item="rise" className={`${styles.titleFirst} inline-block`}>
                   Digital
                 </span>{" "}
-                <span data-intro-item="rise" className="block text-accent">
+                <span data-intro-item="rise" className={`${styles.titleSecond} block text-accent`}>
                   Specialist
                 </span>
               </h1>
@@ -68,7 +68,7 @@ export function HeroScreen() {
               </div>
             </div>
 
-            <div ref={folderArea} data-intro-item="rise">
+            <div ref={folderArea} data-intro-item="rise" className="md:relative md:left-4 lg:left-8">
               <ProjectFolder
                 open={folderOpen}
                 onOpenChange={setFolderOpen}

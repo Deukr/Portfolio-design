@@ -48,3 +48,15 @@
     letter-spacing: 1px;
   }
 }
+
+/*
+  Optical alignment of the hero title: the side bearings of "D" and "S" grow with the font size,
+  so they are pulled back in em. The 1px left matches the bearing of the small text below.
+*/
+.titleFirst {
+  margin-left: calc(1px - 0.078em);
+}
+
+.titleSecond {
+  margin-left: calc(1px - 0.016em);
+}
